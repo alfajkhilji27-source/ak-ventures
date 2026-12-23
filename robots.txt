@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alfajkhilji27-source.github.io/ak-ventures/sitemap.xml
