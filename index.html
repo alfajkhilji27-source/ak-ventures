@@ -4,1133 +4,151 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AK Ventures | Building Wealth. Creating Impact.</title>
-<meta name="description" content="AK Ventures is a premium business platform offering financial knowledge, healthcare guidance, real estate solutions, business partnerships, investments and future social initiatives.">
-
-<meta name="keywords" content="AK Ventures, Finance, Investment, Healthcare, Real Estate, Business, Startup, Wealth, Entrepreneurship">
-
-<meta name="author" content="Alfaj Khilji">
-
-<meta name="robots" content="index, follow">
-<link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/png" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="AK Ventures is a premium business ecosystem by Alfaj Khilji — finance education, healthcare, real estate, partnerships, daily deals and the future AK Foundation.">
+<meta property="og:title" content="AK Ventures | Building Wealth. Creating Impact.">
+<meta property="og:description" content="Finance • Healthcare • Real Estate • Partnerships • Daily Deals">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfajkhilji27-source.github.io/ak-ventures/">
+<meta property="og:image" content="https://alfajkhilji27-source.github.io/ak-ventures/IMG_0252.jpeg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia' font-weight='bold'>AK</text></svg>">
+<style>
+:root{--bg:#070707;--card:#111;--gold:#d4af37;--gold2:#f5d576;--text:#f5f1e6;--muted:#b8b0a0;--line:#2a2415}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(7,7,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-size:24px;letter-spacing:3px;color:var(--gold);font-weight:bold}
+.logo span{color:var(--text)}
+.navlinks{display:flex;gap:22px;font-family:Arial,sans-serif;font-size:14px}
+.navlinks a:hover{color:var(--gold2)}
+@media(max-width:640px){.navlinks{display:none}}
+.hero{text-align:center;padding:80px 20px 60px;background:radial-gradient(ellipse at top,#241c08 0%,#070707 65%)}
+.hero .kicker{font-family:Arial,sans-serif;letter-spacing:4px;font-size:12px;color:var(--gold);text-transform:uppercase}
+.hero h1{font-size:clamp(38px,8vw,72px);letter-spacing:6px;margin:14px 0;color:var(--gold2)}
+.hero .tag{font-size:clamp(18px,3.5vw,26px);font-style:italic;color:var(--text)}
+.hero p{max-width:680px;margin:22px auto;color:var(--muted);font-family:Arial,sans-serif;font-size:16px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{font-family:Arial,sans-serif;font-weight:bold;padding:14px 28px;border-radius:40px;font-size:15px}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111}
+.btn-line{border:1px solid var(--gold);color:var(--gold2)}
+section{padding:64px 0}
+.sec-kicker{font-family:Arial,sans-serif;letter-spacing:4px;font-size:12px;color:var(--gold);text-transform:uppercase;text-align:center}
+h2{text-align:center;font-size:clamp(28px,5vw,40px);margin:10px 0 14px;color:var(--gold2)}
+.sub{text-align:center;color:var(--muted);font-family:Arial,sans-serif;max-width:640px;margin:0 auto 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.card .icon{font-size:34px}
+.card h3{color:var(--gold2);margin:12px 0 8px;font-size:21px}
+.card p{color:var(--muted);font-family:Arial,sans-serif;font-size:15px}
+.deal{display:flex;gap:24px;align-items:center;background:linear-gradient(135deg,#171204,#111);border:1px solid var(--gold);border-radius:20px;padding:28px;flex-wrap:wrap}
+.deal .info{flex:1;min-width:240px}
+.deal h3{font-size:26px;color:var(--gold2)}
+.deal p{color:var(--muted);font-family:Arial,sans-serif;margin:8px 0}
+.price{font-size:34px;color:var(--gold);font-weight:bold;font-family:Arial,sans-serif}
+.founder{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.founder img{width:260px;height:320px;object-fit:cover;border-radius:20px;border:2px solid var(--gold)}
+.founder .txt{flex:1;min-width:260px}
+.founder p{color:var(--muted);font-family:Arial,sans-serif;margin-bottom:14px}
+.founder .name{font-size:28px;color:var(--gold2)}
+.founder .role{font-family:Arial,sans-serif;letter-spacing:2px;font-size:13px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.contact{text-align:center}
+.contact .btns{margin-top:10px}
+footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;color:var(--muted);font-family:Arial,sans-serif;font-size:13px}
+footer a{color:var(--gold2)}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:20}
+</style>
 </head>
 <body>
-  <!-- Premium Loader -->
-<div id="loader">
-    <div class="loader-box">
-        <h1>AK <span>Ventures</span></h1>
-        <div class="loader-line">
-            <div class="loader-fill"></div>
-        </div>
-        <p>Building Wealth. Creating Impact.</p>
-    </div>
+<header><div class="wrap"><nav>
+<div class="logo">AK <span>VENTURES</span></div>
+<div class="navlinks">
+<a href="#ventures">Ventures</a><a href="#deals">Daily Deals</a><a href="#founder">Founder</a><a href="#foundation">Foundation</a><a href="#contact">Contact</a>
+</div>
+</nav></div></header>
+
+<div class="hero">
+<div class="kicker">Building Wealth • Creating Impact</div>
+<h1>AK VENTURES</h1>
+<div class="tag">Building Wealth. Creating Impact.</div>
+<p>A premium business ecosystem connecting finance education, healthcare, real estate, strategic partnerships and daily value deals — one vision, one platform.</p>
+<div class="btns">
+<a class="btn btn-gold" href="products.html">Today's Best Deals</a>
+<a class="btn btn-line" href="#contact">Work With Us</a>
+</div>
 </div>
 
-<div id="progress-bar"></div>
-<header class="navbar">
-  <div class="logo">AK <span>Ventures</span></div>
-  <div class="menu-toggle" id="menu-toggle">
-
-☰
-
+<section id="ventures"><div class="wrap">
+<div class="sec-kicker">Our Expertise</div>
+<h2>Services &amp; Ventures</h2>
+<p class="sub">Building businesses, creating wealth and delivering value through multiple industries.</p>
+<div class="grid">
+<div class="card"><div class="icon">📈</div><h3>Finance Education</h3><p>Practical knowledge about money management, budgeting, saving and long-term wealth building — simple language, real discipline.</p></div>
+<div class="card"><div class="icon">🏥</div><h3>Healthcare</h3><p>Years of practical experience in medicines and healthcare services, with a focus on quality, trust and responsibility.</p></div>
+<div class="card"><div class="icon">🏢</div><h3>Real Estate</h3><p>Property opportunities, rental solutions and honest consultation for long-term asset building.</p></div>
+<div class="card"><div class="icon">🤝</div><h3>Partnerships</h3><p>Collaborations with entrepreneurs, brands and businesses who believe in growth with trust.</p></div>
 </div>
+</div></section>
 
-<nav id="nav-menu">
-    <a href="#" id="openAI">🤖 AK AI Assistant</a>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#foundation">Foundation</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<section id="home" class="hero reveal">
-  <div class="market-animation">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-
-    <svg viewBox="0 0 1200 500" preserveAspectRatio="none">
-        <path d="M0 420 L120 360 L240 390 L360 260 L480 310 L600 180 L720 230 L840 120 L960 170 L1080 80 L1200 110"/>
-    </svg>
+<section id="deals" style="padding-top:0"><div class="wrap">
+<div class="sec-kicker">Daily Value</div>
+<h2>Today's Best Deal</h2>
+<p class="sub">Har din ek best offer — checked price, direct link.</p>
+<div class="deal">
+<div class="info">
+<h3>Godfather Mafia Men's Perfume 50ml</h3>
+<p>Long lasting premium fragrance — daily wear + party look. #Ad</p>
+<div class="price">₹185</div>
 </div>
-  <div class="hero-content">
-    <h1 class="hero-title">
-AK
-<span>VENTURES</span>
-</h1>
-    <div class="hero-line"></div>
-
-<p class="hero-description">
-
-AK Ventures is a modern business ecosystem built around financial education, strategic investments, healthcare excellence, real estate opportunities, business partnerships, and future social impact. Our mission is to create lasting value by connecting knowledge, innovation, trust, and meaningful collaboration under one visionary platform.
-
-</p>
-
-<div class="hero-stats">
-
-<div>
-<h3>Finance</h3>
-<span>Knowledge & Strategy</span>
+<a class="btn btn-gold" href="products.html">All Deals Dekho →</a>
 </div>
+</div></section>
 
-<div>
-<h3>Business</h3>
-<span>Growth & Partnerships</span>
+<section id="founder" style="padding-top:0"><div class="wrap">
+<div class="sec-kicker">Founder</div>
+<h2>The Man Behind AK Ventures</h2>
+<p class="sub"></p>
+<div class="founder">
+<img src="IMG_0252.jpeg" alt="Alfaj Khilji, Founder of AK Ventures">
+<div class="txt">
+<div class="name">Alfaj Khilji</div>
+<div class="role">Founder • Entrepreneur</div>
+<p>AK Ventures shuru hua ek chhoti jagah, bade sapne se. Medical field ka practical experience, finance ki samajh, aur ek hi usool — <em>naam bhi banna hai, life bhi set karni hai, imaandari ke saath.</em></p>
+<p>Ye platform usi safar ka hissa hai: seekhna, kamana, aur dusron ke liye bhi raaste banana. The journey has only begun.</p>
 </div>
-
-<div>
-<h3>Future</h3>
-<span>Foundation & Impact</span>
 </div>
+</div></section>
 
-</div>
-    <p class="hero-tagline">
-
-Building Wealth • Creating Impact • Inspiring Excellence
-
-</p>
-    <p>A premium business platform connecting finance, investments, real estate, healthcare, partnerships and future social impact.</p>
-    <div class="buttons">
-      <a href="#services" class="btn gold">Explore Ventures</a>
-      <a href="#contact" class="btn white">Contact Me</a>
-    </div>
-  </div>
-  <div class="hero-badge">
-
-<div class="badge-card">
-
-<h3>AK VENTURES</h3>
-
-<p>Investor • Entrepreneur • Business Strategist</p>
-
-<div class="badge-stats">
-
-<div>
-
-<h4>Finance</h4>
-
-<span>Knowledge</span>
-
-</div>
-
-<div>
-
-<h4>Real Estate</h4>
-
-<span>Solutions</span>
-
-</div>
-
-<div>
-
-<h4>Healthcare</h4>
-
-<span>Experience</span>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="scroll-down">
-
-↓
-
-</div>
-</section>
-<!-- TradingView Ticker Tape -->
-<div class="tradingview-widget-container ticker-container">
-  <div class="tradingview-widget-container__widget"></div>
-
-  <script type="text/javascript"
-  src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js"
-  async>
-  {
-    "symbols":[
-      {"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},
-      {"proName":"NASDAQ:IXIC","title":"NASDAQ"},
-      {"proName":"NSE:NIFTY","title":"NIFTY 50"},
-      {"proName":"BSE:SENSEX","title":"SENSEX"},
-      {"proName":"NSE:BANKNIFTY","title":"BANK NIFTY"},
-      {"proName":"TVC:GOLD","title":"GOLD"},
-      {"proName":"TVC:SILVER","title":"SILVER"},
-      {"proName":"BINANCE:BTCUSDT","title":"BITCOIN"},
-      {"proName":"FX_IDC:USDINR","title":"USD/INR"}
-    ],
-    "showSymbolLogo":true,
-    "isTransparent":true,
-    "displayMode":"adaptive",
-    "colorTheme":"dark",
-    "locale":"en"
-  }
-  </script>
-</div>
-<section id="about" class="reveal">
-  <div class="container">
-    <h2>Welcome to AK Ventures</h2>
-    <p>AK Ventures is a long-term vision focused on knowledge, growth, partnerships and value creation. This website will serve as the central hub for business collaborations, financial education, investment opportunities, real estate, healthcare services and future charitable initiatives.</p>
-  </div>
-</section>
-
-<section id="services" class="reveal">
-<div class="container">
-<h2>Our Services</h2>
-
-<div class="container">
-
-<div class="section-title">
-<span>OUR EXPERTISE</span>
-<h2>Services & Ventures</h2>
-<p>
-Building businesses, creating wealth and delivering value through multiple industries.
-</p>
-</div>
-
-<div class="service-grid">
-
-<a href="finance.html" class="service-link">
-<div class="service-card">
-<div class="number">01</div>
-<h3>Financial Knowledge</h3>
-<p>
-Providing practical financial education, money management ideas, investment awareness and long-term wealth building strategies.
-</p>
-</div>
-</a>
-
-
-
-<a href="collaboration.html" class="service-link">
-<div class="service-card">
-<div class="number">02</div>
-<h3>Business Partnerships</h3>
-<p>
-Collaborating with entrepreneurs, startups and established businesses for sustainable growth.
-</p>
-</div>
-</a>
-
-<a href="realestate.html" class="service-link">
-<div class="service-card">
-<div class="number">03</div>
-<h3>Real Estate</h3>
-<p>
-Property consulting, investment opportunities and long-term asset creation through real estate.
-</p>
-</div>
-</a>
-<a href="healthcare.html" class="service-link">
-<div class="service-card">
-<div class="number">04</div>
-<h3>Healthcare Division</h3>
-<p>
-Providing trusted healthcare guidance, pharmacy services, surgical products, medical equipment and future healthcare solutions.
-</p>
-</div>
-</a>
-
-</div>
-
-</div>
-
-</section>
-</div>
-</section>
-<section class="luxury-section blue reveal" id="medical">
-
-<div class="container">
-
-<span class="section-tag">Healthcare Division</span>
-
-<h2 class="luxury-title">
-Medical &
-<span>Healthcare Excellence</span>
-</h2>
-
-<div class="luxury-line"></div>
-
-<p class="luxury-text">
-
-Healthcare has always been one of the strongest pillars of AK Ventures. With years of experience in the medical and pharmaceutical field, our vision is to connect people with trusted healthcare guidance, quality services, and reliable solutions. We believe that health is the greatest investment, and every individual deserves access to accurate information, ethical support, and long-term wellness.
-
-</p>
-
-<div class="medical-grid">
-
-<div class="medical-card">
-
-<div class="icon">🏥</div>
-
-<h3>Healthcare Guidance</h3>
-
-<p>
-
-Helping individuals connect with trusted healthcare information and professional support.
-
-</p>
-
-</div>
-
-<div class="medical-card">
-
-<div class="icon">💊</div>
-
-<h3>Pharmaceutical Experience</h3>
-
-<p>
-
-Years of practical experience in medicines and healthcare services with a focus on quality and responsibility.
-
-</p>
-
-</div>
-
-<div class="medical-card">
-
-<div class="icon">❤️</div>
-
-<h3>Patient Support</h3>
-
-<p>
-
-Dedicated to building trust through ethical guidance and long-term healthcare awareness.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-<section class="luxury-section green reveal" id="finance">
-
-<div class="container">
-
-<span class="section-tag">Financial Division</span>
-
-<h2 class="luxury-title">
-Financial
-<span>Knowledge & Investment</span>
-</h2>
-
-<div class="luxury-line"></div>
-
-<p class="luxury-text">
-
-At AK Ventures, financial growth is driven by knowledge, discipline, and strategic decision-making. Our mission is to simplify finance, promote wealth creation, and help individuals and businesses understand opportunities in investments, savings, business expansion, and long-term financial planning.
-
-</p>
-
-<div class="medical-grid">
-
-<div class="medical-card">
-
-<div class="icon">📈</div>
-
-<h3>Financial Education</h3>
-
-<p>
-Practical knowledge about money management, budgeting, investing, and wealth building.
-</p>
-
-</div>
-
-<div class="medical-card">
-
-<div class="icon">💹</div>
-
-<h3>Investment Planning</h3>
-
-<p>
-Helping clients explore long-term investment opportunities with a strategic approach.
-</p>
-
-</div>
-
-<div class="medical-card">
-
-<div class="icon">💰</div>
-
-<h3>Wealth Growth</h3>
-
-<p>
-Focused on sustainable financial growth through planning, discipline, and informed decisions.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-<section class="luxury-section dark reveal" id="founder">
-
-<div class="container founder-grid">
-
-<div class="founder-left">
-
-<div class="founder-photo">
-    <img src="IMG_0252.jpeg" alt="Founder">
-</div>
-
-</div>
-
-<div class="founder-right">
-
-<span class="section-tag">Founder</span>
-
-<h2 class="luxury-title">
-
-About
-
-<span>AK Ventures</span>
-
-</h2>
-
-<div class="luxury-line"></div>
-
-<p class="luxury-text">
-
-AK Ventures was established with a long-term vision of building opportunities across finance, business, healthcare, real estate, strategic partnerships, and future social initiatives. The objective is not only to create successful ventures but also to inspire financial awareness, responsible investing, innovation, and positive community impact.
-
-</p>
-
-<p class="luxury-text">
-
-Every project under AK Ventures is driven by professionalism, transparency, trust, and sustainable growth. The journey has only begun, and the vision is to create an ecosystem where businesses grow together, people gain knowledge, and future generations benefit from meaningful opportunities.
-
-</p>
-
-<a href="#contact" class="btn gold">Connect With AK Ventures</a>
-
-</div>
-
-</div>
-<section class="luxury-section white reveal" id="realestate">
-
-<div class="container">
-
-<span class="section-tag">Real Estate Division</span>
-
-<h2 class="luxury-title">
-
-Luxury
-
-<span>Real Estate Solutions</span>
-
-</h2>
-
-<div class="luxury-line"></div>
-
-<p class="luxury-text">
-
-Real estate is one of the strongest long-term wealth creation assets. AK Ventures focuses on identifying quality investment opportunities, premium properties, commercial partnerships, rental solutions, and strategic asset planning. Our approach is built on transparency, trust, market knowledge, and sustainable value creation for every client.
-
-</p>
-
-<div class="estate-grid">
-
-<div class="estate-card">
-
-<h3>🏢 Property Investment</h3>
-
-<p>
-
-Helping clients discover long-term property investment opportunities with maximum future potential.
-
-</p>
-
-</div>
-
-<div class="estate-card">
-
-<h3>🏠 Rental Solutions</h3>
-
-<p>
-
-Providing rental properties, commercial spaces and business infrastructure according to client requirements.
-
-</p>
-
-</div>
-
-<div class="estate-card">
-
-<h3>📍 Property Consultation</h3>
-
-<p>
-
-Professional guidance for buying, selling and planning real estate investments.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-<section class="luxury-section dark reveal" id="social">
-
-<div class="container">
-
-<span class="section-tag">Connect Everywhere</span>
-
-<h2 class="luxury-title">
-
-My
-
-<span>Social Hub</span>
-
-</h2>
-
-<div class="luxury-line"></div>
-
-<p class="luxury-text">
-
-Connect with AK Ventures across different platforms for business updates, financial knowledge, collaborations, investments, and future opportunities.
-
-</p>
-
-<div class="social-grid">
-
-<a href="https://instagram.com/alfaj__ak"
-target="_blank"class="social-card">
-<div class="social-icon">📷</div>
-<h3>Instagram</h3>
-<p>Follow for business updates and finance content.</p>
-</a>
-
-<a href="https://wa.me/919530106832" class="social-card">
-<div class="social-icon">💬</div>
-<h3>WhatsApp</h3>
-<p>Direct communication for business inquiries.</p>
-</a>
-
-<a  href="https://wa.me/919530106832" class="social-card">
-<div class="social-icon">▶️</div>
-<h3>YouTube</h3>
-<p>Future educational and business videos.</p>
-</a>
-
-<a href="https://wa.me/919530106832" class="social-card">
-<div class="social-icon">💼</div>
-<h3>LinkedIn</h3>
-<p>Professional network and collaborations.</p>
-</a>
-
-<a href="mailto:alfajkhilji27@gmail.com"class="social-card">
-<div class="social-icon">✉️</div>
-<h3>Email</h3>
-<p>Official communication and partnerships.</p>
-</a>
-
-<a href="https://wa.me/919530106832" class="social-card">
-<div class="social-icon">🌐</div>
-<h3>Website</h3>
-<p>Explore all AK Ventures services.</p>
-</a>
-
-</div>
-
-</div>
-
-</section>
-<section class="luxury-section world-section" id="global">
-
-<div class="container">
-
-<span class="section-tag">Global Presence</span>
-
-<h2 class="luxury-title">
-Building
-<span>Global Connections</span>
-</h2>
-
-<div class="luxury-line"></div>
-
-<p class="luxury-text">
-AK Ventures is committed to building strategic partnerships, business collaborations, and investment opportunities across international markets. Our long-term vision is to connect businesses globally while creating value through innovation, trust, and sustainable growth.
-</p>
-
-<div class="world-map">
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.png/1920px-World_map_-_low_resolution.png" alt="World Map" class="world-image">
-
-<div class="pin india"></div>
-<div class="pin uae"></div>
-<div class="pin singapore"></div>
-<div class="pin usa"></div>
-<div class="pin uk"></div>
-
-</div>
-
-</div>
-
-</section>
-<section class="luxury-section dark reveal" id="collaboration">
-
-<div class="container">
-
-<span class="section-tag">Business Opportunities</span>
-
-<h2 class="luxury-title">
-Let's Build
-<span>Together</span>
-</h2>
-
-<div class="luxury-line"></div>
-
-<p class="luxury-text">
-
-AK Ventures welcomes entrepreneurs, startups, investors, real estate professionals, healthcare organizations, brands, and businesses looking for strategic collaborations. Whether you're seeking investment, partnerships, consulting, or long-term business growth, we believe in creating mutually beneficial relationships built on trust, transparency, and innovation.
-
-</p>
-
-<div class="business-grid">
-
-<div class="business-box">
-<h3>🤝 Partnership</h3>
-<p>Business collaborations, strategic alliances, and long-term partnerships.</p>
-</div>
-
-<div class="business-box">
-<h3>💰 Investment</h3>
-<p>Discuss investment opportunities, funding possibilities, and business expansion.</p>
-</div>
-
-<div class="business-box">
-<h3>🏢 Business Growth</h3>
-<p>Helping businesses scale through planning, networking, and smart strategies.</p>
-</div>
-
-<div class="business-box">
-<h3>📩 Direct Contact</h3>
-<p>Reach out through WhatsApp, Email, Instagram, or LinkedIn for professional communication.</p>
-</div>
-
-</div>
-
-<div class="contact-buttons">
-
-<a href="https://wa.me/919530106832"class="btn gold">WhatsApp</a>
-
-<a  href="https://instagram.com/alfaj__ak"
-target="_blank"class="btn white">Instagram</a>
-
-<a  href="mailto:alfajkhilji27@gmail.com"class="btn gold">Email</a>
-
-</div>
-
-</div>
-
-</section>
-<section class="luxury-section foundation-section reveal" id="foundation">
-
-<div class="container">
-
-<span class="section-tag">Future Initiative</span>
-
-<h2 class="luxury-title">
-
-AK Foundation
-
-<span>Creating Impact Beyond Business</span>
-
-</h2>
-
-<div class="luxury-line"></div>
-
-<p class="luxury-text">
-
-AK Foundation is a future social initiative dedicated to creating meaningful impact through education, healthcare, financial awareness, emergency support, rural development, and humanitarian projects. Our vision is to use business success as a force for positive change and to build opportunities that benefit society for generations to come.
-
-</p>
-
-<div class="foundation-grid">
-
-<div class="foundation-card">
-
-<h3>🎓 Education</h3>
-
-<p>Scholarships, digital learning and skill development programs.</p>
-
-</div>
-
-<div class="foundation-card">
-
-<h3>🏥 Healthcare</h3>
-
-<p>Medical support, awareness campaigns and healthcare accessibility.</p>
-
-</div>
-
-<div class="foundation-card">
-
-<h3>🌱 Community</h3>
-
-<p>Empowering communities through sustainable development projects.</p>
-
-</div>
-
-</div>
-
-<div class="coming-box">
-
-<h3>🚀 Launching Soon</h3>
-
-<p>
-
-The foundation is currently under development. Donations and volunteering opportunities will be available after the official launch.
-
-</p>
-
-<a  href="https://wa.me/919530106832" class="btn gold">Coming Soon</a>
-
-</div>
-
-</div>
-
-</section>
-</section>
-<div class="container">
+<section id="foundation" style="padding-top:0"><div class="wrap">
+<div class="sec-kicker">Future Initiative</div>
 <h2>AK Foundation</h2>
-<p><strong>Coming Soon.</strong> A future initiative dedicated to education, healthcare and community support.</p>
+<p class="sub">Creating impact beyond business — education, healthcare and community support. <strong style="color:var(--gold2)">Coming Soon.</strong></p>
+<div class="grid">
+<div class="card"><div class="icon">🎓</div><h3>Education</h3><p>Scholarships, digital learning and skill development programs.</p></div>
+<div class="card"><div class="icon">❤️</div><h3>Healthcare</h3><p>Medical support, awareness campaigns and healthcare accessibility.</p></div>
+<div class="card"><div class="icon">🌱</div><h3>Community</h3><p>Empowering communities through sustainable development projects.</p></div>
 </div>
-</section>
+</div></section>
 
-<div class="container">
-<h2>Contact</h2>
-<p>Email: alfajkhilji27@gmail.com</p>
-<p>Instagram: @alfaj__ak</p>
-<p>WhatsApp: +919530106832</p>
+<section id="contact" class="contact" style="padding-top:0"><div class="wrap">
+<div class="sec-kicker">Contact</div>
+<h2>Let's Build Something Extraordinary</h2>
+<p class="sub">Business partnerships, brand collaborations, ya koi achha mauka — ek message ki doori par.</p>
+<div class="btns">
+<a class="btn btn-gold" href="https://wa.me/919530106832" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn btn-line" href="https://www.instagram.com/alfaj__ak" target="_blank" rel="noopener">Instagram @alfaj__ak</a>
+<a class="btn btn-line" href="mailto:alfajkhilji27@gmail.com">Email</a>
 </div>
-</section>
-<section class="luxury-section faq-section" id="faq">
-
-<div class="container">
-
-<span class="section-tag">Frequently Asked Questions</span>
-
-<h2 class="luxury-title">
-Questions &
-<span>Answers</span>
-</h2>
-
-<div class="luxury-line"></div>
-
-<div class="faq-box">
-
-<div class="faq-item">
-<button class="faq-question">
-What is AK Ventures?
-<span>+</span>
-</button>
-<div class="faq-answer">
-<p>
-AK Ventures is a multi-business platform focused on finance, healthcare, real estate, strategic partnerships, investment opportunities and future social initiatives.
-</p>
-</div>
-</div>
-
-<div class="faq-item">
-<button class="faq-question">
-How can I collaborate with AK Ventures?
-<span>+</span>
-</button>
-<div class="faq-answer">
-<p>
-You can connect with us through WhatsApp, Email or Instagram for business partnerships, investments, brand collaborations and professional opportunities.
-</p>
-</div>
-</div>
-
-<div class="faq-item">
-<button class="faq-question">
-Is AK Foundation active?
-<span>+</span>
-</button>
-<div class="faq-answer">
-<p>
-AK Foundation is currently under development. It will focus on education, healthcare, financial awareness and community welfare in the future.
-</p>
-</div>
-</div>
-
-<div class="faq-item">
-<button class="faq-question">
-How can I contact AK Ventures?
-<span>+</span>
-</button>
-<div class="faq-answer">
-<p>
-
-📱 WhatsApp:
-<a href="https://wa.me/919530106832" target="_blank">
-+91 9530106832
-</a>
-
-<br><br>
-
-📧 Email:
-<a href="mailto:alfajkhilji27@gmail.com">
-alfajkhilji27@gmail.com
-</a>
-
-<br><br>
-
-📷 Instagram:
-<a href="https://instagram.com/alfaj__ak" target="_blank">
-@alfaj__ak
-</a>
-
-</p>
-</div>
-</div>
-
-<div class="faq-item">
-<button class="faq-question">
-Do you offer investment or business consultation?
-<span>+</span>
-</button>
-<div class="faq-answer">
-<p>
-Yes. AK Ventures is building services around financial knowledge, business strategy, healthcare, real estate and long-term partnerships. More professional services will be introduced gradually.
-</p>
-</div>
-</div>
-
-</div>
-
-</div>
-
-</section>
-<section class="luxury-section contact-section reveal" id="contact">
-
-<div class="container">
-
-<span class="section-tag">Get In Touch</span>
-
-<h2 class="luxury-title">
-
-Let's Build
-<span>Something Extraordinary</span>
-
-</h2>
-
-<div class="luxury-line"></div>
-
-<p class="luxury-text">
-
-Whether you're looking for business partnerships, investment opportunities, financial guidance, healthcare collaborations, real estate consulting, brand promotions, or future projects, AK Ventures welcomes meaningful conversations. Every great opportunity starts with a single connection.
-
-</p>
-
-<div class="contact-grid">
-
-<div class="contact-card">
-<h3>📱 WhatsApp</h3>
-<p>Available for business discussions and quick communication.</p>
-<a href="https://wa.me/919530106832"class="btn gold">Chat Now</a>
-</div>
-
-<div class="contact-card">
-<h3>📧 Email</h3>
-<p>Official inquiries, collaborations and partnerships.</p>
-<a href="mailto:alfajkhilji27@gmail.com"class="btn white">Send Email</a>
-</div>
-
-<div class="contact-card"> 
-<h3>📷 Instagram</h3>
-<p>Follow updates, financial content and business news.</p>
-<a href="https://instagram.com/alfaj__ak"
-target="_blank"class="btn gold">Visit Profile</a>
-</div>
-
-<div class="contact-card">
-<h3>📍 Location</h3>
-<p>India • Available for online & offline collaborations.</p>
-<a href="https://wa.me/919530106832"class="btn white">View Details</a>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="legal-section reveal">
-
-<div class="container">
-
-<h2>More Information</h2>
-
-<div class="service-grid">
-
-<a href="founder.html" class="service-link">
-
-<div class="service-card">
-
-<div class="number">01</div>
-
-<h3>Founder</h3>
-
-<p>Know more about the Founder of AK Ventures.</p>
-
-</div>
-
-</a>
-
-<a href="privacy.html" class="service-link">
-
-<div class="service-card">
-
-<div class="number">02</div>
-
-<h3>Privacy Policy</h3>
-
-<p>Read our privacy practices.</p>
-
-</div>
-
-</a>
-
-<a href="terms.html" class="service-link">
-
-<div class="service-card">
-
-<div class="number">03</div>
-
-<h3>Terms & Conditions</h3>
-
-<p>Read website terms.</p>
-
-</div>
-
-</a>
-
-<a href="disclaimer.html" class="service-link">
-
-<div class="service-card">
-
-<div class="number">04</div>
-
-<h3>Disclaimer</h3>
-
-<p>Important legal information.</p>
-
-</div>
-
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<footer class="premium-footer">
-
-<div class="container">
-
-<div class="footer-grid">
-
-<div>
-
-<h2 class="footer-logo">
-AK <span>Ventures</span>
-</h2>
-
-<p>
-
-Building Wealth. Creating Impact.
-
-A future-focused business platform connecting finance, healthcare, real estate, strategic partnerships and social initiatives under one vision.
-
-</p>
-
-</div>
-
-<div>
-
-<h3>Quick Links</h3>
-
-<ul class="footer-links">
-
-<li><a href="#home">Home</a></li>
-
-<li><a href="#services">Services</a></li>
-
-<li><a href="#medical">Healthcare</a></li>
-
-<li><a href="#finance">Finance</a></li>
-
-<li><a href="#realestate">Real Estate</a></li>
-
-<li><a href="#foundation">Foundation</a></li>
-<li><a href="founder.html">Founder</a></li>
-
-<li><a href="privacy.html">Privacy Policy</a></li>
-
-<li><a href="terms.html">Terms & Conditions</a></li>
-
-<li><a href="disclaimer.html">Disclaimer</a></li>
-</ul>
-
-</div>
-
-<div>
-
-<h3>Business Areas</h3>
-
-<ul class="footer-links">
-
-<li>Investment Management</li>
-
-<li>Business Partnerships</li>
-
-<li>Brand Collaboration</li>
-
-<li>Rental Solutions</li>
-
-<li>Financial Knowledge</li>
-
-<li>Healthcare Services</li>
-
-</ul>
-
-</div>
-
-</div>
-
-<div class="footer-bottom">
-
-<p>
-
-© 2026 AK Ventures • All Rights Reserved
-
-</p>
-<p> 
-  
-  ALFAJ KHILJI
-  
-  </p>
-<p>
-
-Designed with Vision • Built for Growth
-
-</p>
-
-</div>
-
-</div>
-
+</div></section>
+
+<footer>
+<div class="logo" style="font-size:18px;margin-bottom:10px">AK <span>VENTURES</span></div>
+<p>Building Wealth • Creating Impact • Inspiring Excellence</p>
+<p style="margin-top:10px"><a href="products.html">Daily Deals</a> • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="disclaimer.html">Disclaimer</a></p>
+<p style="margin-top:10px">© 2026 AK Ventures. All rights reserved.</p>
 </footer>
-<!-- Floating WhatsApp -->
-<a href="https://wa.me/919530106832" class="floating-whatsapp">
-💬
-</a>
 
-<!-- Scroll Progress -->
-<div id="progress-bar"></div>
-
-
-
-
-<!-- ========================= -->
-<!-- AK AI Assistant -->
-<!-- ========================= -->
-
-
-<div class="ai-circle">
-🤖
-</div>
-
-<div class="ai-text">
-<span>AK AI</span>
-<small>Assistant</small>
-</div>
-
-</div>
-
-<div class="ak-ai-chat" id="aiChat">
-
-<div class="ai-header">
-
-<div>
-
-<h3>AK AI Assistant</h3>
-
-<p>🟢 Online</p>
-
-</div>
-
-<button id="closeAI">✕</button>
-
-</div>
-
-<div class="ai-body" id="chatBody">
-
-<div class="bot-message">
-
-👋 Welcome to <b>AK Ventures</b>.
-
-<br><br>
-
-I'm <b>AK AI Assistant</b>.
-
-<br><br>
-
-How can I help you today?
-
-</div>
-
-<div class="quick-buttons">
-
-<button class="quick-btn">📈 Finance</button>
-
-<button class="quick-btn">🏥 Healthcare</button>
-
-<button class="quick-btn">🏢 Real Estate</button>
-
-<button class="quick-btn">🤝 Partnership</button>
-
-<button class="quick-btn">📞 Contact</button>
-
-<button class="quick-btn">❓ FAQ</button>
-
-</div>
-
-</div>
-
-<div class="ai-footer">
-
-<input
-type="text"
-id="userInput"
-placeholder="Ask AK AI..."
-autocomplete="off"
->
-
-<button id="sendBtn">
-
-➤
-
-</button>
-
-</div>
-
-</div>
-<script src="script.js"></script>
-<div class="cursor-dot"></div>
-<div class="cursor-outline"></div>
+<a class="wa" href="https://wa.me/919530106832" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
 </body>
 </html>
