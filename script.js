@@ -138,3 +138,44 @@ function frame(){
 window.addEventListener('resize',resize);
 resize();requestAnimationFrame(frame);
 })();
+
+/* ===== Journey: scroll progress + sticky explore bar ===== */
+(function(){
+ var bar=document.createElement('div');bar.className='scroll-progress';document.body.appendChild(bar);
+ var NEXT={
+  'index.html':['products.html',"Today's Best Deal",'One checked deal is waiting'],
+  '':'',
+  'finance.html':['share-market-basics.html','Share Market Basics','Start from zero, in simple words'],
+  'healthcare.html':['realestate.html','Real Estate','The next lobby: property, explained honestly'],
+  'realestate.html':['collaboration.html','Partnerships','Growth together, on one platform'],
+  'collaboration.html':['products.html','Daily Deals','See what is live today'],
+  'foundation.html':['founder.html','Meet the Founder','The story behind AK Ventures'],
+  'founder.html':['products.html','Daily Deals','See the work, live today'],
+  'products.html':['insights.html','Insights & Guides','Learn something before you leave'],
+  'insights.html':['share-market-basics.html','Share Market Basics','The first guide most people open'],
+  'share-market-basics.html':['meesho-earning-guide.html','Meesho Earning Guide','Next: how earning on Meesho really works'],
+  'meesho-earning-guide.html':['online-earning-guide.html','Online Earning Guide','Next: starting with just a phone'],
+  'online-earning-guide.html':['products.html','Daily Deals','See a live example today'],
+  'privacy.html':['index.html','Back to Home','Continue exploring AK Ventures'],
+  'terms.html':['index.html','Back to Home','Continue exploring AK Ventures'],
+  'disclaimer.html':['insights.html','Insights & Guides','Honest learning, no false claims']
+ };
+ var page=(location.pathname.split('/').pop()||'index.html');
+ var nxt=NEXT[page]||NEXT['index.html'];
+ var sticky=null;
+ if(nxt){
+  sticky=document.createElement('div');sticky.className='sticky-explore';
+  sticky.innerHTML='<div class="se-text"><b>Next: '+nxt[1]+'</b>'+nxt[2]+'</div><a href="'+nxt[0]+'">Explore \u2192</a>';
+  document.body.appendChild(sticky);
+ }
+ function onScroll(){
+  var h=document.documentElement;
+  var max=h.scrollHeight-h.clientHeight;
+  var p=max>0?(h.scrollTop/max):0;
+  bar.style.width=(p*100)+'%';
+  if(sticky){ if(p>0.18 && p<0.93) sticky.classList.add('show'); else sticky.classList.remove('show'); }
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',onScroll);
+ onScroll();
+})();
