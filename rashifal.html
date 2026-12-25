@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Alfaj AK, Founder of AK Ventures">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Today's Rashifal — Daily Horoscope | AK Ventures</title>
+<meta name="description" content="Free daily rashifal for all 12 zodiac signs by AK Ventures — Aries to Pisces with work, money, health, lucky number and lucky colour. Light, positive and for entertainment only.">
+<meta property="og:title" content="Today's Rashifal — Daily Horoscope | AK Ventures">
+<meta property="og:description" content="Pick your zodiac sign and read today's light, positive rashifal with lucky number and lucky colour. For entertainment only.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfajkhilji27-source.github.io/ak-ventures/rashifal.html">
+<meta property="og:image" content="https://alfajkhilji27-source.github.io/ak-ventures/IMG_0252.jpeg">
+<link rel="canonical" href="https://alfajkhilji27-source.github.io/ak-ventures/rashifal.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia' font-weight='bold'>AK</text></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="luxury.css">
+<script>try{var t=localStorage.getItem('ak-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Today's Rashifal — AK Ventures","url":"https://alfajkhilji27-source.github.io/ak-ventures/rashifal.html","applicationCategory":"EntertainmentApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Alfaj AK","jobTitle":"Founder of AK Ventures"}}</script>
+<style>
+.rashi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:820px){.rashi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.rashi-grid{grid-template-columns:repeat(2,1fr)}}
+.rashi-card{font-family:Arial,sans-serif;text-align:center;padding:20px 10px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .2s,transform .2s}
+.rashi-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.rashi-card.on{border-color:var(--gold);background:linear-gradient(160deg,var(--card),var(--bg2))}
+.rashi-sym{font-size:34px;color:var(--gold2);line-height:1}
+.rashi-name{font-weight:bold;font-size:16px;margin-top:8px}
+.rashi-hindi{font-size:13px;color:var(--muted)}
+.rashi-dates{font-size:12px;color:var(--muted);margin-top:4px}
+.rashi-part{border:1px solid var(--line);border-radius:16px;padding:18px 22px;background:var(--bg);margin-top:14px}
+.rashi-part h3{color:var(--gold2);font-size:17px;margin-bottom:6px}
+.rashi-part p{font-family:Arial,sans-serif;font-size:15px;line-height:1.65;color:var(--muted);margin:0}
+.rashi-lucky{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:520px){.rashi-lucky{grid-template-columns:1fr}}
+.rashi-disclaimer{border:2px solid var(--gold);border-radius:16px;padding:18px 22px;background:var(--bg);font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:var(--text);text-align:center}
+</style>
+</head>
+<body class="page-rashifal">
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">AK <span>VENTURES</span></a>
+<button class="menu-btn" aria-label="Menu">☰</button>
+<div class="navlinks"><a href="index.html">Home</a><a href="finance.html">Finance</a><a href="healthcare.html">Healthcare</a><a href="realestate.html">Real Estate</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a></div>
+</nav></div></header>
+<main>
+<div class="hero"><div class="kicker">AK Ventures • Daily Rashifal</div><h1>TODAY'S RASHIFAL</h1><div class="tag">A Light Start to Your Day</div><p id="rashiToday">Pick your zodiac sign below and read today's rashifal — work, money, health, lucky number and lucky colour.</p></div>
+
+<section style="padding-top:20px"><div class="wrap">
+<div class="rashi-disclaimer">For entertainment only — this does not predict your future. Apne faisle apni samajh se lo.</div>
+<div class="tool-box" style="margin-top:24px">
+<div class="rashi-grid" id="rashiGrid"></div>
+<div id="rashiResult" style="margin-top:26px">
+<p class="tool-note" style="text-align:center">Tap your sign above to see today's reading.</p>
+</div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">How to Read It</div><h2>Enjoy It, Lightly</h2>
+<div class="grid">
+<div class="card reveal"><div class="icon">☀️</div><h3>A Fresh Reading Daily</h3><p>Each sign gets a new reading every day — general mood, work and money, health, plus a lucky number and colour for fun.</p></div>
+<div class="card reveal"><div class="icon">😊</div><h3>Positive and Simple</h3><p>No fear, no heavy warnings, nothing to buy. Just a few cheerful lines to start the day with a smile.</p></div>
+<div class="card reveal"><div class="icon">🧭</div><h3>Your Decisions Stay Yours</h3><p>Big choices — money, health, family — deserve your own thinking and trusted advice, never a horoscope line.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Honest Answers</div><h2>Rashifal Questions</h2>
+<div class="faq">
+<details><summary>Does this rashifal predict my future?</summary><p>No. It is written for entertainment only and does not predict anything. Please make your decisions with your own understanding.</p></details>
+<details><summary>How do I find my sign?</summary><p>Match your birth date with the date range shown on each card. If your birthday falls on a border date, read both signs and enjoy whichever you like.</p></details>
+<details><summary>Will my reading change tomorrow?</summary><p>Yes. Every sign gets a fresh combination of lines each day, with a new lucky number and colour.</p></details>
+<details><summary>Do I need to buy any remedy or service?</summary><p>Never. AK Ventures sells no remedies, consultations or lucky items. This page is free and stays free.</p></details>
+</div></div></section>
+
+<section class="continue-exploring"><div class="wrap"><div class="sec-kicker">Keep Going</div><h2>Continue Exploring</h2><p class="sub">The journey does not end here — choose your next lobby.</p><div class="ce-grid"><a class="ce-card reveal" href="quiz.html"><div class="ce-kicker">Daily Quiz</div><h3>🧠 Today's Money Quiz</h3><p>5 new money questions every day with instant answers.</p><span class="ce-go">Play the quiz <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="cricket.html"><div class="ce-kicker">Cricket Corner</div><h3>🏏 Cricket Corner</h3><p>Formats, powerplay, DRS and net run rate explained simply.</p><span class="ce-go">Open Cricket Corner <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="insights.html"><div class="ce-kicker">Reading</div><h3>Insights</h3><p>Ideas and articles from the AK Ventures desk.</p><span class="ce-go">Read Insights <span class="ns-arrow">→</span></span></a></div><a class="ce-home" href="index.html">← Back to Home</a></div></section>
+</main>
+<footer>
+<div class="logo" style="font-size:18px">AK <span>VENTURES</span></div>
+<p style="margin-top:8px">Building Wealth • Creating Impact • Inspiring Excellence</p>
+<div class="flinks"><a href="finance.html">Finance</a><a href="sip-calculator.html">SIP Calculator</a><a href="emi-calculator.html">EMI Calculator</a><a href="fd-calculator.html">FD Calculator</a><a href="lumpsum-calculator.html">Lumpsum Calculator</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div>
+<p>Contact: <a href="https://www.instagram.com/alfaj__ak" target="_blank" rel="noopener">Instagram @alfaj__ak</a> • <a href="mailto:alfajkhilji27@gmail.com">alfajkhilji27@gmail.com</a></p>
+<p style="margin-top:10px">© 2026 AK Ventures. All rights reserved.<br>Founder of AK Ventures — Alfaj AK</p>
+</footer>
+<script src="script.js"></script>
+<script>
+(function(){
+var SIGNS=[
+["Aries","Mesh","♈","21 Mar – 19 Apr"],["Taurus","Vrishabh","♉","20 Apr – 20 May"],
+["Gemini","Mithun","♊","21 May – 20 Jun"],["Cancer","Kark","♋","21 Jun – 22 Jul"],
+["Leo","Singh","♌","23 Jul – 22 Aug"],["Virgo","Kanya","♍","23 Aug – 22 Sep"],
+["Libra","Tula","♎","23 Sep – 22 Oct"],["Scorpio","Vrishchik","♏","23 Oct – 21 Nov"],
+["Sagittarius","Dhanu","♐","22 Nov – 21 Dec"],["Capricorn","Makar","♑","22 Dec – 19 Jan"],
+["Aquarius","Kumbh","♒","20 Jan – 18 Feb"],["Pisces","Meen","♓","19 Feb – 20 Mar"]];
+var GENERAL=[
+"A calm, steady day is on the cards. Small tasks finished early will leave your evening free and relaxed.",
+"Your energy feels bright today. A short conversation with an old friend may bring a welcome smile.",
+"Today suits planning more than rushing. Write your top three tasks and enjoy ticking them off one by one.",
+"A pleasant surprise in a small form may brighten the afternoon. Keep your mood open and light.",
+"Family time feels rewarding today. A shared meal or a simple phone call can lift everyone's mood.",
+"Your patience is your strength today. Things move at their own pace, and that is perfectly fine.",
+"A tidy space will clear your mind today. Even ten minutes of organising can change the feel of the day.",
+"Curiosity leads the way today. Learning one small new thing will feel surprisingly satisfying."];
+var WORK=[
+"At work, steady effort gets noticed. Finish the pending task before starting anything new.",
+"Money matters look balanced. A small saving today quietly adds up over the month.",
+"A colleague's idea may help you. Listen fully before deciding — teamwork shines today.",
+"Review your spending with a calm mind. One unnecessary expense is easy to trim.",
+"A new opportunity may appear in a casual conversation. Note it down and think it over tonight.",
+"Your practical side is strong today. Comparing prices before buying will serve you well.",
+"Focus on one main goal at work. Scattered effort slows you; single focus moves you ahead.",
+"A patient approach to money suits today. Avoid hurry in any payment or purchase decision."];
+var HEALTH=[
+"Your body asks for simple care today — enough water, a light walk and timely meals.",
+"Rest is productive too. A short break between tasks will keep your energy even.",
+"Fresh air suits you today. Step outside for a few minutes and breathe deeply.",
+"Light, home-style food will feel best today. Keep the evening calm and screen time low.",
+"Stretch gently in the morning. Small movement keeps the whole day feeling easier.",
+"Sleep on time tonight — tomorrow's energy is built by tonight's rest.",
+"A cheerful mood supports good health. Music or a funny video can be today's small medicine.",
+"Keep posture in mind while working. Little corrections prevent evening tiredness."];
+var COLOURS=["Golden Yellow","Royal Blue","Emerald Green","Maroon","Sky Blue","Orange","White","Purple","Rose Pink","Teal","Cream","Silver Grey"];
+function hashSeed(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+var now=new Date();
+var dateKey=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
+var dateText=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('rashiToday').textContent='Rashifal for '+dateText+'. Pick your zodiac sign below — work, money, health, lucky number and lucky colour.';
+var grid=document.getElementById('rashiGrid'),result=document.getElementById('rashiResult');
+SIGNS.forEach(function(s,i){
+ var b=document.createElement('button');
+ b.className='rashi-card';b.type='button';
+ b.innerHTML='<div class="rashi-sym">'+s[2]+'</div><div class="rashi-name">'+s[0]+'</div><div class="rashi-hindi">'+s[1]+'</div><div class="rashi-dates">'+s[3]+'</div>';
+ b.addEventListener('click',function(){show(i,b);});
+ grid.appendChild(b);
+});
+function pick(rand,arr){return arr[Math.floor(rand()*arr.length)];}
+function show(i,btn){
+ grid.querySelectorAll('.rashi-card').forEach(function(c){c.classList.remove('on');});
+ btn.classList.add('on');
+ var rand=rng(hashSeed('ak-rashifal-'+dateKey+'-'+i));
+ var s=SIGNS[i];
+ var luckyNum=1+Math.floor(rand()*99);
+ var luckyColour=pick(rand,COLOURS);
+ result.innerHTML=
+ '<h2 style="text-align:center">'+s[2]+' '+s[0]+' ('+s[1]+')</h2>'+
+ '<p class="tool-note" style="text-align:center">'+dateText+' • '+s[3]+'</p>'+
+ '<div class="rashi-part"><h3>🌤️ Your Day</h3><p>'+pick(rand,GENERAL)+'</p></div>'+
+ '<div class="rashi-part"><h3>💼 Work and Money</h3><p>'+pick(rand,WORK)+'</p></div>'+
+ '<div class="rashi-part"><h3>🌿 Health</h3><p>'+pick(rand,HEALTH)+'</p></div>'+
+ '<div class="rashi-lucky">'+
+ '<div class="tool-res total"><div class="lbl">Lucky Number</div><div class="amt">'+luckyNum+'</div></div>'+
+ '<div class="tool-res gains"><div class="lbl">Lucky Colour</div><div class="amt" style="font-size:clamp(20px,3.4vw,28px)">'+luckyColour+'</div></div>'+
+ '</div>'+
+ '<p class="tool-note" style="margin-top:16px;text-align:center">For entertainment only — this does not predict your future.</p>';
+ result.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+})();
+</script>
+</body>
+</html>

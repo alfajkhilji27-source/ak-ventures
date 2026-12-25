@@ -26,12 +26,21 @@ var ctx=canvas.getContext('2d');
 var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,1.6);
 var mobile=window.innerWidth<760;
 function resize(){W=window.innerWidth;H=window.innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);build();}
-var COLORS={home:'212,175,55',finance:'46,230,168',healthcare:'45,212,191',realestate:'240,179,94',collaboration:'138,182,255',foundation:'255,179,122',products:'245,213,118',founder:'232,199,102',insights:'196,167,255',guide:'196,167,255',legal:'212,175,55'};
+var COLORS={home:'212,175,55',finance:'46,230,168',healthcare:'45,212,191',realestate:'240,179,94',collaboration:'138,182,255',foundation:'255,179,122',products:'245,213,118',founder:'232,199,102',insights:'196,167,255',guide:'196,167,255',legal:'212,175,55',market:'46,230,168',gold:'240,201,74',currency:'126,226,160',bmi:'45,212,191',age:'255,179,217',homecost:'240,179,94',quiz:'255,209,102',rashifal:'183,156,255',cricket:'142,224,106'};
 var C=COLORS[page]||COLORS.home;
-var parts=[],nodes=[],buildings=[],candles=[],t=0;
+var parts=[],nodes=[],buildings=[],candles=[],glyphs=[],coins=[],confetti=[],t=0;
 function rnd(a,b){return a+Math.random()*(b-a)}
 function build(){
- parts=[];nodes=[];buildings=[];candles=[];
+ parts=[];nodes=[];buildings=[];candles=[];glyphs=[];coins=[];confetti=[];
+ var GLYPH={currency:'₹$€£¥',quiz:'????★',rashifal:'♈♉♊♋♌♍♎♏♐♑♒♓'};
+ var chars=GLYPH[page]||'';
+ var gn=mobile?14:24;
+ for(var gi=0;gi<gn&&chars;gi++)glyphs.push({x:rnd(0,W),y:rnd(0,H),s:rnd(.25,.7),size:rnd(18,44),ph:rnd(0,6.28),ch:chars[Math.floor(Math.random()*chars.length)]});
+ var cn=mobile?16:30;
+ for(var ci=0;ci<cn;ci++)coins.push({x:rnd(0,W),y:rnd(-H,H),r:rnd(7,17),s:rnd(.5,1.4),ph:rnd(0,6.28),spin:rnd(.02,.06)});
+ var CONF=['255,179,217','245,213,118','126,226,160','138,182,255','255,150,150'];
+ var fn=mobile?36:70;
+ for(var fi=0;fi<fn;fi++)confetti.push({x:rnd(0,W),y:rnd(-H,H),w:rnd(5,10),h:rnd(8,15),s:rnd(.7,1.8),ph:rnd(0,6.28),rot:rnd(0,6.28),vr:rnd(-.06,.06),col:CONF[fi%CONF.length]});
  var n=mobile?42:90;
  for(var i=0;i<n;i++)parts.push({x:rnd(0,W),y:rnd(0,H),r:rnd(.7,2.6),s:rnd(.12,.55),ph:rnd(0,6.28),dr:rnd(-.18,.18)});
  var nn=mobile?22:38;
@@ -121,17 +130,117 @@ function sparkleScene(){
   ctx.strokeStyle='rgba('+C+','+a+')';ctx.lineWidth=1.4;
   ctx.beginPath();ctx.moveTo(sx-r,sy);ctx.lineTo(sx+r,sy);ctx.moveTo(sx,sy-r);ctx.lineTo(sx,sy+r);ctx.stroke();}
 }
+function goldScene(){
+ var i,c,flip;
+ for(i=0;i<coins.length;i++){c=coins[i];
+  c.y+=c.s;c.x+=Math.sin(t*.01+c.ph)*.6;
+  if(c.y>H+24){c.y=-24;c.x=rnd(0,W)}
+  flip=Math.abs(Math.cos(t*c.spin+c.ph));
+  ctx.save();ctx.translate(c.x,c.y);ctx.scale(Math.max(.18,flip),1);
+  var g=ctx.createRadialGradient(-c.r*.35,-c.r*.35,c.r*.15,0,0,c.r);
+  g.addColorStop(0,'rgba(255,240,180,.95)');g.addColorStop(.6,'rgba(240,201,74,.85)');g.addColorStop(1,'rgba(168,132,42,.85)');
+  ctx.beginPath();ctx.arc(0,0,c.r,0,6.29);ctx.fillStyle=g;
+  ctx.shadowColor='rgba(240,201,74,.9)';ctx.shadowBlur=14;ctx.fill();ctx.shadowBlur=0;
+  ctx.beginPath();ctx.arc(0,0,c.r*.68,0,6.29);ctx.strokeStyle='rgba(120,90,20,.65)';ctx.lineWidth=1.6;ctx.stroke();
+  ctx.fillStyle='rgba(120,90,20,.8)';ctx.font='bold '+Math.round(c.r*.95)+'px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('₹',0,1);
+  ctx.restore();}
+ sparkleScene();
+}
+function glyphScene(rise){
+ var i,g;
+ for(i=0;i<glyphs.length;i++){g=glyphs[i];
+  g.y-=g.s*(rise?1:.55);g.x+=Math.sin(t*.008+g.ph)*.5;
+  if(g.y<-50){g.y=H+50;g.x=rnd(0,W)} if(g.x<-50)g.x=W+50; if(g.x>W+50)g.x=-50;
+  var a=.16+.4*Math.abs(Math.sin(t*.015+g.ph));
+  ctx.save();ctx.translate(g.x,g.y);ctx.rotate(Math.sin(t*.006+g.ph)*.22);
+  ctx.font='bold '+g.size+'px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='rgba('+C+','+a+')';ctx.shadowColor='rgba('+C+',.95)';ctx.shadowBlur=16;
+  ctx.fillText(g.ch,0,0);ctx.restore();}
+ particles(false);
+}
+function confettiScene(){
+ var i,c;
+ for(i=0;i<confetti.length;i++){c=confetti[i];
+  c.y+=c.s;c.x+=Math.sin(t*.012+c.ph)*.9;c.rot+=c.vr;
+  if(c.y>H+20){c.y=-20;c.x=rnd(0,W)}
+  ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.rot);
+  ctx.fillStyle='rgba('+c.col+',.75)';ctx.shadowColor='rgba('+c.col+',.8)';ctx.shadowBlur=7;
+  ctx.fillRect(-c.w/2,-c.h/2,c.w,c.h);ctx.restore();}
+ particles(true);
+}
+function rashifalScene(){
+ var i,p,a;
+ for(i=0;i<parts.length;i++){p=parts[i];
+  a=.25+.7*Math.abs(Math.sin(t*.025+p.ph));
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r*.8,0,6.29);
+  ctx.fillStyle='rgba(235,230,255,'+a+')';ctx.shadowColor='rgba('+C+',.95)';ctx.shadowBlur=10;ctx.fill();ctx.shadowBlur=0;}
+ var cx=W*.78,cy=H*.34,R=Math.min(W,H)*.30,rot=t*.0016;
+ ctx.save();ctx.translate(cx,cy);
+ ctx.beginPath();ctx.arc(0,0,R,0,6.29);ctx.strokeStyle='rgba('+C+',.34)';ctx.lineWidth=1.4;ctx.stroke();
+ ctx.beginPath();ctx.arc(0,0,R*.78,0,6.29);ctx.strokeStyle='rgba('+C+',.20)';ctx.stroke();
+ var SYM='♈♉♊♋♌♍♎♏♐♑♒♓';
+ for(i=0;i<12;i++){var ang=rot+i*Math.PI/6;
+  var sx=Math.cos(ang)*R,sy=Math.sin(ang)*R;
+  ctx.font='bold '+Math.round(R*.13)+'px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='rgba('+C+',.75)';ctx.shadowColor='rgba('+C+',.95)';ctx.shadowBlur=13;
+  ctx.fillText(SYM[i],sx,sy);ctx.shadowBlur=0;
+  ctx.beginPath();ctx.moveTo(Math.cos(ang)*R*.78,Math.sin(ang)*R*.78);ctx.lineTo(sx,sy);
+  ctx.strokeStyle='rgba('+C+',.16)';ctx.lineWidth=1;ctx.stroke();}
+ var mg=ctx.createRadialGradient(0,0,4,0,0,R*.5);
+ mg.addColorStop(0,'rgba(255,244,200,.55)');mg.addColorStop(1,'rgba(255,244,200,0)');
+ ctx.fillStyle=mg;ctx.beginPath();ctx.arc(0,0,R*.5,0,6.29);ctx.fill();
+ ctx.beginPath();ctx.arc(0,0,R*.10,0,6.29);ctx.fillStyle='rgba(255,240,190,.9)';
+ ctx.shadowColor='rgba(255,220,130,.95)';ctx.shadowBlur=26;ctx.fill();ctx.shadowBlur=0;
+ for(i=0;i<3;i++){var oa=-rot*(2+i)+i*2.1,orad=R*(.34+i*.17);
+  ctx.beginPath();ctx.arc(Math.cos(oa)*orad,Math.sin(oa)*orad,3.4+i*1.3,0,6.29);
+  ctx.fillStyle='rgba('+C+',.95)';ctx.shadowColor='rgba('+C+',.95)';ctx.shadowBlur=14;ctx.fill();ctx.shadowBlur=0;}
+ ctx.restore();
+}
+function cricketScene(){
+ var i,lx,beam;
+ for(i=0;i<4;i++){lx=W*(.08+i*.28);
+  beam=ctx.createLinearGradient(lx,0,lx+(i<2?90:-90),H*.85);
+  beam.addColorStop(0,'rgba(230,255,210,.13)');beam.addColorStop(1,'rgba(230,255,210,0)');
+  ctx.fillStyle=beam;ctx.beginPath();
+  ctx.moveTo(lx-9,-6);ctx.lineTo(lx+9,-6);
+  ctx.lineTo(lx+(i<2?150:-150),H*.85);ctx.lineTo(lx+(i<2?30:-30),H*.85);
+  ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(lx,4,7,0,6.29);ctx.fillStyle='rgba(245,255,230,.95)';
+  ctx.shadowColor='rgba(200,255,170,.95)';ctx.shadowBlur=30;ctx.fill();ctx.shadowBlur=0;}
+ var bx=((t*2.6)%(W+240))-120;
+ var bounce=Math.abs(Math.sin(t*.045));
+ var by=H*.82-bounce*H*.30,br=17;
+ ctx.beginPath();ctx.ellipse(bx,H*.85,br*1.15,5,0,0,6.29);
+ ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
+ var g=ctx.createRadialGradient(bx-br*.4,by-br*.4,br*.2,bx,by,br);
+ g.addColorStop(0,'rgba(255,170,150,.98)');g.addColorStop(.55,'rgba(205,40,40,.95)');g.addColorStop(1,'rgba(120,14,14,.95)');
+ ctx.beginPath();ctx.arc(bx,by,br,0,6.29);ctx.fillStyle=g;
+ ctx.shadowColor='rgba(220,60,60,.8)';ctx.shadowBlur=18;ctx.fill();ctx.shadowBlur=0;
+ ctx.save();ctx.translate(bx,by);ctx.rotate(t*.06);
+ ctx.strokeStyle='rgba(255,240,230,.9)';ctx.lineWidth=1.7;ctx.setLineDash([4,3]);
+ ctx.beginPath();ctx.arc(-br*.42,0,br*.72,-1.15,1.15);ctx.stroke();
+ ctx.beginPath();ctx.arc(br*.42,0,br*.72,Math.PI-1.15,Math.PI+1.15);ctx.stroke();
+ ctx.restore();ctx.setLineDash([]);
+ particles(false);
+}
 var running=true;
 document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running)requestAnimationFrame(frame)});
 function frame(){
  if(!running)return;
  t++;ctx.clearRect(0,0,W,H);
- if(page==='finance')chartScene();
- else if(page==='healthcare')pulseScene();
- else if(page==='realestate')skylineScene();
+ if(page==='finance'||page==='market')chartScene();
+ else if(page==='healthcare'||page==='bmi')pulseScene();
+ else if(page==='realestate'||page==='homecost')skylineScene();
  else if(page==='collaboration')networkScene();
  else if(page==='foundation'||page==='founder')raysScene();
  else if(page==='products')sparkleScene();
+ else if(page==='gold')goldScene();
+ else if(page==='currency')glyphScene(true);
+ else if(page==='quiz')glyphScene(false);
+ else if(page==='age')confettiScene();
+ else if(page==='rashifal')rashifalScene();
+ else if(page==='cricket')cricketScene();
  else particles(page==='home');
  requestAnimationFrame(frame);
 }
@@ -163,6 +272,15 @@ resize();requestAnimationFrame(frame);
   'emi-calculator.html':['fd-calculator.html','FD Calculator','Next: safe saving, steady interest'],
   'fd-calculator.html':['lumpsum-calculator.html','Lumpsum Calculator','Next: one investment, years of compounding'],
   'lumpsum-calculator.html':['finance-deep-guide.html','Finance Guide','Next: learn money from zero'],
+  'market-update.html':['gold-rate.html','Gold Rate','Next: live gold and silver rates'],
+  'gold-rate.html':['currency-converter.html','Currency Converter','Next: dollar to rupee, live'],
+  'currency-converter.html':['quiz.html',"Today's Money Quiz",'Next: 5 sawal, kitna jaante ho?'],
+  'bmi-calculator.html':['healthcare.html','Healthcare','Next: sehat ki sahi jaankari'],
+  'age-calculator.html':['rashifal.html','Daily Rashifal','Next: aaj ka rashifal dekho'],
+  'home-cost-calculator.html':['realestate.html','Real Estate','Next: plot aur kagaz ki samajh'],
+  'quiz.html':['share-market-basics.html','Share Market Basics','Next: zero se seekho'],
+  'rashifal.html':['cricket.html','Cricket Corner','Next: match ka maza'],
+  'cricket.html':['products.html','Daily Deals','Next: aaj ki best deal'],
   'disclaimer.html':['insights.html','Insights & Guides','Honest learning, no false claims']
  };
  var page=(location.pathname.split('/').pop()||'index.html');
@@ -194,6 +312,15 @@ resize();requestAnimationFrame(frame);
   ['emi-calculator.html','EMI Calculator','Free tool: monthly EMI, total interest and total payment for any loan.','emi calculator loan karz byaj bank kist'],
   ['fd-calculator.html','FD Calculator','Free tool: fixed deposit maturity value and interest.','fd calculator fixed deposit bank byaj'],
   ['lumpsum-calculator.html','Lumpsum Calculator','Free tool: one-time investment growth with compounding.','lumpsum calculator ek baar nivesh compound'],
+  ['market-update.html','Daily Market Update','Live NIFTY, SENSEX, BANK NIFTY charts and what to watch today. Education only.','market update aaj bazaar nifty sensex live chart share'],
+  ['gold-rate.html','Gold Rate & Calculator','Live gold and silver, 22K/24K rates, tola and jewellery price calculator.','gold rate sona chandi 22k 24k tola gram daam'],
+  ['currency-converter.html','Currency Converter','Dollar to rupee and world currencies, live forex rates.','dollar rupee currency converter usd inr euro pound dirham'],
+  ['bmi-calculator.html','BMI Calculator','Height and weight se BMI — sehat ka simple hisaab.','bmi calculator wazan height sehat motapa weight'],
+  ['age-calculator.html','Age Calculator','Date of birth se exact umar, agla birthday countdown.','age calculator umar janm tithi birthday'],
+  ['home-cost-calculator.html','Home Construction Cost Calculator','Ghar banane ki andaza laagat — plot size, floors, quality.','ghar banane ki laagat cost makan construction plot'],
+  ['quiz.html',"Today's Money Quiz",'Roz 5 sawal share market aur paise par — jawab ke saath samjhaya.','quiz sawal paisa share market game khel'],
+  ['rashifal.html','Daily Rashifal','Roz ka rashifal, 12 rashi — manoranjan ke liye.','rashifal horoscope rashi aaj ka bhavishya'],
+  ['cricket.html','Cricket Corner','Matches kahan dekhe, formats, points table aur NRR calculator.','cricket match score ipl points table nrr'],
   ['finance-deep-guide.html','Finance Guide — Learn Money from Zero','The complete guide: saving, inflation, shares, Demat, SIP, risk, scams.','paisa share market seekho demat sip nivesh guide'],
   ['share-market-basics.html','Share Market Basics','Beginner guide: NIFTY, SENSEX, Demat, SIP from zero.','share bazaar beginner nifty sensex'],
   ['healthcare.html','Healthcare','Medicines and health awareness from real medical-store experience.','dawai medicine sehat health medical'],

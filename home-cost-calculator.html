@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Alfaj AK, Founder of AK Ventures">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Construction Cost Calculator | AK Ventures</title>
+<meta name="description" content="Free Home Construction Cost Calculator by AK Ventures — estimate house building cost from plot area, floors and construction quality, with an approximate cost breakup. An estimate for planning, not a fixed price.">
+<meta property="og:title" content="Home Construction Cost Calculator | AK Ventures">
+<meta property="og:description" content="Estimate your house construction cost by plot size, floors and quality — with a clear approximate breakup. Free planning tool by AK Ventures.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfajkhilji27-source.github.io/ak-ventures/home-cost-calculator.html">
+<meta property="og:image" content="https://alfajkhilji27-source.github.io/ak-ventures/IMG_0252.jpeg">
+<link rel="canonical" href="https://alfajkhilji27-source.github.io/ak-ventures/home-cost-calculator.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia' font-weight='bold'>AK</text></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="luxury.css">
+<script>try{var t=localStorage.getItem('ak-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Home Construction Cost Calculator — AK Ventures","url":"https://alfajkhilji27-source.github.io/ak-ventures/home-cost-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Alfaj AK","jobTitle":"Founder of AK Ventures"}}</script>
+</head>
+<body class="page-homecost">
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">AK <span>VENTURES</span></a>
+<button class="menu-btn" aria-label="Menu">☰</button>
+<div class="navlinks"><a href="index.html">Home</a><a href="finance.html">Finance</a><a href="healthcare.html">Healthcare</a><a href="realestate.html">Real Estate</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a></div>
+</nav></div></header>
+<main>
+<div class="hero"><div class="kicker">Real Estate Division • Free Tool</div><h1>HOME COST CALCULATOR</h1><div class="tag">Plan the Budget Before the First Brick</div><p>Choose your plot area, floors and construction quality to estimate what building a house may cost. This is a planning estimate — the real cost depends on your area, design and material prices.</p></div>
+
+<section style="padding-top:20px"><div class="wrap">
+<div class="tool-box">
+<div class="tool-grid">
+<div>
+<div class="tool-field">
+<label>Plot Area <span class="tool-val"><input type="number" id="plotNum" value="1000" min="300" max="5000" step="50"> sq ft</span></label>
+<input type="range" id="plotRange" min="300" max="5000" step="50" value="1000" aria-label="Plot area in square feet">
+<div class="tool-range-note"><span>300 sq ft</span><span>5,000 sq ft</span></div>
+</div>
+<div class="tool-field">
+<label>Number of Floors</label>
+<div class="chip-row" id="floorChips">
+<button type="button" class="chip on" data-floors="1">1 Floor</button>
+<button type="button" class="chip" data-floors="2">2 Floors</button>
+<button type="button" class="chip" data-floors="3">3 Floors</button>
+<button type="button" class="chip" data-floors="4">4 Floors</button>
+</div>
+</div>
+<div class="tool-field">
+<label>Construction Quality</label>
+<div class="chip-row" id="qualityChips">
+<button type="button" class="chip" data-rate="1400" data-name="Basic">Basic</button>
+<button type="button" class="chip on" data-rate="1800" data-name="Standard">Standard</button>
+<button type="button" class="chip" data-rate="2400" data-name="Premium">Premium</button>
+<button type="button" class="chip" data-rate="3200" data-name="Luxury">Luxury</button>
+</div>
+<div class="tool-range-note"><span>Approx. rates per sq ft — Basic ₹1,400 • Standard ₹1,800 • Premium ₹2,400 • Luxury ₹3,200. Rates change with city, design and material prices.</span></div>
+</div>
+<p class="tool-note" id="homeLine"></p>
+</div>
+<div class="tool-results">
+<div class="tool-res total"><div class="lbl">Estimated Construction Cost</div><div class="amt tool-big" id="resCost">—</div></div>
+<div class="tool-res"><div class="lbl">Total Built-Up Area</div><div class="amt" id="resArea">—</div></div>
+<div class="tool-res gains"><div class="lbl">Approx. Cost Per Floor</div><div class="amt" id="resPerFloor">—</div></div>
+<div class="tool-res"><div class="lbl">Rate Applied</div><div class="amt" id="resRate" style="font-size:clamp(17px,2.6vw,22px)">—</div></div>
+</div>
+</div>
+<p class="tool-note" style="margin-top:18px"><b>Please note:</b> This is an approximate estimate for planning only — not a fixed price and not a quotation. Actual cost depends on soil, design, local labour and material rates, and approvals. Before starting work, get a proper estimate from a local engineer or contractor. Land cost is not included.</p>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Cost Breakup</div><h2>Where the Money Goes</h2><p class="sub">An approximate breakup of the estimated cost above. Real shares shift with design and finishing choices:</p>
+<div class="tool-box tool-scroll"><table class="tool-table"><thead><tr><th>Part of Work</th><th>Approx. Share</th><th>Approx. Amount</th></tr></thead><tbody id="breakupBody"></tbody></table></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Understand It</div><h2>What Each Part Covers</h2>
+<div class="grid">
+<div class="card reveal"><div class="icon">🧱</div><h3>Structure — The Skeleton</h3><p>Foundation, columns, beams, slab, brick walls and plaster form the largest share of the budget. This is the strength of the house for decades, so steel, cement and curing quality here should never be cut for savings.</p></div>
+<div class="card reveal"><div class="icon">✨</div><h3>Finishing — The Face</h3><p>Flooring, tiles, kitchen and bathroom fittings, and surface finishes decide how the house looks and feels. This is where quality levels differ most — and where smart choices can control cost without hurting strength.</p></div>
+<div class="card reveal"><div class="icon">🔌</div><h3>Services — The Hidden Work</h3><p>Plumbing, electrical wiring, doors, windows and paint together take a serious share. Cheap pipes and wiring hidden inside walls are expensive to repair later, so branded basics and a good electrician are money well spent.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Spend Smart</div><h2>Saving Money Without Weakening the House</h2>
+<div class="grid">
+<div class="card reveal"><div class="icon">📐</div><h3>Plan Once, Build Once</h3><p>Changes during construction are the costliest changes. Finalise the map, room sizes, staircase and plumbing points on paper first. A simple, regular-shaped design usually costs less per square foot than a complicated one.</p></div>
+<div class="card reveal"><div class="icon">🛡️</div><h3>Never Cut Corners on Strength</h3><p>Save on decoration if needed, not on foundation, steel, cement quality or waterproofing. A house is built once — repairing a weak structure costs far more than building it right the first time.</p></div>
+<div class="card reveal"><div class="icon">🧾</div><h3>Compare and Keep Records</h3><p>Take written rates from two or three contractors and material shops, agree the scope in writing, and keep bills for every purchase. Clear records prevent disputes and surprise costs midway.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Before You Build</div><h2>Papers, Map and Approvals</h2><p class="sub">A strong house also needs clean paperwork:</p>
+<div class="grid">
+<div class="card reveal"><div class="icon">📄</div><h3>Clear Land Documents</h3><p>Before spending on construction, confirm the plot papers are clear and in the right name — registry, mutation and land records should match. Building on disputed land can freeze your money for years.</p></div>
+<div class="card reveal"><div class="icon">🗺️</div><h3>Approved Map and Design</h3><p>Get the house map prepared by a qualified architect or engineer and approved by the local authority where required. A proper structural design matters even more when you plan two or more floors.</p></div>
+<div class="card reveal"><div class="icon">✅</div><h3>Permissions and Connections</h3><p>Check local rules for construction permission, setbacks and height limits, and plan water, electricity and drainage connections early. Following the rules from day one protects the house from future notices and penalties.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">The Honest Truth</div><h2>Questions People Ask</h2>
+<div class="faq">
+<details><summary>Is this estimate the final cost of my house?</summary><p>No. It is an approximate planning estimate based on average per-square-foot rates. Your actual cost will depend on your city, soil condition, design, floor height, materials and labour rates at the time of building. Always take a detailed written estimate from a local engineer or contractor before you begin.</p></details>
+<details><summary>Does the estimate include the price of land?</summary><p>No. This calculator covers construction cost only. Land price, registration charges, approval fees, boundary wall, borewell or extra interior work can add a large amount on top, so budget for them separately.</p></details>
+<details><summary>Why does cost rise with more floors?</summary><p>Each extra floor adds its own slab, walls, flooring, plumbing and finishing, so total built-up area grows. The foundation and columns also need to be stronger for a taller house, which adds to the structure cost.</p></details>
+<details><summary>How much extra should I keep aside?</summary><p>Keep a safety margin of roughly 10–15% above the estimate for price rises and small changes during work. Construction rarely finishes exactly on the first estimate, and a buffer keeps the work from stopping midway.</p></details>
+</div></div></section>
+
+<section class="continue-exploring"><div class="wrap"><div class="sec-kicker">Keep Going</div><h2>Continue Exploring</h2><p class="sub">The journey does not end here — choose your next lobby.</p><div class="ce-grid"><a class="ce-card reveal" href="realestate.html"><div class="ce-kicker">Real Estate</div><h3>Real Estate Division</h3><p>Property learning and honest guidance from AK Ventures.</p><span class="ce-go">Open Real Estate <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="realestate-deep-guide.html"><div class="ce-kicker">Complete Guide</div><h3>Real Estate Deep Guide</h3><p>Buying, building and paperwork — explained in simple English.</p><span class="ce-go">Read the guide <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="emi-calculator.html"><div class="ce-kicker">Free Tool</div><h3>🏦 EMI Calculator</h3><p>Monthly EMI, total interest and total payment on a loan.</p><span class="ce-go">Open calculator <span class="ns-arrow">→</span></span></a></div><a class="ce-home" href="index.html">← Back to Home</a></div></section>
+</main>
+<footer>
+<div class="logo" style="font-size:18px">AK <span>VENTURES</span></div>
+<p style="margin-top:8px">Building Wealth • Creating Impact • Inspiring Excellence</p>
+<div class="flinks"><a href="finance.html">Finance</a><a href="sip-calculator.html">SIP Calculator</a><a href="emi-calculator.html">EMI Calculator</a><a href="fd-calculator.html">FD Calculator</a><a href="lumpsum-calculator.html">Lumpsum Calculator</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div>
+<p>Contact: <a href="https://www.instagram.com/alfaj__ak" target="_blank" rel="noopener">Instagram @alfaj__ak</a> • <a href="mailto:alfajkhilji27@gmail.com">alfajkhilji27@gmail.com</a></p>
+<p style="margin-top:10px">© 2026 AK Ventures. All rights reserved.<br>Founder of AK Ventures — Alfaj AK</p>
+</footer>
+<script src="script.js"></script>
+<script>
+(function(){
+var plotR=document.getElementById('plotRange'),plotN=document.getElementById('plotNum');
+var floors=1,rate=1800,quality='Standard';
+function clamp(v,lo,hi){v=parseFloat(v);if(isNaN(v))v=lo;return Math.min(hi,Math.max(lo,v));}
+function inr(x){return '₹'+Math.round(x).toLocaleString('en-IN');}
+function short(x){
+ if(x>=1e7)return '₹'+(x/1e7).toFixed(2)+' Cr';
+ if(x>=1e5)return '₹'+(x/1e5).toFixed(1)+' Lakh';
+ return inr(x);
+}
+function chipGroup(id,handler){
+ var chips=document.querySelectorAll('#'+id+' .chip');
+ chips.forEach(function(chip){
+  chip.addEventListener('click',function(){
+   chips.forEach(function(c){c.classList.remove('on');});
+   chip.classList.add('on');
+   handler(chip);
+   calc();
+  });
+ });
+}
+chipGroup('floorChips',function(chip){floors=parseInt(chip.getAttribute('data-floors'),10);});
+chipGroup('qualityChips',function(chip){
+ rate=parseInt(chip.getAttribute('data-rate'),10);
+ quality=chip.getAttribute('data-name');
+});
+plotR.addEventListener('input',function(){plotN.value=plotR.value;calc();});
+plotN.addEventListener('input',function(){plotR.value=clamp(plotN.value,300,5000);calc();});
+var parts=[
+ ['Structure (foundation, columns, slab, walls)',45],
+ ['Finishing (flooring, tiles, kitchen, bathroom)',25],
+ ['Plumbing and electrical',12],
+ ['Doors and windows',8],
+ ['Paint and polish',6],
+ ['Other (miscellaneous work)',4]
+];
+function calc(){
+ var plot=clamp(plotR.value,300,5000);
+ var builtUp=plot*floors;
+ var cost=builtUp*rate;
+ document.getElementById('resCost').textContent=short(cost);
+ document.getElementById('resArea').textContent=builtUp.toLocaleString('en-IN')+' sq ft';
+ document.getElementById('resPerFloor').textContent=short(cost/floors);
+ document.getElementById('resRate').textContent=quality+' — approx. '+inr(rate)+' / sq ft';
+ document.getElementById('homeLine').innerHTML='A <b>'+plot.toLocaleString('en-IN')+' sq ft</b> plot with <b>'+floors+(floors===1?' floor':' floors')+'</b> at <b>'+quality+'</b> quality gives about <b>'+builtUp.toLocaleString('en-IN')+' sq ft</b> built-up area and an estimated cost of <b>'+inr(cost)+'</b> ('+short(cost)+'). Built-up area is approximated as plot area × floors; actual carpet and covered area depend on design and local setback rules.';
+ var rows='';
+ parts.forEach(function(p){
+  rows+='<tr><td>'+p[0]+'</td><td>~'+p[1]+'%</td><td>'+inr(cost*p[1]/100)+'</td></tr>';
+ });
+ rows+='<tr><td>Total Estimated Cost</td><td>100%</td><td>'+inr(cost)+'</td></tr>';
+ document.getElementById('breakupBody').innerHTML=rows;
+}
+calc();
+})();
+</script>
+</body>
+</html>

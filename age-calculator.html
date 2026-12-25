@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Alfaj AK, Founder of AK Ventures">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator | AK Ventures</title>
+<meta name="description" content="Free Age Calculator by AK Ventures — find your exact age in years, months and days, total days and hours lived, your birth weekday and how many days remain until your next birthday.">
+<meta property="og:title" content="Age Calculator | AK Ventures">
+<meta property="og:description" content="Your exact age in years, months and days, total days lived, and the countdown to your next birthday. Free tool by AK Ventures.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfajkhilji27-source.github.io/ak-ventures/age-calculator.html">
+<meta property="og:image" content="https://alfajkhilji27-source.github.io/ak-ventures/IMG_0252.jpeg">
+<link rel="canonical" href="https://alfajkhilji27-source.github.io/ak-ventures/age-calculator.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia' font-weight='bold'>AK</text></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="luxury.css">
+<script>try{var t=localStorage.getItem('ak-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Age Calculator — AK Ventures","url":"https://alfajkhilji27-source.github.io/ak-ventures/age-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Alfaj AK","jobTitle":"Founder of AK Ventures"}}</script>
+<style>
+.age-error{font-family:Arial,sans-serif;color:#e8a33d;font-size:15px;margin-top:14px;min-height:20px}
+.age-hidden{display:none}
+</style>
+</head>
+<body class="page-age">
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">AK <span>VENTURES</span></a>
+<button class="menu-btn" aria-label="Menu">☰</button>
+<div class="navlinks"><a href="index.html">Home</a><a href="finance.html">Finance</a><a href="healthcare.html">Healthcare</a><a href="realestate.html">Real Estate</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a></div>
+</nav></div></header>
+<main>
+<div class="hero"><div class="kicker">Free Tool • Everyday Calculator</div><h1>AGE CALCULATOR</h1><div class="tag">Every Day of Your Life, Counted</div><p>Pick your date of birth and see your exact age — years, months and days — along with total days lived and the countdown to your next birthday.</p></div>
+
+<section style="padding-top:20px"><div class="wrap">
+<div class="tool-box">
+<div class="tool-grid">
+<div>
+<div class="tool-field">
+<label>Date of Birth</label>
+<input type="date" class="tool-input" id="dobInput" aria-label="Date of birth">
+</div>
+<div class="tool-field">
+<label>Calculate Age On <span style="font-weight:normal;color:var(--muted)">(optional — today by default)</span></label>
+<input type="date" class="tool-input" id="onInput" aria-label="Calculate age on this date">
+</div>
+<button type="button" class="tool-btn" id="calcBtn">Calculate My Age</button>
+<p class="age-error" id="ageError"></p>
+<p class="tool-note" id="ageLine"></p>
+</div>
+<div class="tool-results" id="ageResults">
+<div class="tool-res total"><div class="lbl">Your Exact Age</div><div class="amt" id="resAge">—</div></div>
+<div class="tool-res"><div class="lbl">Total Days Lived</div><div class="amt" id="resDays">—</div></div>
+<div class="tool-res"><div class="lbl">Total Weeks</div><div class="amt" id="resWeeks">—</div></div>
+<div class="tool-res gains"><div class="lbl">Total Hours</div><div class="amt" id="resHours">—</div></div>
+</div>
+</div>
+<div class="tool-grid" style="margin-top:26px">
+<div class="tool-res"><div class="lbl">You Were Born On</div><div class="amt" id="resWeekday" style="font-size:clamp(19px,3vw,26px)">—</div></div>
+<div class="tool-res total"><div class="lbl">Next Birthday</div><div class="amt" id="resNext" style="font-size:clamp(19px,3vw,26px)">—</div></div>
+</div>
+<p class="tool-note" id="ageFacts" style="margin-top:18px"></p>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Understand It</div><h2>How Age Is Calculated</h2>
+<div class="grid">
+<div class="card reveal"><div class="icon">📅</div><h3>Years, Then Months, Then Days</h3><p>Exact age is counted in steps: first the full years completed since your birth date, then the full months after your last birthday, then the remaining days. That is why two people both called "25 years old" can differ by almost a full year.</p></div>
+<div class="card reveal"><div class="icon">🗓️</div><h3>Months Are Not Equal</h3><p>February has 28 or 29 days, while other months have 30 or 31. A careful age calculation respects the real calendar instead of assuming every month has 30 days — this calculator does exactly that.</p></div>
+<div class="card reveal"><div class="icon">🎂</div><h3>Age Changes on the Birthday</h3><p>Your age in completed years increases on your birthday itself, not at the start of the year. For school admission, jobs, licences and official forms, the date of birth on your documents is what counts.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Calendar Facts</div><h2>Leap Years, Explained Simply</h2><p class="sub">Earth takes about 365.25 days to circle the Sun, so the calendar adds one extra day — 29 February — almost every four years to stay in step with the seasons.</p>
+<div class="grid">
+<div class="card reveal"><div class="icon">4️⃣</div><h3>The Four-Year Rule</h3><p>A year divisible by 4 is normally a leap year: 2024, 2028, 2032. Those extra days are why your total days lived are always a little more than years × 365.</p></div>
+<div class="card reveal"><div class="icon">💯</div><h3>The Century Exception</h3><p>Years divisible by 100 are not leap years — unless they are also divisible by 400. So 1900 was not a leap year, but 2000 was. This small correction keeps the calendar accurate for centuries.</p></div>
+<div class="card reveal"><div class="icon">🐸</div><h3>Born on 29 February?</h3><p>People born on 29 February get their real birth date only once in four years. In other years, most celebrate on 28 February or 1 March. This calculator treats 1 March as the birthday in non-leap years.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Good to Know</div><h2>Questions People Ask</h2>
+<div class="faq">
+<details><summary>Why does my age in days look so big?</summary><p>Because every year holds about 365 days. Even a 10-year-old has lived more than 3,650 days, and by age 30 the count crosses 10,950 days. Seeing life in days is a good reminder that small daily habits add up.</p></details>
+<details><summary>Are the heartbeat and breath numbers exact?</summary><p>No — they are friendly approximations. They assume an average of about 70 heartbeats and about 16 breaths per minute, day and night. Your real numbers depend on fitness, activity, sleep and health, so treat them as fun estimates, not medical readings.</p></details>
+<details><summary>Can I calculate age on a past or future date?</summary><p>Yes. Use the "Calculate age on" field to check age on any date — for example, how old someone will be on an exam date, or how old they were on a past event. It only needs to be on or after the date of birth.</p></details>
+<details><summary>Does this calculator store my date of birth?</summary><p>No. The calculation happens entirely in your browser on this page. Nothing you type here is sent anywhere or saved by AK Ventures.</p></details>
+</div></div></section>
+
+<section class="continue-exploring"><div class="wrap"><div class="sec-kicker">Keep Going</div><h2>Continue Exploring</h2><p class="sub">The journey does not end here — choose your next lobby.</p><div class="ce-grid"><a class="ce-card reveal" href="bmi-calculator.html"><div class="ce-kicker">Free Tool</div><h3>⚖️ BMI Calculator</h3><p>Your Body Mass Index, category and healthy weight range.</p><span class="ce-go">Open calculator <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="home-cost-calculator.html"><div class="ce-kicker">Free Tool</div><h3>🏠 Home Cost Calculator</h3><p>Estimate house construction cost by plot size and quality.</p><span class="ce-go">Open calculator <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="sip-calculator.html"><div class="ce-kicker">Free Tool</div><h3>📈 SIP Calculator</h3><p>See how a small monthly SIP can grow over time.</p><span class="ce-go">Open calculator <span class="ns-arrow">→</span></span></a></div><a class="ce-home" href="index.html">← Back to Home</a></div></section>
+</main>
+<footer>
+<div class="logo" style="font-size:18px">AK <span>VENTURES</span></div>
+<p style="margin-top:8px">Building Wealth • Creating Impact • Inspiring Excellence</p>
+<div class="flinks"><a href="finance.html">Finance</a><a href="sip-calculator.html">SIP Calculator</a><a href="emi-calculator.html">EMI Calculator</a><a href="fd-calculator.html">FD Calculator</a><a href="lumpsum-calculator.html">Lumpsum Calculator</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div>
+<p>Contact: <a href="https://www.instagram.com/alfaj__ak" target="_blank" rel="noopener">Instagram @alfaj__ak</a> • <a href="mailto:alfajkhilji27@gmail.com">alfajkhilji27@gmail.com</a></p>
+<p style="margin-top:10px">© 2026 AK Ventures. All rights reserved.<br>Founder of AK Ventures — Alfaj AK</p>
+</footer>
+<script src="script.js"></script>
+<script>
+(function(){
+var dobEl=document.getElementById('dobInput'),onEl=document.getElementById('onInput'),
+errEl=document.getElementById('ageError');
+var weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function pad(n){return (n<10?'0':'')+n;}
+function toInputValue(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseDate(v){
+ if(!v)return null;
+ var p=v.split('-');
+ if(p.length!==3)return null;
+ var y=parseInt(p[0],10),m=parseInt(p[1],10),d=parseInt(p[2],10);
+ if(isNaN(y)||isNaN(m)||isNaN(d))return null;
+ var date=new Date(y,m-1,d);
+ if(date.getFullYear()!==y||date.getMonth()!==m-1||date.getDate()!==d)return null;
+ return date;
+}
+function fmt(n){return Math.round(n).toLocaleString('en-IN');}
+function pretty(d){return d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();}
+function birthdayInYear(dob,year){
+ var b=new Date(year,dob.getMonth(),dob.getDate());
+ if(b.getMonth()!==dob.getMonth())b=new Date(year,2,1); /* 29 Feb -> 1 Mar in non-leap years */
+ return b;
+}
+var today=new Date();today.setHours(0,0,0,0);
+onEl.value=toInputValue(today);
+onEl.max='2100-12-31';
+dobEl.max=toInputValue(today);
+function clearResults(msg){
+ errEl.textContent=msg;
+ ['resAge','resDays','resWeeks','resHours','resWeekday','resNext'].forEach(function(id){
+  document.getElementById(id).textContent='—';
+ });
+ document.getElementById('ageLine').innerHTML='';
+ document.getElementById('ageFacts').innerHTML='';
+}
+function calc(){
+ var dob=parseDate(dobEl.value);
+ var on=onEl.value?parseDate(onEl.value):new Date(today.getTime());
+ if(!dob){clearResults('Please pick your date of birth first — then the magic numbers will appear.');return;}
+ if(!on){clearResults('That "calculate on" date does not look right. Please check it once.');return;}
+ if(dob>on){clearResults('Oops — that birth date is in the future. Time travel is not available yet, please check the date.');return;}
+ errEl.textContent='';
+ var years=on.getFullYear()-dob.getFullYear();
+ var anchor=birthdayInYear(dob,on.getFullYear());
+ if(anchor>on){years--;anchor=birthdayInYear(dob,on.getFullYear()-1);}
+ var monthsCount=0,cursor=new Date(anchor.getTime());
+ while(true){
+  var next=new Date(cursor.getFullYear(),cursor.getMonth()+1,cursor.getDate());
+  if(next.getDate()!==cursor.getDate())next=new Date(cursor.getFullYear(),cursor.getMonth()+2,0);
+  if(next<=on){monthsCount++;cursor=next;}else break;
+ }
+ while(monthsCount>=12){years++;monthsCount-=12;}
+ var days=Math.round((on-cursor)/86400000);
+ var totalDays=Math.round((on-dob)/86400000);
+ var totalWeeks=Math.floor(totalDays/7),weekDays=totalDays%7;
+ var totalHours=totalDays*24;
+ var nextB=birthdayInYear(dob,on.getFullYear());
+ if(nextB<on)nextB=birthdayInYear(dob,on.getFullYear()+1);
+ var daysLeft=Math.round((nextB-on)/86400000);
+ var turning=nextB.getFullYear()-dob.getFullYear();
+ document.getElementById('resAge').textContent=years+' yrs, '+monthsCount+' months, '+days+' days';
+ document.getElementById('resDays').textContent=fmt(totalDays)+' days';
+ document.getElementById('resWeeks').textContent=fmt(totalWeeks)+' weeks'+(weekDays?' + '+weekDays+' days':'');
+ document.getElementById('resHours').textContent=fmt(totalHours)+' hours';
+ document.getElementById('resWeekday').textContent=weekdays[dob.getDay()]+', '+pretty(dob);
+ if(daysLeft===0){
+  document.getElementById('resNext').textContent='Today! Turning '+turning+' — happy birthday 🎂';
+ }else{
+  document.getElementById('resNext').textContent=pretty(nextB)+' — '+fmt(daysLeft)+' days to go, turning '+turning;
+ }
+ document.getElementById('ageLine').innerHTML='Born on <b>'+pretty(dob)+'</b> ('+weekdays[dob.getDay()]+'), age counted on <b>'+pretty(on)+'</b>.';
+ var heartbeats=totalDays*24*60*70;
+ var breaths=totalDays*24*60*16;
+ document.getElementById('ageFacts').innerHTML='<b>Fun approximations:</b> your heart has beaten roughly <b>'+fmt(heartbeats)+'</b> times and you have taken roughly <b>'+fmt(breaths)+'</b> breaths so far (approx., at 70 beats and 16 breaths per minute). Every single day counts — use it well.';
+}
+document.getElementById('calcBtn').addEventListener('click',calc);
+dobEl.addEventListener('change',calc);
+onEl.addEventListener('change',calc);
+clearResults('Pick your date of birth above and your exact age will appear here.');
+errEl.textContent='';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Alfaj AK, Founder of AK Ventures">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator | AK Ventures</title>
+<meta name="description" content="Free BMI Calculator by AK Ventures — check your Body Mass Index from height and weight, see your category on a colour scale and your healthy weight range. Simple health information, not medical advice.">
+<meta property="og:title" content="BMI Calculator | AK Ventures">
+<meta property="og:description" content="Check your BMI, category and healthy weight range in seconds. Free tool with honest explanation — health information only, not medical advice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfajkhilji27-source.github.io/ak-ventures/bmi-calculator.html">
+<meta property="og:image" content="https://alfajkhilji27-source.github.io/ak-ventures/IMG_0252.jpeg">
+<link rel="canonical" href="https://alfajkhilji27-source.github.io/ak-ventures/bmi-calculator.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia' font-weight='bold'>AK</text></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="luxury.css">
+<script>try{var t=localStorage.getItem('ak-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BMI Calculator — AK Ventures","url":"https://alfajkhilji27-source.github.io/ak-ventures/bmi-calculator.html","applicationCategory":"HealthApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Alfaj AK","jobTitle":"Founder of AK Ventures"}}</script>
+<style>
+.bmi-scale{position:relative;height:22px;border-radius:11px;margin:34px 0 8px;background:linear-gradient(90deg,#4a90d9 0%,#4a90d9 17.3%,#3fae6a 17.3%,#3fae6a 41.9%,#e8a33d 41.9%,#e8a33d 61.5%,#d9534f 61.5%,#d9534f 100%)}
+.bmi-marker{position:absolute;top:-9px;width:4px;height:40px;background:var(--text);border-radius:2px;transform:translateX(-50%);transition:left .25s ease;box-shadow:0 0 0 2px var(--bg)}
+.bmi-marker::after{content:'';position:absolute;top:-9px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid var(--text)}
+.bmi-scale-labels{display:flex;justify-content:space-between;font-family:Arial,sans-serif;font-size:12px;color:var(--muted);gap:6px;flex-wrap:wrap}
+.bmi-cat{font-family:Arial,sans-serif;font-weight:bold}
+.bmi-ftin{display:flex;gap:12px;flex-wrap:wrap}
+.bmi-hidden{display:none}
+</style>
+</head>
+<body class="page-bmi">
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">AK <span>VENTURES</span></a>
+<button class="menu-btn" aria-label="Menu">☰</button>
+<div class="navlinks"><a href="index.html">Home</a><a href="finance.html">Finance</a><a href="healthcare.html">Healthcare</a><a href="realestate.html">Real Estate</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a></div>
+</nav></div></header>
+<main>
+<div class="hero"><div class="kicker">Healthcare Division • Free Tool</div><h1>BMI CALCULATOR</h1><div class="tag">Know Your Number, Understand Your Health</div><p>Enter your height and weight to see your Body Mass Index, your category, and the healthy weight range for your height. This is general health information — it is not medical advice and not a treatment.</p></div>
+
+<section style="padding-top:20px"><div class="wrap">
+<div class="tool-box">
+<div class="tool-grid">
+<div>
+<div class="tool-field">
+<label>Height Unit</label>
+<div class="chip-row">
+<button type="button" class="chip on" id="unitCm">Centimetres (cm)</button>
+<button type="button" class="chip" id="unitFt">Feet / Inches</button>
+</div>
+</div>
+<div id="heightCmWrap">
+<div class="tool-field">
+<label>Height <span class="tool-val"><input type="number" id="hNum" value="170" min="100" max="220" step="1"> cm</span></label>
+<input type="range" id="hRange" min="100" max="220" step="1" value="170" aria-label="Height in centimetres">
+<div class="tool-range-note"><span>100 cm</span><span>220 cm</span></div>
+</div>
+</div>
+<div id="heightFtWrap" class="bmi-hidden">
+<div class="tool-field">
+<label>Height</label>
+<div class="bmi-ftin">
+<span class="tool-val"><input type="number" id="ftNum" value="5" min="3" max="7" step="1"> ft</span>
+<span class="tool-val"><input type="number" id="inNum" value="7" min="0" max="11" step="1"> in</span>
+</div>
+<div class="tool-range-note"><span id="ftCmNote">About 170 cm</span></div>
+</div>
+</div>
+<div class="tool-field">
+<label>Weight <span class="tool-val"><input type="number" id="wNum" value="70" min="30" max="150" step="0.5"> kg</span></label>
+<input type="range" id="wRange" min="30" max="150" step="0.5" value="70" aria-label="Weight in kilograms">
+<div class="tool-range-note"><span>30 kg</span><span>150 kg</span></div>
+</div>
+<p class="tool-note" id="bmiLine"></p>
+</div>
+<div class="tool-results">
+<div class="tool-res total"><div class="lbl">Your BMI</div><div class="amt" id="resBmi">—</div></div>
+<div class="tool-res"><div class="lbl">Category</div><div class="amt bmi-cat" id="resCat">—</div></div>
+<div class="tool-res gains"><div class="lbl">Healthy Weight Range for Your Height</div><div class="amt" id="resRange">—</div></div>
+<div class="tool-res"><div class="lbl">Where You Stand</div><div class="amt" id="resDiff" style="font-size:clamp(17px,2.6vw,22px)">—</div></div>
+</div>
+</div>
+<div class="bmi-scale" aria-hidden="true"><div class="bmi-marker" id="bmiMarker" style="left:39%"></div></div>
+<div class="bmi-scale-labels"><span>Underweight<br>below 18.5</span><span>Normal<br>18.5 – 24.9</span><span>Overweight<br>25 – 29.9</span><span>Obese<br>30 and above</span></div>
+<p class="tool-note" style="margin-top:18px"><b>Doctor first:</b> This calculator gives general information only. It does not diagnose any illness and it is not a treatment. If you have any health problem, pain, weakness, or worry about your weight, please see a doctor and follow medical advice — do not depend on a calculator.</p>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Understand It</div><h2>What Is BMI — and What It Cannot Tell</h2>
+<div class="grid">
+<div class="card reveal"><div class="icon">📏</div><h3>A Simple Height–Weight Ratio</h3><p>BMI means Body Mass Index. It is your weight in kilograms divided by your height in metres, squared. Doctors and health workers use it as a quick first signal — for example, 70 kg at 170 cm gives a BMI of about 24.2, which sits in the normal range.</p></div>
+<div class="card reveal"><div class="icon">💪</div><h3>Muscle Can Fool the Number</h3><p>BMI cannot tell muscle from fat. A strong, muscular person can show a high BMI while being fit, and a person with low muscle can show a normal BMI while carrying extra fat around the belly. Waist size, strength and daily energy also matter.</p></div>
+<div class="card reveal"><div class="icon">🎂</div><h3>Age and Body Type Matter</h3><p>The standard ranges are meant for adults. Children, teenagers, pregnant women and elderly people need different reading of the number. Two people with the same BMI can have very different health — that is why a doctor looks at the full picture, not one number.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Simple Rules</div><h2>Everyday Habits That Protect Health</h2><p class="sub">No magic products and no crash plans — steady daily habits do the real work:</p>
+<div class="grid">
+<div class="card reveal"><div class="icon">🚶</div><h3>Move Every Day</h3><p>Walk briskly for 30 minutes on most days, take stairs when you can, and avoid sitting for long hours without a break. Regular movement helps weight, sugar, blood pressure and mood together.</p></div>
+<div class="card reveal"><div class="icon">🥗</div><h3>Eat Balanced, Eat Slowly</h3><p>Fill the plate with dal, sabzi, roti or rice in sensible portions. Go easy on fried food, sweets and sugary drinks. Eating slowly helps the stomach signal fullness before you overeat.</p></div>
+<div class="card reveal"><div class="icon">😴</div><h3>Sleep and Check-Ups</h3><p>Poor sleep increases hunger and weight gain. Aim for 7–8 hours. And get a basic health check-up from time to time — blood pressure, sugar and weight trends tell more than any single day's number.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">The Honest Truth</div><h2>Questions People Ask</h2>
+<div class="faq">
+<details><summary>Is a normal BMI a guarantee of good health?</summary><p>No. BMI is only one signal. A person in the normal range can still have high blood pressure, diabetes or other problems, and a person above the range is not automatically ill. Treat BMI as a starting point for awareness, and let a doctor judge your full health.</p></details>
+<details><summary>My BMI is high. Should I start a strict diet?</summary><p>Do not start crash dieting or buy weight-loss products on the basis of this number alone. Slow, steady changes in food and daily movement are safer. If your BMI is 30 or above, or you have sugar, blood pressure, joint pain or breathlessness, see a doctor first and make a plan with medical guidance.</p></details>
+<details><summary>My BMI is low. Is that a problem?</summary><p>Being underweight can mean the body is not getting enough nutrition, and it can also be a sign of an underlying illness. If you are losing weight without trying, feel weak, or fall ill often, please get checked by a doctor instead of only trying to eat more.</p></details>
+<details><summary>How often should I check my BMI?</summary><p>Once in a while is enough — weight moves up and down during the day with food and water. Check under similar conditions, such as in the morning, and watch the trend over months rather than worrying about small daily changes.</p></details>
+</div></div></section>
+
+<section class="continue-exploring"><div class="wrap"><div class="sec-kicker">Keep Going</div><h2>Continue Exploring</h2><p class="sub">The journey does not end here — choose your next lobby.</p><div class="ce-grid"><a class="ce-card reveal" href="healthcare.html"><div class="ce-kicker">Healthcare</div><h3>Healthcare Division</h3><p>Health awareness and honest guidance from AK Ventures.</p><span class="ce-go">Open Healthcare <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="healthcare-deep-guide.html"><div class="ce-kicker">Complete Guide</div><h3>Healthcare Deep Guide</h3><p>Everyday health, prevention and smart medical spending — in simple English.</p><span class="ce-go">Read the guide <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="age-calculator.html"><div class="ce-kicker">Free Tool</div><h3>🎂 Age Calculator</h3><p>Your exact age in years, months and days — plus your next birthday.</p><span class="ce-go">Open calculator <span class="ns-arrow">→</span></span></a></div><a class="ce-home" href="index.html">← Back to Home</a></div></section>
+</main>
+<footer>
+<div class="logo" style="font-size:18px">AK <span>VENTURES</span></div>
+<p style="margin-top:8px">Building Wealth • Creating Impact • Inspiring Excellence</p>
+<div class="flinks"><a href="finance.html">Finance</a><a href="sip-calculator.html">SIP Calculator</a><a href="emi-calculator.html">EMI Calculator</a><a href="fd-calculator.html">FD Calculator</a><a href="lumpsum-calculator.html">Lumpsum Calculator</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div>
+<p>Contact: <a href="https://www.instagram.com/alfaj__ak" target="_blank" rel="noopener">Instagram @alfaj__ak</a> • <a href="mailto:alfajkhilji27@gmail.com">alfajkhilji27@gmail.com</a></p>
+<p style="margin-top:10px">© 2026 AK Ventures. All rights reserved.<br>Founder of AK Ventures — Alfaj AK</p>
+</footer>
+<script src="script.js"></script>
+<script>
+(function(){
+var hR=document.getElementById('hRange'),hN=document.getElementById('hNum'),
+wR=document.getElementById('wRange'),wN=document.getElementById('wNum'),
+ftN=document.getElementById('ftNum'),inN=document.getElementById('inNum'),
+unitCm=document.getElementById('unitCm'),unitFt=document.getElementById('unitFt'),
+cmWrap=document.getElementById('heightCmWrap'),ftWrap=document.getElementById('heightFtWrap');
+var useFt=false;
+function clamp(v,lo,hi){v=parseFloat(v);if(isNaN(v))v=lo;return Math.min(hi,Math.max(lo,v));}
+function heightCm(){
+ if(useFt){
+  var ft=clamp(ftN.value,3,7),inch=clamp(inN.value,0,11);
+  return (ft*12+inch)*2.54;
+ }
+ return clamp(hR.value,100,220);
+}
+function setUnit(ft){
+ useFt=ft;
+ unitCm.classList.toggle('on',!ft);
+ unitFt.classList.toggle('on',ft);
+ cmWrap.classList.toggle('bmi-hidden',ft);
+ ftWrap.classList.toggle('bmi-hidden',!ft);
+ if(ft){
+  var totalIn=clamp(hR.value,100,220)/2.54;
+  ftN.value=Math.floor(totalIn/12);
+  inN.value=Math.round(totalIn%12);
+  if(parseFloat(inN.value)===12){ftN.value=parseFloat(ftN.value)+1;inN.value=0;}
+ }else{
+  var cm=Math.round(heightCmFromFt());
+  hR.value=clamp(cm,100,220);hN.value=hR.value;
+ }
+ calc();
+}
+function heightCmFromFt(){
+ var ft=clamp(ftN.value,3,7),inch=clamp(inN.value,0,11);
+ return (ft*12+inch)*2.54;
+}
+unitCm.addEventListener('click',function(){setUnit(false);});
+unitFt.addEventListener('click',function(){setUnit(true);});
+hR.addEventListener('input',function(){hN.value=hR.value;calc();});
+hN.addEventListener('input',function(){hR.value=clamp(hN.value,100,220);calc();});
+wR.addEventListener('input',function(){wN.value=wR.value;calc();});
+wN.addEventListener('input',function(){wR.value=clamp(wN.value,30,150);calc();});
+ftN.addEventListener('input',calc);
+inN.addEventListener('input',calc);
+function calc(){
+ var cm=heightCm(),kg=clamp(wR.value,30,150),m=cm/100;
+ var bmi=kg/(m*m);
+ var cat,color;
+ if(bmi<18.5){cat='Underweight';color='#4a90d9';}
+ else if(bmi<25){cat='Normal';color='#3fae6a';}
+ else if(bmi<30){cat='Overweight';color='#e8a33d';}
+ else{cat='Obese';color='#d9534f';}
+ var lo=18.5*m*m,hi=24.9*m*m;
+ document.getElementById('resBmi').textContent=bmi.toFixed(1);
+ var catEl=document.getElementById('resCat');
+ catEl.textContent=cat;catEl.style.color=color;
+ document.getElementById('resRange').textContent=lo.toFixed(1)+' – '+hi.toFixed(1)+' kg';
+ var diff;
+ if(kg<lo)diff='About '+(lo-kg).toFixed(1)+' kg below the healthy range';
+ else if(kg>hi)diff='About '+(kg-hi).toFixed(1)+' kg above the healthy range';
+ else diff='Inside the healthy range — well done, keep it steady';
+ document.getElementById('resDiff').textContent=diff;
+ document.getElementById('bmiLine').innerHTML='At <b>'+Math.round(cm)+' cm</b> and <b>'+kg+' kg</b>, your BMI is <b>'+bmi.toFixed(1)+'</b> ('+cat+').';
+ document.getElementById('ftCmNote').textContent='About '+Math.round(cm)+' cm';
+ var pct=(Math.min(40,Math.max(14,bmi))-14)/(40-14)*100;
+ document.getElementById('bmiMarker').style.left=pct+'%';
+}
+calc();
+})();
+</script>
+</body>
+</html>

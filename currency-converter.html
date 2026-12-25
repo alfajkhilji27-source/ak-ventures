@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Alfaj AK, Founder of AK Ventures">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currency Converter — USD to INR, Dollar Rate Today | AK Ventures</title>
+<meta name="description" content="Free Currency Converter by AK Ventures — convert USD, EUR, GBP, AED, SAR, JPY and more to INR with live USD/INR price and forex cross rates. Approximate rates you can edit, plus the honest truth about conversion charges.">
+<meta property="og:title" content="Currency Converter — USD to INR | AK Ventures">
+<meta property="og:description" content="Convert dollars, euros, dirhams and more to rupees in seconds, with live USD/INR and honest notes on charges.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfajkhilji27-source.github.io/ak-ventures/currency-converter.html">
+<meta property="og:image" content="https://alfajkhilji27-source.github.io/ak-ventures/IMG_0252.jpeg">
+<link rel="canonical" href="https://alfajkhilji27-source.github.io/ak-ventures/currency-converter.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia' font-weight='bold'>AK</text></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="luxury.css">
+<script>try{var t=localStorage.getItem('ak-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Currency Converter — AK Ventures","url":"https://alfajkhilji27-source.github.io/ak-ventures/currency-converter.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Alfaj AK","jobTitle":"Founder of AK Ventures"}}</script>
+<style>
+.tv-frame{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg2);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.swap-row{display:flex;justify-content:center;margin:-6px 0 22px}
+.conv-result{text-align:center;padding:10px 0 4px}
+.conv-result .tool-note{margin-top:12px}
+</style>
+</head>
+<body class="page-currency">
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">AK <span>VENTURES</span></a>
+<button class="menu-btn" aria-label="Menu">☰</button>
+<div class="navlinks"><a href="index.html">Home</a><a href="finance.html">Finance</a><a href="healthcare.html">Healthcare</a><a href="realestate.html">Real Estate</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a></div>
+</nav></div></header>
+<main>
+<div class="hero"><div class="kicker">Finance Division • Free Tool</div><h1>CURRENCY CONVERTER</h1><div class="tag">Dollar, Dirham, Euro — In Rupees, Instantly</div><p>Convert the world's main currencies with live USD/INR above the calculator, editable rates, and the honest truth about conversion charges.</p></div>
+
+<section style="padding-top:20px"><div class="wrap"><div class="sec-kicker">Live Price</div><h2>Dollar vs Rupee Right Now</h2><p class="sub">Live USD/INR by TradingView — one US dollar in rupees. The converter below uses approximate rates that you can edit to match this live price.</p>
+<div class="md-grid" style="max-width:460px;margin-left:auto;margin-right:auto">
+<div class="md-card reveal"><div class="md-head"><h3>USD / INR</h3><span class="md-live"><span class="md-dot"></span>Live</span></div><p class="md-note">One US dollar in rupees</p><div class="md-widget tradingview-widget-container" data-symbol="FX_IDC:USDINR"><div class="tradingview-widget-container__widget"></div><p class="md-loading">Loading live price…</p></div></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Free Tool</div><h2>Convert Currency</h2><p class="sub">Rates in this box are approximate and change every day. Check the live price above, edit the rate box to match it, and confirm the final rate with your bank or app before sending money.</p>
+<div class="tool-box">
+<div class="tool-grid">
+<div>
+<div class="tool-field">
+<label for="amtInput">Amount</label>
+<input class="tool-input" type="number" id="amtInput" value="100" min="0" step="any">
+<div class="chip-row" style="margin-top:14px" id="amtChips">
+<button type="button" class="chip" data-amt="10">10</button>
+<button type="button" class="chip" data-amt="100">100</button>
+<button type="button" class="chip" data-amt="500">500</button>
+<button type="button" class="chip" data-amt="1000">1,000</button>
+<button type="button" class="chip" data-amt="10000">10,000</button>
+</div>
+</div>
+<div class="tool-field">
+<label for="fromSel">From</label>
+<select class="tool-input" id="fromSel">
+<option value="USD" selected>USD — US Dollar</option>
+<option value="INR">INR — Indian Rupee</option>
+<option value="EUR">EUR — Euro</option>
+<option value="GBP">GBP — British Pound</option>
+<option value="AED">AED — UAE Dirham</option>
+<option value="SAR">SAR — Saudi Riyal</option>
+<option value="JPY">JPY — Japanese Yen</option>
+<option value="AUD">AUD — Australian Dollar</option>
+<option value="CAD">CAD — Canadian Dollar</option>
+<option value="SGD">SGD — Singapore Dollar</option>
+</select>
+</div>
+<div class="swap-row"><button type="button" class="tool-btn ghost" id="swapBtn" aria-label="Swap currencies">⇅ Swap</button></div>
+<div class="tool-field">
+<label for="toSel">To</label>
+<select class="tool-input" id="toSel">
+<option value="USD">USD — US Dollar</option>
+<option value="INR" selected>INR — Indian Rupee</option>
+<option value="EUR">EUR — Euro</option>
+<option value="GBP">GBP — British Pound</option>
+<option value="AED">AED — UAE Dirham</option>
+<option value="SAR">SAR — Saudi Riyal</option>
+<option value="JPY">JPY — Japanese Yen</option>
+<option value="AUD">AUD — Australian Dollar</option>
+<option value="CAD">CAD — Canadian Dollar</option>
+<option value="SGD">SGD — Singapore Dollar</option>
+</select>
+</div>
+<div class="tool-field" style="margin-bottom:0">
+<label for="rateInput">Exchange Rate (editable)</label>
+<input class="tool-input" type="number" id="rateInput" min="0" step="any">
+<p class="tool-note" style="margin-top:10px" id="rateNote"></p>
+</div>
+</div>
+<div class="tool-results">
+<div class="tool-res total conv-result"><div class="lbl" id="resLbl">Converted Amount</div><div class="tool-big" id="resBig" style="margin-top:10px">—</div><p class="tool-note" id="resLine"></p></div>
+<div class="tool-res"><div class="lbl">Reverse Rate</div><div class="amt" id="resReverse" style="font-size:clamp(20px,3vw,26px)">—</div></div>
+<p class="tool-note">Approximate rates for understanding only. Banks, cards and money-transfer apps always add their own margin, so the amount you finally receive will differ. Always compare the final received amount, not only the rate shown.</p>
+</div>
+</div>
+</div>
+<div class="tool-box tool-scroll" style="margin-top:24px"><table class="tool-table"><thead><tr><th>US Dollars</th><th>Indian Rupees (approx.)</th></tr></thead><tbody id="quickTable"></tbody></table></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Live Board</div><h2>Forex Cross Rates</h2><p class="sub">Every pair among the dollar, euro, pound, rupee, dirham and yen — live by TradingView.</p>
+<div class="tv-frame tradingview-widget-container" style="height:440px;width:100%"><div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-forex-cross-rates.js" async>
+{"width":"100%","height":408,"currencies":["USD","EUR","GBP","INR","AED","JPY"],"isTransparent":true,"colorTheme":"dark","locale":"en"}
+</script></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Understand It</div><h2>Why the Dollar–Rupee Rate Changes</h2>
+<div class="grid">
+<div class="card reveal"><div class="icon">🛢️</div><h3>Oil &amp; Imports</h3><p>India buys most of its crude oil from abroad and pays in dollars. When oil is costly or imports rise, demand for dollars rises — and the rupee usually weakens.</p></div>
+<div class="card reveal"><div class="icon">🌊</div><h3>Foreign Money Flows</h3><p>When foreign investors put money into Indian shares, they buy rupees and support it. When they pull money out in fear, they sell rupees and the rate slips quickly.</p></div>
+<div class="card reveal"><div class="icon">🏛️</div><h3>Interest Rates</h3><p>If US interest rates rise, global money moves towards the dollar for higher returns. If Indian rates look attractive, money stays. The RBI also steps in at times to slow sharp moves.</p></div>
+<div class="card reveal"><div class="icon">⚖️</div><h3>Trade Balance</h3><p>Exports bring dollars in; imports send dollars out. When India imports much more than it exports, dollar demand stays high and the rupee stays under pressure.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">The Honest Truth</div><h2>Charges Nobody Tells You About</h2>
+<div class="grid">
+<div class="card reveal"><div class="icon">✂️</div><h3>The Hidden Spread</h3><p>The rate you see on TV is the market rate. Banks and exchange counters give you a worse rate and keep the difference — this margin is often their biggest charge, even when they say "zero fee".</p></div>
+<div class="card reveal"><div class="icon">💳</div><h3>Card Forex Markup</h3><p>Paying abroad with an Indian card usually adds a forex markup of roughly 1% to 3.5% plus GST on it. Small percentages quietly become large amounts on big payments.</p></div>
+<div class="card reveal"><div class="icon">✈️</div><h3>Airport Counters</h3><p>Airport exchange counters are convenient and usually the costliest option. Changing money at a bank or a licensed exchanger in advance almost always gives a better rate.</p></div>
+<div class="card reveal"><div class="icon">📲</div><h3>Sending Money Abroad</h3><p>Apps and banks charge a transfer fee, a rate margin, and sometimes the receiving side deducts too. Tax rules can also apply on large outward transfers — check the current rules before sending a big amount.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Questions</div><h2>Questions &amp; Answers</h2>
+<div class="faq">
+<details><summary>Is the rate in the converter exact?</summary><p>No. It is an approximate rate to help you understand the value. The live USD/INR price is shown at the top of this page, and you can type that exact rate into the editable rate box. Your bank or app will still apply its own margin.</p></details>
+<details><summary>Why did I receive less than the converter showed?</summary><p>Because of the spread and fees explained above. The converter uses a clean market-style rate; the service you used kept a margin. Next time, compare the final amount received across two or three services before sending.</p></details>
+<details><summary>When is the best time to convert?</summary><p>Nobody can time currency markets reliably. If you need money for travel, fees or family, convert when you need it, in parts if the amount is large, instead of waiting and hoping for a better rate.</p></details>
+<details><summary>Can I earn by trading currencies?</summary><p>Currency trading is high-risk and most beginners lose money, especially with leverage and unregulated apps. Some forex platforms targeting Indian users operate outside Indian law. Treat any "easy forex income" claim as a warning sign.</p></details>
+</div></div></section>
+
+<section class="continue-exploring"><div class="wrap"><div class="sec-kicker">Keep Going</div><h2>Continue Exploring</h2><p class="sub">The journey does not end here — choose your next lobby.</p><div class="ce-grid"><a class="ce-card reveal" href="market-update.html"><div class="ce-kicker">Live Market</div><h3>📈 Daily Market Update</h3><p>Live NIFTY, SENSEX and BANK NIFTY with a simple daily guide.</p><span class="ce-go">See the market <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="gold-rate.html"><div class="ce-kicker">Live Rates</div><h3>🥇 Gold Rate</h3><p>Live gold and silver, 22K/18K rates and a jewellery estimator.</p><span class="ce-go">Check gold rate <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="sip-calculator.html"><div class="ce-kicker">Free Tool</div><h3>🧮 SIP Calculator</h3><p>See how a small monthly SIP can grow over time.</p><span class="ce-go">Open calculator <span class="ns-arrow">→</span></span></a></div><a class="ce-home" href="index.html">← Back to Home</a></div></section>
+</main>
+<footer>
+<div class="logo" style="font-size:18px">AK <span>VENTURES</span></div>
+<p style="margin-top:8px">Building Wealth • Creating Impact • Inspiring Excellence</p>
+<div class="flinks"><a href="finance.html">Finance</a><a href="sip-calculator.html">SIP Calculator</a><a href="emi-calculator.html">EMI Calculator</a><a href="fd-calculator.html">FD Calculator</a><a href="lumpsum-calculator.html">Lumpsum Calculator</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div>
+<p>Contact: <a href="https://www.instagram.com/alfaj__ak" target="_blank" rel="noopener">Instagram @alfaj__ak</a> • <a href="mailto:alfajkhilji27@gmail.com">alfajkhilji27@gmail.com</a></p>
+<p style="margin-top:10px">© 2026 AK Ventures. All rights reserved.<br>Founder of AK Ventures — Alfaj AK</p>
+</footer>
+<script src="script.js"></script>
+<script>
+(function(){
+/* Approximate value of 1 unit of each currency in INR. Editable in the rate box. */
+var INR_PER={USD:89.5,INR:1,EUR:104.2,GBP:120.4,AED:24.37,SAR:23.86,JPY:0.58,AUD:59.2,CAD:64.1,SGD:69.4};
+var SYM={USD:'$',INR:'₹',EUR:'€',GBP:'£',AED:'د.إ ',SAR:'﷼ ',JPY:'¥',AUD:'A$',CAD:'C$',SGD:'S$'};
+var amt=document.getElementById('amtInput'),from=document.getElementById('fromSel'),
+to=document.getElementById('toSel'),rate=document.getElementById('rateInput');
+function fmt(x,cur){
+ var dec=(cur==='JPY')?0:2;
+ return SYM[cur]+x.toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
+function num(x){
+ if(x>=100)return x.toLocaleString('en-IN',{maximumFractionDigits:2});
+ if(x>=1)return x.toLocaleString('en-IN',{maximumFractionDigits:4});
+ return x.toLocaleString('en-IN',{maximumFractionDigits:6});
+}
+function approxRate(){return INR_PER[from.value]/INR_PER[to.value];}
+function setRateFromTable(){
+ var r=approxRate();
+ rate.value=(r>=100)?r.toFixed(2):(r>=1)?r.toFixed(4):r.toFixed(6);
+}
+function calc(){
+ var a=parseFloat(amt.value);if(isNaN(a)||a<0)a=0;
+ var r=parseFloat(rate.value);if(isNaN(r)||r<0)r=0;
+ var out=a*r;
+ document.getElementById('resLbl').textContent=from.value+' → '+to.value;
+ document.getElementById('resBig').textContent=fmt(out,to.value);
+ document.getElementById('resLine').textContent=num(a)+' '+from.value+' = '+fmt(out,to.value)+' at 1 '+from.value+' = '+num(r)+' '+to.value+' (approx.)';
+ document.getElementById('resReverse').textContent='1 '+to.value+' = '+(r>0?num(1/r):'—')+' '+from.value;
+ document.getElementById('rateNote').textContent='1 '+from.value+' = '+num(r)+' '+to.value+' — approximate rate. Edit it to match the live price or your bank rate.';
+}
+from.addEventListener('change',function(){setRateFromTable();calc();});
+to.addEventListener('change',function(){setRateFromTable();calc();});
+amt.addEventListener('input',calc);
+rate.addEventListener('input',calc);
+document.getElementById('swapBtn').addEventListener('click',function(){
+ var t=from.value;from.value=to.value;to.value=t;
+ setRateFromTable();calc();
+});
+document.querySelectorAll('#amtChips .chip').forEach(function(c){
+ c.addEventListener('click',function(){
+  document.querySelectorAll('#amtChips .chip').forEach(function(x){x.classList.remove('on');});
+  c.classList.add('on');amt.value=c.dataset.amt;calc();
+ });
+});
+var rows='';
+[1,10,100,1000].forEach(function(d){
+ rows+='<tr><td>$'+d.toLocaleString('en-IN')+' USD</td><td>'+fmt(d*INR_PER.USD,'INR')+'</td></tr>';
+});
+document.getElementById('quickTable').innerHTML=rows;
+setRateFromTable();calc();
+var boxes=document.querySelectorAll('.md-widget[data-symbol]');
+var light=['butter','chocolate','matcha','stone'];
+function load(box){
+ if(box.dataset.loaded)return;box.dataset.loaded='1';
+ var theme=document.documentElement.getAttribute('data-theme')||'royal';
+ var s=document.createElement('script');
+ s.type='text/javascript';s.async=true;
+ s.src='https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js';
+ s.textContent=JSON.stringify({symbol:box.dataset.symbol,width:'100%',isTransparent:true,colorTheme:light.indexOf(theme)>-1?'light':'dark',locale:'en'});
+ var ph=box.querySelector('.md-loading');if(ph)ph.remove();
+ box.appendChild(s);
+}
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}})},{rootMargin:'400px 0px'});
+ boxes.forEach(function(b){io.observe(b);});
+}else{boxes.forEach(load);}
+})();
+</script>
+</body>
+</html>
