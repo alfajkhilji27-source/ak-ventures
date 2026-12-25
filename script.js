@@ -191,6 +191,7 @@ resize();requestAnimationFrame(frame);
   ['healthcare-deep-guide.html','Healthcare Guide','Understand medicines and healthcare safely — complete guide.','dawai medicine sehat ilaaj guide'],
   ['realestate.html','Real Estate','Property papers, verification and fraud protection.','plot ghar zameen property makan'],
   ['realestate-deep-guide.html','Real Estate Guide','Buy a plot or house without regret — complete guide.','plot ghar kharidna registry kagaz guide'],
+  ['shopping.html','AK Ventures Shopping','Our own store on Meesho — incense, mehndi, cricket balls, soap.','shopping dukaan store kharid meesho agarbatti mehndi ball sabun soap'],
   ['products.html',"Today's Best Deals",'One checked deal every day, direct Meesho links. #Ad','deal offer sasta meesho shopping kharid'],
   ['daily-deals-deep-guide.html','Daily Deals Guide','Shop smart online — prices, returns, scams, complete guide.','shopping online deal return scam guide'],
   ['meesho-earning-guide.html','Meesho Earning Guide','Seller + affiliate routes with real numbers.','meesho kamai earning seller affiliate paisa'],
