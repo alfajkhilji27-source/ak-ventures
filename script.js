@@ -254,3 +254,57 @@ resize();requestAnimationFrame(frame);
  input.addEventListener('input',function(){render(input.value)});
  input.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=res.querySelector('.ak-hit');if(f)location.href=f.getAttribute('href')}});
 })();
+
+/* ===== Theme Switcher (Astryx-style) — added 2026-12-25 ===== */
+(function(){
+ var THEMES=[
+  ['royal','Royal','Black & gold luxury','linear-gradient(135deg,#0a0a0a 45%,#d4af37 46%)'],
+  ['gothic','Gothic','Deep blue-black','linear-gradient(135deg,#070b16 45%,#7aa2ff 46%)'],
+  ['butter','Butter','Cream & blue','linear-gradient(135deg,#fff3cf 45%,#225bff 46%)'],
+  ['chocolate','Chocolate','Warm brown','linear-gradient(135deg,#f3e2cf 45%,#8a4b2a 46%)'],
+  ['matcha','Matcha','Soft green','linear-gradient(135deg,#e7f2da 45%,#4c7a3f 46%)'],
+  ['stone','Stone','Premium grey','linear-gradient(135deg,#ececea 45%,#475569 46%)']
+ ];
+ function current(){
+  var t=document.documentElement.getAttribute('data-theme');
+  for(var i=0;i<THEMES.length;i++)if(THEMES[i][0]===t)return t;
+  return 'royal';
+ }
+ function apply(name){
+  document.documentElement.setAttribute('data-theme',name);
+  try{localStorage.setItem('ak-theme',name)}catch(e){}
+  var opts=document.querySelectorAll('.ak-theme-opt');
+  opts.forEach(function(o){o.classList.toggle('on',o.dataset.theme===name)});
+ }
+ /* Apply stored theme even on pages without nav tools (e.g. Daily Deals) */
+ apply(current());
+ var tools=document.querySelector('.ak-tools');
+ if(!tools)return;
+ var btn=document.createElement('button');
+ btn.className='ak-theme-btn';btn.setAttribute('aria-label','Change theme');
+ btn.setAttribute('aria-haspopup','true');btn.setAttribute('aria-expanded','false');
+ btn.innerHTML='🎨 <span>Theme</span>';
+ tools.insertBefore(btn,tools.firstChild);
+ var panel=document.createElement('div');
+ panel.className='ak-theme-panel notranslate';
+ panel.setAttribute('role','menu');panel.setAttribute('aria-label','Choose a theme');
+ var html='<h4>Theme</h4><p>Pick a look for AK Ventures. Your choice is remembered on this device.</p><div class="ak-theme-grid">';
+ THEMES.forEach(function(t){
+  html+='<button class="ak-theme-opt'+(t[0]===current()?' on':'')+'" data-theme="'+t[0]+'" title="'+t[2]+'"><span class="ak-swatch" style="background:'+t[3]+'"></span>'+t[1]+'</button>';
+ });
+ html+='</div>';
+ panel.innerHTML=html;
+ document.body.appendChild(panel);
+ function toggle(show){
+  var open=typeof show==='boolean'?show:!panel.classList.contains('show');
+  panel.classList.toggle('show',open);
+  btn.setAttribute('aria-expanded',open?'true':'false');
+ }
+ btn.addEventListener('click',function(e){e.stopPropagation();toggle()});
+ panel.addEventListener('click',function(e){e.stopPropagation()});
+ document.addEventListener('click',function(){toggle(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
+ panel.querySelectorAll('.ak-theme-opt').forEach(function(o){
+  o.addEventListener('click',function(){apply(o.dataset.theme);toggle(false)});
+ });
+})();
