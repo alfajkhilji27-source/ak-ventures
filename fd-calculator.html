@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Alfaj AK, Founder of AK Ventures">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FD Calculator | AK Ventures</title>
+<meta name="description" content="Free FD Calculator by AK Ventures — fixed deposit maturity value and interest with quarterly compounding, chart and honest explanation. Education only, not financial advice.">
+<meta property="og:title" content="FD Calculator | AK Ventures">
+<meta property="og:description" content="Free FD Calculator by AK Ventures — fixed deposit maturity value and interest with quarterly compounding, chart and honest explanation. Education only, not financial advice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfajkhilji27-source.github.io/ak-ventures/fd-calculator.html">
+<meta property="og:image" content="https://alfajkhilji27-source.github.io/ak-ventures/IMG_0252.jpeg">
+<link rel="canonical" href="https://alfajkhilji27-source.github.io/ak-ventures/fd-calculator.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia' font-weight='bold'>AK</text></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="luxury.css">
+<script>try{var t=localStorage.getItem('ak-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FD Calculator — AK Ventures","url":"https://alfajkhilji27-source.github.io/ak-ventures/fd-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Alfaj AK","jobTitle":"Founder of AK Ventures"}}</script>
+<style>
+.sip-box{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.sip-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:820px){.sip-grid{grid-template-columns:1fr}}
+.sip-field{margin-bottom:30px}
+.sip-field label{display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-weight:bold;color:var(--gold2);margin-bottom:12px;font-size:16px;gap:12px}
+.sip-val{display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--gold);border-radius:12px;padding:6px 12px;color:var(--gold2);font-size:18px}
+.sip-val input{background:none;border:none;outline:none;color:var(--text);font-family:Arial,sans-serif;font-weight:bold;font-size:18px;width:90px;text-align:right}
+.sip-val input::-webkit-outer-spin-button,.sip-val input::-webkit-inner-spin-button{-webkit-appearance:none}
+.sip-field input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--gold),var(--gold2));outline:none;cursor:pointer}
+.sip-field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--gold2);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--gold),0 4px 14px rgba(0,0,0,.4);cursor:pointer}
+.sip-field input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--gold2);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--gold);cursor:pointer}
+.sip-range-note{display:flex;justify-content:space-between;font-family:Arial,sans-serif;font-size:12px;color:var(--muted);margin-top:8px}
+.sip-results{display:flex;flex-direction:column;gap:16px}
+.sip-res{border:1px solid var(--line);border-radius:16px;padding:18px 22px;background:var(--bg)}
+.sip-res .lbl{font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.sip-res .amt{font-family:Arial,sans-serif;font-weight:bold;font-size:clamp(24px,4vw,34px);color:var(--text);margin-top:4px}
+.sip-res.total{border-color:var(--gold);background:linear-gradient(135deg,var(--card),var(--bg2))}
+.sip-res.total .amt{font-size:clamp(30px,5vw,44px);color:var(--gold2)}
+.sip-res.gains .amt{color:var(--gold)}
+.sip-donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sip-legend{font-family:Arial,sans-serif;font-size:14px;color:var(--muted)}
+.sip-legend div{margin:6px 0}
+.sip-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:middle}
+#chart{width:100%;height:320px;display:block}
+.sip-table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px}
+.sip-table th{color:var(--gold2);text-align:right;padding:12px 14px;border-bottom:2px solid var(--gold)}
+.sip-table th:first-child{text-align:left}
+.sip-table td{color:var(--muted);text-align:right;padding:10px 14px;border-bottom:1px solid var(--line)}
+.sip-table td:first-child{text-align:left;color:var(--text)}
+.sip-table tr:last-child td{color:var(--gold2);font-weight:bold}
+.sip-scroll{overflow-x:auto}
+</style>
+</head>
+<body class="page-finance">
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">AK <span>VENTURES</span></a>
+<button class="menu-btn" aria-label="Menu">☰</button>
+<div class="navlinks"><a href="index.html">Home</a><a href="finance.html">Finance</a><a href="healthcare.html">Healthcare</a><a href="realestate.html">Real Estate</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a></div>
+</nav></div></header>
+<main>
+<div class="hero"><div class="kicker">Finance Division • Free Tool</div><h1>FD CALCULATOR</h1><div class="tag">Safe Saving, Steady Interest</div><p>Move the sliders and see what a fixed deposit can grow to at maturity. Interest is calculated with quarterly compounding, the way most banks do it.</p></div>
+<section style="padding-top:20px"><div class="wrap"><div class="sip-box"><div class="sip-grid">
+<div><div class="sip-field"><label>Deposit Amount <span class="sip-val">₹<input type="number" id="amtNum" value="100000" min="1000" max="10000000" step="1000"></span></label><input type="range" id="amtRange" min="1000" max="10000000" step="1000" value="100000" aria-label="Deposit Amount"><div class="sip-range-note"><span>₹1,000</span><span>₹1 Crore</span></div></div><div class="sip-field"><label>Interest Rate (per year) <span class="sip-val"><input type="number" id="retNum" value="7" min="3" max="10" step="0.1">%</span></label><input type="range" id="retRange" min="3" max="10" step="0.1" value="7" aria-label="Interest Rate (per year)"><div class="sip-range-note"><span>3%</span><span>10%</span></div></div><div class="sip-field"><label>Time Period <span class="sip-val"><input type="number" id="yrNum" value="5" min="1" max="10" step="1"> yrs</span></label><input type="range" id="yrRange" min="1" max="10" step="1" value="5" aria-label="Time Period"><div class="sip-range-note"><span>1 year</span><span>10 years</span></div></div>
+<div class="sip-donut-wrap"><canvas id="donut" width="170" height="170" aria-label="Breakdown chart"></canvas>
+<div class="sip-legend"><div><span class="sip-dot" style="background:#8a7a4a"></span>Your deposit</div><div><span class="sip-dot" style="background:#d4af37"></span>Interest earned</div><div style="margin-top:12px" id="calcLine"></div></div></div>
+</div>
+<div class="sip-results"><div class="sip-res "><div class="lbl">Deposit Amount</div><div class="amt" id="resDeposit">—</div></div><div class="sip-res gains"><div class="lbl">Total Interest</div><div class="amt" id="resInterest">—</div></div><div class="sip-res total"><div class="lbl">Maturity Value</div><div class="amt" id="resMaturity">—</div></div></div>
+</div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Year by Year</div><h2>How It Grows</h2><p class="sub">Interest is added every quarter, and the next quarter earns interest on the bigger amount — slow, steady compounding.</p>
+<div class="sip-box"><canvas id="chart" aria-label="Year by year chart"></canvas></div>
+<div class="sip-box sip-scroll" style="margin-top:24px"><table class="sip-table"><thead><tr><th>Year</th><th>Interest Earned</th><th>Value</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Understand It</div><h2>How It Works</h2><div class="grid"><div class="card reveal"><div class="icon">🔒</div><h3>What Is an FD?</h3><p>A Fixed Deposit means you keep a fixed amount with a bank for a fixed time. In return, the bank pays a fixed interest rate decided on the day you open it.</p></div><div class="card reveal"><div class="icon">🛡️</div><h3>Safe, but Slow</h3><p>Bank FDs are among the safest options, and deposits are insured up to ₹5 lakh per bank. But returns are modest, and inflation slowly reduces the real value of money.</p></div><div class="card reveal"><div class="icon">💸</div><h3>Tax and Early Exit</h3><p>FD interest is taxable as income. Breaking an FD early usually means a penalty and lower interest — so deposit only money you will not need before maturity.</p></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">The Honest Truth</div><h2>Read This First</h2><div class="faq"><details><summary>Is the interest guaranteed?</summary><p>The rate is fixed when you open the FD, so the maturity amount is predictable — provided you hold it till maturity. Rates differ between banks and tenures, so compare before depositing.</p></details><details><summary>Is this financial advice?</summary><p>No. AK Ventures shares financial education only. Choose deposits based on your own needs and the bank's official terms.</p></details><details><summary>Example: ₹1 lakh at 7% for 5 years?</summary><p>With quarterly compounding it grows to about ₹1.41 lakh — roughly ₹41,000 of interest. Move the sliders to check it yourself.</p></details></div></div></section>
+<section class="continue-exploring"><div class="wrap"><div class="sec-kicker">More Calculators</div><h2>More Free Calculators</h2><p class="sub">One tool at a time — keep exploring.</p><div class="ce-grid"><a class="ce-card reveal" href="sip-calculator.html"><div class="ce-kicker">Free Tool</div><h3>🧮 SIP Calculator</h3><p>Monthly SIP growth with compounding.</p><span class="ce-go">Open calculator <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="emi-calculator.html"><div class="ce-kicker">Free Tool</div><h3>🏦 EMI Calculator</h3><p>Monthly EMI, total interest and total payment.</p><span class="ce-go">Open calculator <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="lumpsum-calculator.html"><div class="ce-kicker">Free Tool</div><h3>💰 Lumpsum Calculator</h3><p>One-time investment growth over time.</p><span class="ce-go">Open calculator <span class="ns-arrow">→</span></span></a></div><a class="ce-home" href="index.html">← Back to Home</a></div></section>
+</main>
+<footer>
+<div class="logo" style="font-size:18px">AK <span>VENTURES</span></div>
+<p style="margin-top:8px">Building Wealth • Creating Impact • Inspiring Excellence</p>
+<div class="flinks"><a href="finance.html">Finance</a><a href="sip-calculator.html">SIP Calculator</a><a href="emi-calculator.html">EMI Calculator</a><a href="fd-calculator.html">FD Calculator</a><a href="lumpsum-calculator.html">Lumpsum Calculator</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div>
+<p>Contact: <a href="https://www.instagram.com/alfaj__ak" target="_blank" rel="noopener">Instagram @alfaj__ak</a> • <a href="mailto:alfajkhilji27@gmail.com">alfajkhilji27@gmail.com</a></p>
+<p style="margin-top:10px">© 2026 AK Ventures. All rights reserved.<br>Founder of AK Ventures — Alfaj AK</p>
+</footer>
+<script src="script.js"></script>
+<script>
+(function(){
+
+function inr(x){return '₹'+Math.round(x).toLocaleString('en-IN');}
+function short(x){if(x>=1e7)return '₹'+(x/1e7).toFixed(2)+' Cr';if(x>=1e5)return '₹'+(x/1e5).toFixed(1)+' L';if(x>=1e3)return '₹'+(x/1e3).toFixed(0)+'k';return inr(x);}
+function clamp(v,lo,hi){v=parseFloat(v);if(isNaN(v))v=lo;return Math.min(hi,Math.max(lo,v));}
+function donut(a,b,label){var c=document.getElementById('donut'),ctx=c.getContext('2d');ctx.clearRect(0,0,170,170);var t=a+b,f=t>0?a/t:1;ctx.lineWidth=26;ctx.strokeStyle='#8a7a4a';ctx.beginPath();ctx.arc(85,85,66,-Math.PI/2,-Math.PI/2+f*2*Math.PI);ctx.stroke();ctx.strokeStyle='#d4af37';ctx.beginPath();ctx.arc(85,85,66,-Math.PI/2+f*2*Math.PI,Math.PI*1.5);ctx.stroke();ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--gold2')||'#f5d576';ctx.font='bold 16px Arial';ctx.textAlign='center';ctx.fillText(short(t),85,82);ctx.font='11px Arial';ctx.fillText(label,85,100);}
+function chart(series,years,maxLabel){var c=document.getElementById('chart');var dpr=window.devicePixelRatio||1,w=c.clientWidth,h=320;c.width=w*dpr;c.height=h*dpr;var ctx=c.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);var padL=8,padB=30,padT=26,cw=w-padL*2,ch=h-padB-padT;var max=series[series.length-1][1]||1,bw=cw/years;var muted=getComputedStyle(document.body).getPropertyValue('--muted')||'#bdb4a1';series.forEach(function(s,i){var yr=i+1,x=padL+i*bw+bw*0.18,width=Math.max(3,bw*0.64);var hBase=ch*s[0]/max,hTot=ch*s[1]/max;ctx.fillStyle='#8a7a4a';ctx.fillRect(x,padT+ch-hBase,width,hBase);ctx.fillStyle='#d4af37';ctx.fillRect(x,padT+ch-hTot,width,Math.max(0,hTot-hBase));if(years<=15||yr%5===0||yr===years){ctx.fillStyle=muted;ctx.font='11px Arial';ctx.textAlign='center';ctx.fillText(yr,x+width/2,h-10);}});ctx.fillStyle=muted;ctx.font='12px Arial';ctx.textAlign='left';ctx.fillText('Year →   •   '+maxLabel+': '+short(max),padL,16);}
+function bind(ids,calc){ids.forEach(function(id){document.getElementById(id).addEventListener('input',function(){sync(id,calc);});});}
+function sync(from,calc){PAIRS.forEach(function(p){var r=document.getElementById(p[0]),n=document.getElementById(p[1]);if(from===p[0])n.value=r.value;if(from===p[1])r.value=clamp(n.value,parseFloat(r.min),parseFloat(r.max));});calc();}
+
+
+var PAIRS=[['amtRange','amtNum'],['retRange','retNum'],['yrRange','yrNum']];
+function fdVal(P,annual,years){return P*Math.pow(1+annual/400,4*years);}
+function calc(){var P=clamp(document.getElementById('amtRange').value,1000,10000000),r=clamp(document.getElementById('retRange').value,3,10),y=Math.round(clamp(document.getElementById('yrRange').value,1,10));
+var mat=fdVal(P,r,y),interest=mat-P;
+document.getElementById('resDeposit').textContent=inr(P);
+document.getElementById('resInterest').textContent=inr(interest);
+document.getElementById('resMaturity').textContent=inr(mat);
+document.getElementById('calcLine').innerHTML='Depositing <b>'+inr(P)+'</b> at <b>'+r+'%</b> for <b>'+y+' years</b> (quarterly compounding).';
+donut(P,interest,'maturity value');
+var series=[],rows='';
+for(var yr=1;yr<=y;yr++){var v=fdVal(P,r,yr);series.push([P,v]);rows+='<tr><td>Year '+yr+'</td><td>'+inr(v-P)+'</td><td>'+inr(v)+'</td></tr>';}
+chart(series,y,'Maturity value');document.getElementById('tableBody').innerHTML=rows;}
+bind(['amtRange','amtNum','retRange','retNum','yrRange','yrNum'],calc);
+
+window.addEventListener('resize',calc);calc();
+})();
+</script>
+</body>
+</html>

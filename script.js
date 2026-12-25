@@ -159,7 +159,10 @@ resize();requestAnimationFrame(frame);
   'online-earning-guide.html':['products.html','Daily Deals','See a live example today'],
   'privacy.html':['index.html','Back to Home','Continue exploring AK Ventures'],
   'terms.html':['index.html','Back to Home','Continue exploring AK Ventures'],
-  'sip-calculator.html':['finance-deep-guide.html','Finance Guide','Next: learn money from zero'],
+  'sip-calculator.html':['emi-calculator.html','EMI Calculator','Next: know the real cost of a loan'],
+  'emi-calculator.html':['fd-calculator.html','FD Calculator','Next: safe saving, steady interest'],
+  'fd-calculator.html':['lumpsum-calculator.html','Lumpsum Calculator','Next: one investment, years of compounding'],
+  'lumpsum-calculator.html':['finance-deep-guide.html','Finance Guide','Next: learn money from zero'],
   'disclaimer.html':['insights.html','Insights & Guides','Honest learning, no false claims']
  };
  var page=(location.pathname.split('/').pop()||'index.html');
@@ -188,6 +191,9 @@ resize();requestAnimationFrame(frame);
   ['index.html','Home — AK Ventures','Building Wealth. Creating Impact. Finance, healthcare, real estate, daily deals.','home ak ventures alfaj'],
   ['finance.html','Finance Education','Live NIFTY chart, saving, SIP and honest money learning.','paisa money share market nifty sensex chart sip bachat'],
   ['sip-calculator.html','SIP Calculator','Free tool: monthly SIP growth with compounding, chart and honest explanation.','sip calculator mutual fund nivesh bachat paisa compound'],
+  ['emi-calculator.html','EMI Calculator','Free tool: monthly EMI, total interest and total payment for any loan.','emi calculator loan karz byaj bank kist'],
+  ['fd-calculator.html','FD Calculator','Free tool: fixed deposit maturity value and interest.','fd calculator fixed deposit bank byaj'],
+  ['lumpsum-calculator.html','Lumpsum Calculator','Free tool: one-time investment growth with compounding.','lumpsum calculator ek baar nivesh compound'],
   ['finance-deep-guide.html','Finance Guide — Learn Money from Zero','The complete guide: saving, inflation, shares, Demat, SIP, risk, scams.','paisa share market seekho demat sip nivesh guide'],
   ['share-market-basics.html','Share Market Basics','Beginner guide: NIFTY, SENSEX, Demat, SIP from zero.','share bazaar beginner nifty sensex'],
   ['healthcare.html','Healthcare','Medicines and health awareness from real medical-store experience.','dawai medicine sehat health medical'],
