@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Alfaj AK, Founder of AK Ventures">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIP Calculator | AK Ventures</title>
+<meta name="description" content="Free SIP Calculator by AK Ventures — see how a monthly SIP can grow over time with compounding. Simple sliders, year-by-year chart, honest explanation. Education only, not investment advice.">
+<meta property="og:title" content="SIP Calculator | AK Ventures">
+<meta property="og:description" content="See how a small monthly SIP can grow over time. Free calculator with chart and honest explanation — education only, not investment advice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfajkhilji27-source.github.io/ak-ventures/sip-calculator.html">
+<meta property="og:image" content="https://alfajkhilji27-source.github.io/ak-ventures/IMG_0252.jpeg">
+<link rel="canonical" href="https://alfajkhilji27-source.github.io/ak-ventures/sip-calculator.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia' font-weight='bold'>AK</text></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="luxury.css">
+<script>try{var t=localStorage.getItem('ak-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SIP Calculator — AK Ventures","url":"https://alfajkhilji27-source.github.io/ak-ventures/sip-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Alfaj AK","jobTitle":"Founder of AK Ventures"}}</script>
+<style>
+.sip-box{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.sip-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:820px){.sip-grid{grid-template-columns:1fr}}
+.sip-field{margin-bottom:30px}
+.sip-field label{display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-weight:bold;color:var(--gold2);margin-bottom:12px;font-size:16px;gap:12px}
+.sip-val{display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--gold);border-radius:12px;padding:6px 12px;color:var(--gold2);font-size:18px}
+.sip-val input{background:none;border:none;outline:none;color:var(--text);font-family:Arial,sans-serif;font-weight:bold;font-size:18px;width:90px;text-align:right}
+.sip-val input::-webkit-outer-spin-button,.sip-val input::-webkit-inner-spin-button{-webkit-appearance:none}
+.sip-field input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--gold),var(--gold2));outline:none;cursor:pointer}
+.sip-field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--gold2);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--gold),0 4px 14px rgba(0,0,0,.4);cursor:pointer}
+.sip-field input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--gold2);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--gold);cursor:pointer}
+.sip-range-note{display:flex;justify-content:space-between;font-family:Arial,sans-serif;font-size:12px;color:var(--muted);margin-top:8px}
+.sip-results{display:flex;flex-direction:column;gap:16px}
+.sip-res{border:1px solid var(--line);border-radius:16px;padding:18px 22px;background:var(--bg)}
+.sip-res .lbl{font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.sip-res .amt{font-family:Arial,sans-serif;font-weight:bold;font-size:clamp(24px,4vw,34px);color:var(--text);margin-top:4px}
+.sip-res.total{border-color:var(--gold);background:linear-gradient(135deg,var(--card),var(--bg2))}
+.sip-res.total .amt{font-size:clamp(30px,5vw,44px);color:var(--gold2)}
+.sip-res.gains .amt{color:var(--gold)}
+.sip-donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sip-legend{font-family:Arial,sans-serif;font-size:14px;color:var(--muted)}
+.sip-legend div{margin:6px 0}
+.sip-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:middle}
+#sipChart{width:100%;height:320px;display:block}
+.sip-table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px}
+.sip-table th{color:var(--gold2);text-align:right;padding:12px 14px;border-bottom:2px solid var(--gold)}
+.sip-table th:first-child{text-align:left}
+.sip-table td{color:var(--muted);text-align:right;padding:10px 14px;border-bottom:1px solid var(--line)}
+.sip-table td:first-child{text-align:left;color:var(--text)}
+.sip-table tr:last-child td{color:var(--gold2);font-weight:bold}
+.sip-scroll{overflow-x:auto}
+</style>
+</head>
+<body class="page-finance">
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">AK <span>VENTURES</span></a>
+<button class="menu-btn" aria-label="Menu">☰</button>
+<div class="navlinks"><a href="index.html">Home</a><a href="finance.html">Finance</a><a href="healthcare.html">Healthcare</a><a href="realestate.html">Real Estate</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a></div>
+</nav></div></header>
+<main>
+<div class="hero"><div class="kicker">Finance Division • Free Tool</div><h1>SIP CALCULATOR</h1><div class="tag">Small Monthly Steps, Long-Term Growth</div><p>Move the sliders and see how a monthly SIP can grow over time. This is an estimate for learning — returns are never guaranteed.</p></div>
+
+<section style="padding-top:20px"><div class="wrap">
+<div class="sip-box">
+<div class="sip-grid">
+<div>
+<div class="sip-field">
+<label>Monthly SIP Amount <span class="sip-val">₹<input type="number" id="amtNum" value="5000" min="500" max="100000" step="100"></span></label>
+<input type="range" id="amtRange" min="500" max="100000" step="100" value="5000" aria-label="Monthly SIP amount">
+<div class="sip-range-note"><span>₹500</span><span>₹1,00,000</span></div>
+</div>
+<div class="sip-field">
+<label>Expected Return (per year) <span class="sip-val"><input type="number" id="retNum" value="12" min="1" max="20" step="0.5">%</span></label>
+<input type="range" id="retRange" min="1" max="20" step="0.5" value="12" aria-label="Expected return per year">
+<div class="sip-range-note"><span>1%</span><span>20%</span></div>
+</div>
+<div class="sip-field">
+<label>Time Period <span class="sip-val"><input type="number" id="yrNum" value="15" min="1" max="40" step="1"> yrs</span></label>
+<input type="range" id="yrRange" min="1" max="40" step="1" value="15" aria-label="Time period in years">
+<div class="sip-range-note"><span>1 year</span><span>40 years</span></div>
+</div>
+<div class="sip-donut-wrap">
+<canvas id="sipDonut" width="170" height="170" aria-label="Invested versus gains chart"></canvas>
+<div class="sip-legend">
+<div><span class="sip-dot" style="background:#8a7a4a"></span>Your money invested</div>
+<div><span class="sip-dot" style="background:#d4af37"></span>Estimated gains from compounding</div>
+<div style="margin-top:12px" id="sipLine"></div>
+</div>
+</div>
+</div>
+<div class="sip-results">
+<div class="sip-res"><div class="lbl">Total Invested</div><div class="amt" id="resInvested">—</div></div>
+<div class="sip-res gains"><div class="lbl">Estimated Gains</div><div class="amt" id="resGains">—</div></div>
+<div class="sip-res total"><div class="lbl">Total Value</div><div class="amt" id="resTotal">—</div></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Year by Year</div><h2>How It Grows</h2><p class="sub">The gold part is your own money. The brighter growth on top is compounding — your gains also start earning.</p>
+<div class="sip-box"><canvas id="sipChart" aria-label="Year by year growth chart"></canvas></div>
+<div class="sip-box sip-scroll" style="margin-top:24px"><table class="sip-table"><thead><tr><th>Year</th><th>Invested</th><th>Estimated Gains</th><th>Total Value</th></tr></thead><tbody id="sipTableBody"></tbody></table></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Understand It</div><h2>What Is a SIP?</h2>
+<div class="grid">
+<div class="card reveal"><div class="icon">📅</div><h3>Invest Every Month</h3><p>SIP means Systematic Investment Plan. Instead of investing one big amount, you invest a fixed small amount every month — like ₹500 or ₹1,000 — into a mutual fund. Discipline becomes automatic.</p></div>
+<div class="card reveal"><div class="icon">🌱</div><h3>The Power of Compounding</h3><p>In the early years, growth looks slow. Later, your gains also start earning gains. That is compounding — and it is why time in the market matters more than timing the market.</p></div>
+<div class="card reveal"><div class="icon">⚖️</div><h3>Ups and Downs Balance Out</h3><p>When markets fall, your fixed monthly amount buys more units. When markets rise, it buys fewer. Over long periods, this averaging smooths your journey.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">Real Examples</div><h2>Small Amounts, Long Time</h2><p class="sub">At an assumed 12% yearly return — only an assumption, never a promise. See what patience can do:</p>
+<div class="sip-box sip-scroll"><table class="sip-table"><thead><tr><th>Monthly SIP</th><th>After 10 Years</th><th>After 20 Years</th><th>After 30 Years</th></tr></thead><tbody id="sipExamples"></tbody></table></div>
+<p class="sub" style="margin-top:22px">Notice the jump between 20 and 30 years. The last years add the most — because compounding needs time, and time is the one thing money cannot buy later.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-kicker">The Honest Truth</div><h2>Read This Before You Invest</h2>
+<div class="faq">
+<details><summary>Is the return guaranteed?</summary><p>No. Mutual fund returns move with the market. Some years are negative. This calculator uses the return you type in — it is an estimate for learning, not a promise. Anyone who guarantees returns is trying to cheat you.</p></details>
+<details><summary>Is this investment advice?</summary><p>No. AK Ventures shares financial education only. Before investing, understand the fund, read its documents, and if you need personal advice, consult a SEBI-registered advisor. Never invest money you will need soon.</p></details>
+<details><summary>How much should a beginner start with?</summary><p>Start with an amount you can continue every month without stress — even ₹500. First keep an emergency fund for family needs, clear costly debt, and only then grow your SIP slowly as income grows.</p></details>
+<details><summary>What if the market falls after I start?</summary><p>Falls are a normal part of markets. A SIP is built for long periods — 5, 10, 15 years or more. Stopping in fear during a fall is the most common beginner mistake. Learn first, then decide calmly.</p></details>
+</div></div></section>
+
+<section class="continue-exploring"><div class="wrap"><div class="sec-kicker">Keep Going</div><h2>Continue Exploring</h2><p class="sub">The journey does not end here — choose your next lobby.</p><div class="ce-grid"><a class="ce-card reveal" href="finance.html"><div class="ce-kicker">Live Market</div><h3>Finance Education</h3><p>Live NIFTY chart and honest money learning.</p><span class="ce-go">Open Finance <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="finance-deep-guide.html"><div class="ce-kicker">Complete Guide</div><h3>Learn Money from Zero</h3><p>Saving, SIP, shares, risk and scam protection — in simple English.</p><span class="ce-go">Read the guide <span class="ns-arrow">→</span></span></a><a class="ce-card reveal" href="share-market-basics.html"><div class="ce-kicker">Beginner Guide</div><h3>Share Market Basics</h3><p>NIFTY, SENSEX, SIP and Demat — explained from zero.</p><span class="ce-go">Read the guide <span class="ns-arrow">→</span></span></a></div><a class="ce-home" href="index.html">← Back to Home</a></div></section>
+</main>
+<footer>
+<div class="logo" style="font-size:18px">AK <span>VENTURES</span></div>
+<p style="margin-top:8px">Building Wealth • Creating Impact • Inspiring Excellence</p>
+<div class="flinks"><a href="finance.html">Finance</a><a href="sip-calculator.html">SIP Calculator</a><a href="shopping.html">Shopping</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="foundation.html">AK Foundation</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div>
+<p>Contact: <a href="https://www.instagram.com/alfaj__ak" target="_blank" rel="noopener">Instagram @alfaj__ak</a> • <a href="mailto:alfajkhilji27@gmail.com">alfajkhilji27@gmail.com</a></p>
+<p style="margin-top:10px">© 2026 AK Ventures. All rights reserved.<br>Founder of AK Ventures — Alfaj AK</p>
+</footer>
+<script src="script.js"></script>
+<script>
+(function(){
+function fv(p,annual,years){var i=annual/100/12,n=years*12;if(i===0)return p*n;return p*((Math.pow(1+i,n)-1)/i)*(1+i);}
+function inr(x){return '₹'+Math.round(x).toLocaleString('en-IN');}
+function short(x){if(x>=1e7)return '₹'+(x/1e7).toFixed(2)+' Cr';if(x>=1e5)return '₹'+(x/1e5).toFixed(1)+' L';if(x>=1e3)return '₹'+(x/1e3).toFixed(0)+'k';return inr(x);}
+var amtR=document.getElementById('amtRange'),amtN=document.getElementById('amtNum'),
+retR=document.getElementById('retRange'),retN=document.getElementById('retNum'),
+yrR=document.getElementById('yrRange'),yrN=document.getElementById('yrNum');
+function clamp(v,lo,hi){v=parseFloat(v);if(isNaN(v))v=lo;return Math.min(hi,Math.max(lo,v));}
+function sync(from){
+ if(from==='amtR')amtN.value=amtR.value; if(from==='amtN')amtR.value=clamp(amtN.value,500,100000);
+ if(from==='retR')retN.value=retR.value; if(from==='retN')retR.value=clamp(retN.value,1,20);
+ if(from==='yrR')yrN.value=yrR.value; if(from==='yrN')yrR.value=clamp(yrN.value,1,40);
+ calc();
+}
+[[amtR,'amtR'],[amtN,'amtN'],[retR,'retR'],[retN,'retN'],[yrR,'yrR'],[yrN,'yrN']].forEach(function(pair){
+ pair[0].addEventListener('input',function(){sync(pair[1]);});
+});
+function calc(){
+ var p=clamp(amtR.value,500,100000),r=clamp(retR.value,1,20),y=Math.round(clamp(yrR.value,1,40));
+ var invested=p*12*y,total=fv(p,r,y),gains=total-invested;
+ document.getElementById('resInvested').textContent=inr(invested);
+ document.getElementById('resGains').textContent=inr(gains);
+ document.getElementById('resTotal').textContent=inr(total);
+ document.getElementById('sipLine').innerHTML='Investing <b>'+inr(p)+'/month</b> for <b>'+y+' years</b> at an assumed <b>'+r+'%</b> yearly return.';
+ drawDonut(invested,gains);
+ drawChart(p,r,y);
+ var rows='',step=y>20?5:(y>12?2:1);
+ for(var yr=step;yr<=y;yr+=step){rows+=row(p,r,yr);}
+ if(y%step!==0)rows+=row(p,r,y);
+ document.getElementById('sipTableBody').innerHTML=rows;
+}
+function row(p,r,yr){var inv=p*12*yr,tot=fv(p,r,yr);return '<tr><td>Year '+yr+'</td><td>'+inr(inv)+'</td><td>'+inr(tot-inv)+'</td><td>'+inr(tot)+'</td></tr>';}
+function drawDonut(invested,gains){
+ var c=document.getElementById('sipDonut'),ctx=c.getContext('2d');
+ ctx.clearRect(0,0,170,170);
+ var total=invested+gains,frac=total>0?invested/total:1;
+ ctx.lineWidth=26;
+ ctx.strokeStyle='#8a7a4a';ctx.beginPath();ctx.arc(85,85,66,-Math.PI/2,-Math.PI/2+frac*2*Math.PI);ctx.stroke();
+ ctx.strokeStyle='#d4af37';ctx.beginPath();ctx.arc(85,85,66,-Math.PI/2+frac*2*Math.PI,Math.PI*1.5);ctx.stroke();
+ ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--gold2')||'#f5d576';
+ ctx.font='bold 17px Arial';ctx.textAlign='center';
+ ctx.fillText(short(total),85,82);
+ ctx.font='11px Arial';ctx.fillText('total value',85,100);
+}
+function drawChart(p,r,y){
+ var c=document.getElementById('sipChart');
+ var dpr=window.devicePixelRatio||1,w=c.clientWidth,h=320;
+ c.width=w*dpr;c.height=h*dpr;
+ var ctx=c.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ var padL=8,padB=30,padT=26,chartW=w-padL*2,chartH=h-padB-padT;
+ var max=fv(p,r,y),bw=chartW/y;
+ var muted=getComputedStyle(document.body).getPropertyValue('--muted')||'#bdb4a1';
+ for(var yr=1;yr<=y;yr++){
+  var inv=p*12*yr,tot=fv(p,r,yr);
+  var x=padL+(yr-1)*bw+bw*0.18,width=Math.max(3,bw*0.64);
+  var hInv=chartH*inv/max,hTot=chartH*tot/max;
+  ctx.fillStyle='#8a7a4a';ctx.fillRect(x,padT+chartH-hInv,width,hInv);
+  ctx.fillStyle='#d4af37';ctx.fillRect(x,padT+chartH-hTot,width,hTot-hInv);
+  if(y<=15||yr%5===0||yr===y){
+   ctx.fillStyle=muted;ctx.font='11px Arial';ctx.textAlign='center';
+   ctx.fillText(yr,x+width/2,h-10);
+  }
+ }
+ ctx.fillStyle=muted;ctx.font='12px Arial';ctx.textAlign='left';
+ ctx.fillText('Year →   •   Top value: '+short(max),padL,16);
+}
+var ex='';
+[500,1000,5000].forEach(function(p){
+ ex+='<tr><td>'+inr(p)+' / month</td><td>'+inr(fv(p,12,10))+'</td><td>'+inr(fv(p,12,20))+'</td><td>'+inr(fv(p,12,30))+'</td></tr>';
+});
+document.getElementById('sipExamples').innerHTML=ex;
+window.addEventListener('resize',calc);
+calc();
+})();
+</script>
+</body>
+</html>

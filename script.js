@@ -159,6 +159,7 @@ resize();requestAnimationFrame(frame);
   'online-earning-guide.html':['products.html','Daily Deals','See a live example today'],
   'privacy.html':['index.html','Back to Home','Continue exploring AK Ventures'],
   'terms.html':['index.html','Back to Home','Continue exploring AK Ventures'],
+  'sip-calculator.html':['finance-deep-guide.html','Finance Guide','Next: learn money from zero'],
   'disclaimer.html':['insights.html','Insights & Guides','Honest learning, no false claims']
  };
  var page=(location.pathname.split('/').pop()||'index.html');
@@ -186,6 +187,7 @@ resize();requestAnimationFrame(frame);
  var PAGES=[
   ['index.html','Home — AK Ventures','Building Wealth. Creating Impact. Finance, healthcare, real estate, daily deals.','home ak ventures alfaj'],
   ['finance.html','Finance Education','Live NIFTY chart, saving, SIP and honest money learning.','paisa money share market nifty sensex chart sip bachat'],
+  ['sip-calculator.html','SIP Calculator','Free tool: monthly SIP growth with compounding, chart and honest explanation.','sip calculator mutual fund nivesh bachat paisa compound'],
   ['finance-deep-guide.html','Finance Guide — Learn Money from Zero','The complete guide: saving, inflation, shares, Demat, SIP, risk, scams.','paisa share market seekho demat sip nivesh guide'],
   ['share-market-basics.html','Share Market Basics','Beginner guide: NIFTY, SENSEX, Demat, SIP from zero.','share bazaar beginner nifty sensex'],
   ['healthcare.html','Healthcare','Medicines and health awareness from real medical-store experience.','dawai medicine sehat health medical'],
