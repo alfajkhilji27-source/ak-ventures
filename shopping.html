@@ -53,9 +53,124 @@ html[data-theme]:not([data-theme="royal"]) .live-badge{color:var(--t-on,#fff)}
 html[data-theme]:not([data-theme="royal"]) .buy-btn{color:var(--t-on,#fff)}
 .howto{border:1px dashed var(--line);border-radius:18px;padding:22px;margin:30px 0 8px;background:var(--t-surface,rgba(255,255,255,.03));line-height:1.7;color:var(--muted)}
 .howto strong{color:var(--text)}
+
+/* ===== Mall / mart atmosphere upgrade ===== */
+body.page-shopping{--accent:#f5d576;--accent2:#fff3c4;--glow:rgba(245,213,118,.38)}
+.mall-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.95}
+.mall-bg svg{width:100%;height:100%;display:block}
+.mb-line{stroke:var(--gold);stroke-width:1.4;opacity:.30}
+.mb-line2{stroke:var(--gold2);stroke-width:1;opacity:.18}
+.mb-glass{fill:var(--glow);opacity:.16}
+.mb-glass2{fill:var(--gold);opacity:.07}
+.mb-win{fill:var(--gold2);opacity:.55;animation:mbTw 3.4s ease-in-out infinite alternate}
+.mb-win.d1{animation-delay:.7s}.mb-win.d2{animation-delay:1.4s}.mb-win.d3{animation-delay:2.1s}
+@keyframes mbTw{from{opacity:.18}to{opacity:.75}}
+.mb-sign{fill:var(--gold);opacity:.85;font-family:Arial,sans-serif;font-size:17px;font-weight:700;letter-spacing:5px}
+.mb-signbg{fill:rgba(0,0,0,.35);stroke:var(--gold);stroke-width:1;opacity:.8}
+.mb-bulb{fill:var(--gold2);filter:drop-shadow(0 0 7px var(--glow));animation:mbTw 2.2s ease-in-out infinite alternate}
+.mb-float{animation:mbFloat 7s ease-in-out infinite alternate;opacity:.5}
+.mb-float.f2{animation-duration:9s;animation-delay:1.2s}
+@keyframes mbFloat{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+.mb-esc{stroke:var(--gold2);stroke-width:3;opacity:.28;stroke-linecap:round}
+.mb-step{stroke:var(--gold);stroke-width:1.2;opacity:.35}
+html[data-theme="butter"] .mall-bg,html[data-theme="chocolate"] .mall-bg,html[data-theme="matcha"] .mall-bg,html[data-theme="stone"] .mall-bg{opacity:.42}
+html[data-theme="butter"] .mb-signbg,html[data-theme="chocolate"] .mb-signbg,html[data-theme="matcha"] .mb-signbg,html[data-theme="stone"] .mb-signbg{fill:rgba(255,255,255,.55)}
+/* hero = mall entrance gate */
+.mall-hero{padding:54px 16px 30px}
+.mall-arch{border-radius:220px 220px 28px 28px;padding:64px 24px 34px;border:1px solid var(--gold);
+background:linear-gradient(180deg,var(--glow),transparent 42%),var(--t-surface,rgba(255,255,255,.04));
+box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 6px rgba(0,0,0,.18),0 0 54px var(--glow),inset 0 0 0 1px rgba(255,255,255,.10),inset 0 -46px 70px rgba(0,0,0,.22)}
+.mall-arch::before,.mall-arch::after{content:"";position:absolute;top:16%;bottom:0;width:14px;border-radius:8px;
+background:repeating-linear-gradient(180deg,var(--gold2) 0 7px,transparent 7px 26px);opacity:.75;filter:drop-shadow(0 0 8px var(--glow))}
+.mall-arch::before{left:14px}.mall-arch::after{right:14px}
+.mall-title{filter:drop-shadow(0 0 16px var(--glow)) drop-shadow(0 4px 22px rgba(0,0,0,.45))}
+.mall-sign{color:var(--gold2)}
+.chand{position:absolute;top:0;width:2px;height:64px;background:linear-gradient(var(--gold),transparent);opacity:.8}
+.chand i{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:var(--gold2);box-shadow:0 0 22px 7px var(--glow);animation:malltw 2s ease-in-out infinite alternate}
+.chand.c1{left:24%}.chand.c2{left:50%;height:88px}.chand.c3{right:24%}
+.chand.c2 i{animation-delay:.6s}.chand.c3 i{animation-delay:1.1s}
+.cat-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;position:relative;z-index:2}
+.cat-chips a{font-family:Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+padding:9px 16px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);background:rgba(0,0,0,.28);box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s,box-shadow .25s}
+.cat-chips a:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.34),0 0 24px var(--glow)}
+html[data-theme="butter"] .cat-chips a,html[data-theme="chocolate"] .cat-chips a,html[data-theme="matcha"] .cat-chips a,html[data-theme="stone"] .cat-chips a{background:rgba(255,255,255,.65)}
+/* sign-board strip */
+.sale-strip{overflow:hidden;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);
+background:linear-gradient(90deg,transparent,var(--glow),transparent);padding:10px 0;margin-top:8px;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.sale-track{display:flex;gap:0;width:max-content;animation:saleMove 26s linear infinite;font-family:Arial,sans-serif;font-weight:700;letter-spacing:.28em;font-size:13px;color:var(--gold2);white-space:nowrap}
+.sale-track span{padding-right:14px}
+@keyframes saleMove{to{transform:translateX(-50%)}}
+/* shop-window cards */
+.shop-card{border:1px solid var(--gold);border-radius:22px;background:linear-gradient(180deg,var(--glow),transparent 30%),var(--t-surface,rgba(255,255,255,.04));
+box-shadow:0 22px 54px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12)}
+.shop-card::before{content:"";position:absolute;top:0;left:0;right:0;height:24px;z-index:3;
+background:radial-gradient(circle at 12px 12px,var(--gold2) 3.2px,transparent 4px) 0 0/34px 24px repeat-x,linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.12));
+border-bottom:1px solid var(--gold);opacity:.95}
+.shop-card::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.16) 45%,transparent 58%);transform:translateX(-130%);transition:transform .9s ease}
+.shop-card:hover::after{transform:translateX(130%)}
+.live-badge,.stock-badge{top:36px}
+.shop-img{position:relative;margin:24px 12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -34px 44px rgba(0,0,0,.34)}
+.shop-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(115deg,rgba(255,255,255,.20),transparent 38%),linear-gradient(180deg,transparent 62%,rgba(0,0,0,.30))}
+.price{display:inline-block;padding:3px 14px 3px 20px;border-radius:6px 999px 999px 6px;transform:rotate(-2deg);
+background:linear-gradient(100deg,var(--gold),var(--gold2));color:#141005;box-shadow:0 10px 22px rgba(0,0,0,.32);position:relative}
+.price::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--bg,#0a0a0a);transform:translateY(-50%);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.35)}
+html[data-theme]:not([data-theme="royal"]) .price{color:var(--t-on,#fff)}
+.shop-sec h2{text-shadow:0 0 26px var(--glow)}
+@media(max-width:760px){.mall-bg{opacity:.55}.mall-arch{padding:56px 18px 28px;border-radius:170px 170px 24px 24px}.chand.c1{left:14%}.chand.c3{right:14%}.sale-track{animation-duration:18s}}
+@media (prefers-reduced-motion:reduce){.mb-win,.mb-bulb,.mb-float,.sale-track,.chand i{animation:none}.shop-card::after{display:none}}
 </style>
 </head>
 <body class="page-shopping">
+<div class="mall-bg" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="mbGlow" cx="50%" cy="18%" r="65%"><stop offset="0%" stop-color="#f5d576" stop-opacity=".34"/><stop offset="55%" stop-color="#f5d576" stop-opacity=".08"/><stop offset="100%" stop-color="#f5d576" stop-opacity="0"/></radialGradient>
+<linearGradient id="mbFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5d576" stop-opacity="0"/><stop offset="100%" stop-color="#f5d576" stop-opacity=".20"/></linearGradient>
+</defs>
+<rect width="1440" height="900" fill="url(#mbGlow)"/>
+<!-- atrium ceiling beams -->
+<g><line class="mb-line" x1="-200" y1="0" x2="720" y2="300"/><line class="mb-line" x1="-10" y1="0" x2="720" y2="300"/><line class="mb-line" x1="180" y1="0" x2="720" y2="300"/><line class="mb-line" x1="370" y1="0" x2="720" y2="300"/><line class="mb-line" x1="560" y1="0" x2="720" y2="300"/><line class="mb-line" x1="750" y1="0" x2="720" y2="300"/><line class="mb-line" x1="940" y1="0" x2="720" y2="300"/><line class="mb-line" x1="1130" y1="0" x2="720" y2="300"/><line class="mb-line" x1="1320" y1="0" x2="720" y2="300"/><line class="mb-line" x1="1510" y1="0" x2="720" y2="300"/></g>
+<ellipse cx="720" cy="300" rx="330" ry="54" fill="none" class="mb-line"/>
+<ellipse cx="720" cy="300" rx="220" ry="36" fill="none" class="mb-line2"/>
+<!-- chandeliers -->
+<g><line class="mb-line" x1="360" y1="0" x2="360" y2="120"/><circle class="mb-bulb" cx="360" cy="132" r="9"/><circle class="mb-bulb" cx="326" cy="150" r="5"/><circle class="mb-bulb" cx="394" cy="150" r="5"/><line class="mb-line" x1="720" y1="0" x2="720" y2="86"/><circle class="mb-bulb" cx="720" cy="98" r="9"/><circle class="mb-bulb" cx="686" cy="116" r="5"/><circle class="mb-bulb" cx="754" cy="116" r="5"/><line class="mb-line" x1="1080" y1="0" x2="1080" y2="120"/><circle class="mb-bulb" cx="1080" cy="132" r="9"/><circle class="mb-bulb" cx="1046" cy="150" r="5"/><circle class="mb-bulb" cx="1114" cy="150" r="5"/></g>
+<!-- left storefronts -->
+<g>
+<polygon class="mb-glass" points="0,180 300,300 300,760 0,900"/>
+<polygon class="mb-glass2" points="0,180 300,300 300,760 0,900"/>
+<line class="mb-line" x1="0" y1="300" x2="300" y2="392"/><line class="mb-line" x1="0" y1="440" x2="300" y2="532"/><line class="mb-line" x1="0" y1="580" x2="300" y2="672"/><line class="mb-line" x1="0" y1="720" x2="300" y2="812"/>
+<rect class="mb-win" x="26" y="330" width="58" height="86" rx="3"/><rect class="mb-win d1" x="108" y="330" width="58" height="86" rx="3"/><rect class="mb-win d2" x="190" y="330" width="58" height="86" rx="3"/><rect class="mb-win d3" x="26" y="458" width="58" height="86" rx="3"/><rect class="mb-win" x="108" y="458" width="58" height="86" rx="3"/><rect class="mb-win d1" x="190" y="458" width="58" height="86" rx="3"/><rect class="mb-win d2" x="26" y="586" width="58" height="86" rx="3"/><rect class="mb-win d3" x="108" y="586" width="58" height="86" rx="3"/><rect class="mb-win" x="190" y="586" width="58" height="86" rx="3"/>
+<rect class="mb-signbg" x="18" y="238" width="238" height="42" rx="8"/><text class="mb-sign" x="44" y="266">HOME</text>
+<rect class="mb-signbg" x="18" y="640" width="238" height="42" rx="8"/><text class="mb-sign" x="38" y="668">BEAUTY</text>
+</g>
+<!-- right storefronts -->
+<g>
+<polygon class="mb-glass" points="1440,180 1140,300 1140,760 1440,900"/>
+<polygon class="mb-glass2" points="1440,180 1140,300 1140,760 1440,900"/>
+<line class="mb-line" x1="1440" y1="300" x2="1140" y2="392"/><line class="mb-line" x1="1440" y1="440" x2="1140" y2="532"/><line class="mb-line" x1="1440" y1="580" x2="1140" y2="672"/><line class="mb-line" x1="1440" y1="720" x2="1140" y2="812"/>
+<rect class="mb-win" x="1168" y="330" width="58" height="86" rx="3"/><rect class="mb-win d1" x="1250" y="330" width="58" height="86" rx="3"/><rect class="mb-win d2" x="1332" y="330" width="58" height="86" rx="3"/><rect class="mb-win d3" x="1168" y="458" width="58" height="86" rx="3"/><rect class="mb-win" x="1250" y="458" width="58" height="86" rx="3"/><rect class="mb-win d1" x="1332" y="458" width="58" height="86" rx="3"/><rect class="mb-win d2" x="1168" y="586" width="58" height="86" rx="3"/><rect class="mb-win d3" x="1250" y="586" width="58" height="86" rx="3"/><rect class="mb-win" x="1332" y="586" width="58" height="86" rx="3"/>
+<rect class="mb-signbg" x="1184" y="238" width="238" height="42" rx="8"/><text class="mb-sign" x="1206" y="266">SPORTS</text>
+<rect class="mb-signbg" x="1184" y="640" width="238" height="42" rx="8"/><text class="mb-sign" x="1196" y="668">DAILY CARE</text>
+</g>
+<!-- escalators -->
+<g>
+<line class="mb-esc" x1="430" y1="820" x2="660" y2="600"/><line class="mb-esc" x1="470" y1="850" x2="700" y2="630"/>
+<line class="mb-esc" x1="1010" y1="820" x2="780" y2="600"/><line class="mb-esc" x1="970" y1="850" x2="740" y2="630"/>
+<line class="mb-step" x1="450" y1="832" x2="486" y2="832"/><line class="mb-step" x1="476" y1="806" x2="512" y2="806"/><line class="mb-step" x1="502" y1="780" x2="538" y2="780"/><line class="mb-step" x1="528" y1="754" x2="564" y2="754"/><line class="mb-step" x1="554" y1="728" x2="590" y2="728"/><line class="mb-step" x1="580" y1="702" x2="616" y2="702"/><line class="mb-step" x1="606" y1="676" x2="642" y2="676"/><line class="mb-step" x1="632" y1="650" x2="668" y2="650"/>
+<line class="mb-step" x1="954" y1="832" x2="990" y2="832"/><line class="mb-step" x1="928" y1="806" x2="964" y2="806"/><line class="mb-step" x1="902" y1="780" x2="938" y2="780"/><line class="mb-step" x1="876" y1="754" x2="912" y2="754"/><line class="mb-step" x1="850" y1="728" x2="886" y2="728"/><line class="mb-step" x1="824" y1="702" x2="860" y2="702"/><line class="mb-step" x1="798" y1="676" x2="834" y2="676"/><line class="mb-step" x1="772" y1="650" x2="808" y2="650"/>
+</g>
+<!-- shiny mall floor -->
+<polygon points="300,760 1140,760 1440,900 0,900" fill="url(#mbFloor)"/>
+<line class="mb-line2" x1="720" y1="760" x2="-100" y2="900"/><line class="mb-line2" x1="720" y1="760" x2="100" y2="900"/><line class="mb-line2" x1="720" y1="760" x2="300" y2="900"/><line class="mb-line2" x1="720" y1="760" x2="500" y2="900"/><line class="mb-line2" x1="720" y1="760" x2="700" y2="900"/><line class="mb-line2" x1="720" y1="760" x2="900" y2="900"/><line class="mb-line2" x1="720" y1="760" x2="1100" y2="900"/><line class="mb-line2" x1="720" y1="760" x2="1300" y2="900"/><line class="mb-line2" x1="720" y1="760" x2="1500" y2="900"/>
+<ellipse cx="720" cy="838" rx="430" ry="40" fill="#f5d576" opacity=".10"/>
+<!-- floating shopping bag + cart -->
+<g class="mb-float"><path d="M352 470 h64 l-7 84 h-50 z" fill="none" class="mb-line" stroke-width="3"/><path d="M368 470 a16 16 0 0 1 32 0" fill="none" class="mb-line" stroke-width="3"/><text x="372" y="522" class="mb-sign" font-size="20">AK</text></g>
+<g class="mb-float f2"><path d="M1024 486 h70 l-9 44 h-52 z M1032 530 l6 22 M1084 530 l-6 22" fill="none" class="mb-line" stroke-width="3"/><circle cx="1042" cy="566" r="7" class="mb-bulb"/><circle cx="1078" cy="566" r="7" class="mb-bulb"/></g>
+</svg></div>
+
 <header><div class="wrap"><nav>
 <a class="logo" href="index.html">AK <span>VENTURES</span></a>
 <button class="menu-btn" aria-label="Menu">☰</button>
@@ -63,15 +178,17 @@ html[data-theme]:not([data-theme="royal"]) .buy-btn{color:var(--t-on,#fff)}
 </nav></div></header>
 <main>
 <section class="mall-hero">
-<div class="mall-arch">
+<div class="mall-arch"><span class="chand c1"><i></i></span><span class="chand c2"><i></i></span><span class="chand c3"><i></i></span>
 <div class="mall-sign">Welcome to the store</div>
 <h1 class="mall-title">AK VENTURES<br>SHOPPING</h1>
 <div class="mall-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p class="mall-sub">Our own shop, inside AK Ventures. Every product below is sold by us on Meesho under <strong>Ak collection of ak ventures group</strong> — honest prices, checked stock, no show-off.</p>
+<div class="cat-chips"><a href="#home-pooja">Home &amp; Pooja</a><a href="#beauty-play">Beauty</a><a href="#beauty-play">Sports</a><a href="#home-pooja">Daily Care</a></div>
 </div>
 </section>
+<div class="sale-strip" aria-hidden="true"><div class="sale-track"><span>✦ LIVE ON MEESHO ✦ HONEST PRICES ✦ HOME &amp; POOJA ✦ BEAUTY ✦ SPORTS ✦ DAILY CARE ✦ AK VENTURES SHOPPING&nbsp;</span><span>✦ LIVE ON MEESHO ✦ HONEST PRICES ✦ HOME &amp; POOJA ✦ BEAUTY ✦ SPORTS ✦ DAILY CARE ✦ AK VENTURES SHOPPING&nbsp;</span></div></div>
 
-<section class="shop-sec"><div class="wrap">
+<section class="shop-sec" id="home-pooja"><div class="wrap">
 <div class="sec-kicker">Home &amp; Pooja</div>
 <h2>For Your Home</h2>
 <div class="shop-grid">
@@ -83,7 +200,7 @@ html[data-theme]:not([data-theme="royal"]) .buy-btn{color:var(--t-on,#fff)}
 <h3>Raunak Fresh Premium Incense Sticks — Pack of 24</h3>
 <p>24 boxes of fresh fragrance for daily pooja and a calm home. 18g per box, ready stock.</p>
 <div class="price-row"><span class="price">₹349</span><span class="mrp">MRP ₹360</span><span class="off">Pack of 24</span></div>
-<a class="buy-btn" href="https://www.meesho.com" target="_blank" rel="noopener">Buy on Meesho →</a>
+<a class="buy-btn" href="https://www.meesho.com/search?q=Raunak%20Fresh%20Incense%20Sticks%20Pack%20Of%2024" target="_blank" rel="noopener">Buy on Meesho →</a>
 </div>
 </article>
 <article class="shop-card reveal">
@@ -92,16 +209,16 @@ html[data-theme]:not([data-theme="royal"]) .buy-btn{color:var(--t-on,#fff)}
 <div class="shop-img"><div class="soap-art" aria-hidden="true">🧼</div></div>
 <div class="shop-body">
 <div class="shop-cat">Daily Care</div>
-<h3>Lux Soap — Pack of 3</h3>
-<p>Everyday bathing soap, pack of three. Small stock, so order before it finishes.</p>
-<div class="price-row"><span class="price">₹120</span><span class="off">Pack of 3</span></div>
-<a class="buy-btn" href="https://www.meesho.com" target="_blank" rel="noopener">Buy on Meesho →</a>
+<h3>Glimmer Bath Soap — Lemon Flavour</h3>
+<p>Everyday bathing soap with a fresh lemon flavour. Small stock, so order before it finishes.</p>
+<div class="price-row"><span class="price">₹120</span><span class="off">Lemon flavour</span></div>
+<a class="buy-btn" href="https://www.meesho.com/search?q=Glimmer%20bath%20soap%20lemon%20flavour" target="_blank" rel="noopener">Buy on Meesho →</a>
 </div>
 </article>
 </div>
 </div></section>
 
-<section class="shop-sec"><div class="wrap">
+<section class="shop-sec" id="beauty-play"><div class="wrap">
 <div class="sec-kicker">Beauty &amp; Play</div>
 <h2>Mehndi &amp; Cricket</h2>
 <div class="shop-grid">
@@ -113,7 +230,7 @@ html[data-theme]:not([data-theme="royal"]) .buy-btn{color:var(--t-on,#fff)}
 <h3>Zareen Natural Henna Cone</h3>
 <p>Ready-to-use mehndi cone for hands and festive designs. Do a small patch test before use, as the pack advises.</p>
 <div class="price-row"><span class="price">₹90</span></div>
-<a class="buy-btn" href="https://www.meesho.com" target="_blank" rel="noopener">Buy on Meesho →</a>
+<a class="buy-btn" href="https://www.meesho.com/search?q=Zareen%20mehndi%20cone" target="_blank" rel="noopener">Buy on Meesho →</a>
 </div>
 </article>
 <article class="shop-card reveal">
@@ -124,13 +241,13 @@ html[data-theme]:not([data-theme="royal"]) .buy-btn{color:var(--t-on,#fff)}
 <h3>Cricket Rubber Ball — Pack of 4</h3>
 <p>Four colourful rubber balls for street and ground cricket. Strong grip, made for daily play.</p>
 <div class="price-row"><span class="price">₹145</span><span class="off">Pack of 4</span></div>
-<a class="buy-btn" href="https://www.meesho.com" target="_blank" rel="noopener">Buy on Meesho →</a>
+<a class="buy-btn" href="https://www.meesho.com/search?q=Cricket%20rubber%20ball%20pack%20of%204" target="_blank" rel="noopener">Buy on Meesho →</a>
 </div>
 </article>
 </div>
 
 <div class="howto">
-<strong>How to buy:</strong> These products are live on Meesho from our shop <strong>“Ak collection of ak ventures group”</strong>. Tap “Buy on Meesho”, then search the product name or our shop name in the Meesho app to order. Prices above are our Meesho listing prices; delivery charges, if any, are shown by Meesho at checkout. Any question? Message us on <a href="https://www.instagram.com/ak.ventures__" target="_blank" rel="noopener">Instagram @ak.ventures__</a>.
+<strong>How to buy:</strong> Tap “Buy on Meesho” on any product — the button opens that exact item on Meesho, sold by our shop <strong>“Ak collection of ak ventures group”</strong>. Prices above are our Meesho listing prices; delivery charges, if any, are shown by Meesho at checkout. Any question? Message us on <a href="https://www.instagram.com/ak.ventures__" target="_blank" rel="noopener">Instagram @ak.ventures__</a>.
 </div>
 </div></section>
 
