@@ -331,6 +331,7 @@ resize();requestAnimationFrame(frame);
   ['products.html',"Today's Best Deals",'One checked deal every day, direct Meesho links. #Ad','deal offer sasta meesho shopping kharid'],
   ['daily-deals-deep-guide.html','Daily Deals Guide','Shop smart online — prices, returns, scams, complete guide.','shopping online deal return scam guide'],
   ['meesho-earning-guide.html','Meesho Earning Guide','Seller + affiliate routes with real numbers.','meesho kamai earning seller affiliate paisa'],
+  ['lucky-draw.html','AK Lucky Draw — Win ₹500','Free entry lucky draw. Register, get your lucky code, winning code on 1 January 2027.','lucky draw inaam jeeto free code 500 kismat'],
   ['ebook.html','Meesho Seller Guide Ebook — ₹99','Our own ebook: seller account, MRP mistake, shipping maths, first order. PDF after payment.','ebook book kitab meesho seller guide pdf kharido buy'],
   ['meesho-seller-guide.html','How to Become a Meesho Seller — Complete Guide','Seller account, listing, MRP cap, shipping and return maths, pack strategy, QC, first order.','meesho seller dukaan bechna listing mrp shipping return pack qc'],
   ['online-earning-guide.html','Online Earning Guide','Starting from a small town, with just a phone.','online kamai phone se paisa ghar baithe'],
