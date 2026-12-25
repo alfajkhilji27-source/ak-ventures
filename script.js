@@ -179,3 +179,78 @@ resize();requestAnimationFrame(frame);
  window.addEventListener('resize',onScroll);
  onScroll();
 })();
+
+/* ===== Search + Language (EN / Hindi) — added 2026-12-25 ===== */
+(function(){
+ var PAGES=[
+  ['index.html','Home — AK Ventures','Building Wealth. Creating Impact. Finance, healthcare, real estate, daily deals.','home ak ventures alfaj'],
+  ['finance.html','Finance Education','Live NIFTY chart, saving, SIP and honest money learning.','paisa money share market nifty sensex chart sip bachat'],
+  ['finance-deep-guide.html','Finance Guide — Learn Money from Zero','The complete guide: saving, inflation, shares, Demat, SIP, risk, scams.','paisa share market seekho demat sip nivesh guide'],
+  ['share-market-basics.html','Share Market Basics','Beginner guide: NIFTY, SENSEX, Demat, SIP from zero.','share bazaar beginner nifty sensex'],
+  ['healthcare.html','Healthcare','Medicines and health awareness from real medical-store experience.','dawai medicine sehat health medical'],
+  ['healthcare-deep-guide.html','Healthcare Guide','Understand medicines and healthcare safely — complete guide.','dawai medicine sehat ilaaj guide'],
+  ['realestate.html','Real Estate','Property papers, verification and fraud protection.','plot ghar zameen property makan'],
+  ['realestate-deep-guide.html','Real Estate Guide','Buy a plot or house without regret — complete guide.','plot ghar kharidna registry kagaz guide'],
+  ['products.html',"Today's Best Deals",'One checked deal every day, direct Meesho links. #Ad','deal offer sasta meesho shopping kharid'],
+  ['daily-deals-deep-guide.html','Daily Deals Guide','Shop smart online — prices, returns, scams, complete guide.','shopping online deal return scam guide'],
+  ['meesho-earning-guide.html','Meesho Earning Guide','Seller + affiliate routes with real numbers.','meesho kamai earning seller affiliate paisa'],
+  ['online-earning-guide.html','Online Earning Guide','Starting from a small town, with just a phone.','online kamai phone se paisa ghar baithe'],
+  ['insights.html','Insights & Guides','Practical notes on finance, earning and life.','seekho guide tips gyaan'],
+  ['insights-deep-guide.html','Insights Guide','Learn one skill at a time — complete guide.','skill seekho aadat guide'],
+  ['founder.html','Founder — Alfaj AK','The story of Alfaj Khilji, Founder of AK Ventures.','alfaj founder kahani sardarshahar'],
+  ['founder-deep-story.html','Founder Story — Alfaj Khilji','The full journey behind AK Ventures.','alfaj kahani journey founder'],
+  ['collaboration.html','Collaborate / Partnerships','Work with AK Ventures — enquiry form.','partnership kaam enquiry sampark business'],
+  ['partnerships-deep-guide.html','Partnerships Guide','Working together, written agreements, trust, fraud protection.','partnership samjhota business guide'],
+  ['foundation.html','AK Foundation','Future initiative: education, healthcare, community.','foundation seva madad samaj'],
+  ['foundation-deep-guide.html','AK Foundation Guide','How social service begins — education, health, charity safety.','foundation seva daan guide'],
+  ['privacy.html','Privacy Policy','How AK Ventures handles your information.','privacy'],
+  ['terms.html','Terms & Conditions','Terms of using AK Ventures.','terms'],
+  ['disclaimer.html','Disclaimer','Education, not advice — please read.','disclaimer']
+ ];
+ function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ /* --- Language: EN default, Hindi via Google Translate --- */
+ function isHindi(){return /(?:^|;\s*)googtrans=%2Fen%2Fhi/.test(document.cookie)||/(?:^|;\s*)googtrans=\/en\/hi/.test(document.cookie)}
+ function setLang(hi){
+  var exp=hi?'':'expires=Thu, 01 Jan 1970 00:00:00 GMT;';
+  var val=hi?'/en/hi':'';
+  document.cookie='googtrans='+val+';'+exp+'path=/';
+  document.cookie='googtrans='+val+';'+exp+'path=/ak-ventures/';
+  location.reload();
+ }
+ if(isHindi()){
+  var gt=document.createElement('div');gt.id='google_translate_element';gt.style.display='none';document.body.appendChild(gt);
+  window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi',autoDisplay:false},'google_translate_element')};
+  var gs=document.createElement('script');gs.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.body.appendChild(gs);
+ }
+ /* --- Nav tools --- */
+ var nav=document.querySelector('header nav');
+ if(!nav)return;
+ var tools=document.createElement('div');tools.className='ak-tools notranslate';
+ tools.innerHTML='<button class="ak-search-btn" aria-label="Search">🔍 <span>Search</span></button>'+
+  '<div class="ak-lang" role="group" aria-label="Language"><button data-lang="en" class="'+(isHindi()?'':'on')+'">EN</button><button data-lang="hi" class="'+(isHindi()?'on':'')+'">हिंदी</button></div>';
+ nav.appendChild(tools);
+ tools.querySelectorAll('.ak-lang button').forEach(function(b){
+  b.addEventListener('click',function(){var hi=b.dataset.lang==='hi';if(hi!==isHindi())setLang(hi)});
+ });
+ /* --- Search overlay --- */
+ var ov=document.createElement('div');ov.className='ak-search-ov notranslate';ov.setAttribute('aria-hidden','true');
+ ov.innerHTML='<div class="ak-search-box"><div class="ak-search-head"><span>🔍</span><input type="search" placeholder="Search AK Ventures… (paisa, plot, deal, dawai)" aria-label="Search AK Ventures"><button class="ak-search-close" aria-label="Close search">✕</button></div><div class="ak-search-results"></div><p class="ak-search-foot">Founder of AK Ventures — Alfaj AK</p></div>';
+ document.body.appendChild(ov);
+ var input=ov.querySelector('input'),res=ov.querySelector('.ak-search-results');
+ function render(q){
+  q=(q||'').trim().toLowerCase();
+  var hits=PAGES.filter(function(p){return !q||(p[1]+' '+p[2]+' '+p[3]).toLowerCase().indexOf(q)>-1});
+  if(q){hits.sort(function(a,b){return (b[1].toLowerCase().indexOf(q)>-1)-(a[1].toLowerCase().indexOf(q)>-1)})}
+  res.innerHTML=hits.length?hits.slice(0,9).map(function(p){
+   return '<a class="ak-hit" href="'+p[0]+'"><b>'+esc(p[1])+'</b><span>'+esc(p[2])+'</span></a>'}).join('')
+   :'<p class="ak-nohit">Kuch nahi mila. Try: paisa, plot, deal, dawai, meesho.</p>';
+ }
+ function open(){ov.classList.add('show');ov.setAttribute('aria-hidden','false');render('');setTimeout(function(){input.focus()},60)}
+ function close(){ov.classList.remove('show');ov.setAttribute('aria-hidden','true')}
+ tools.querySelector('.ak-search-btn').addEventListener('click',open);
+ ov.querySelector('.ak-search-close').addEventListener('click',close);
+ ov.addEventListener('click',function(e){if(e.target===ov)close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}});
+ input.addEventListener('input',function(){render(input.value)});
+ input.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=res.querySelector('.ak-hit');if(f)location.href=f.getAttribute('href')}});
+})();

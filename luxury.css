@@ -116,3 +116,30 @@ footer{background:rgba(8,7,5,.78)!important;backdrop-filter:blur(14px)}
  body{padding-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){.next-strip .ns-arrow,.ce-card .ce-go .ns-arrow{animation:none}}
+
+/* ===== Search + Language (EN / Hindi) — added 2026-12-25 ===== */
+.ak-tools{display:flex;align-items:center;gap:10px;margin-left:14px}
+.ak-search-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.08);color:#f3ead2;font:inherit;font-size:14px;cursor:pointer;transition:all .25s}
+.ak-search-btn:hover{border-color:#f5d67b;box-shadow:0 6px 20px rgba(212,175,55,.35);transform:translateY(-1px)}
+.ak-lang{display:inline-flex;border:1px solid rgba(212,175,55,.45);border-radius:999px;overflow:hidden}
+.ak-lang button{padding:8px 12px;border:0;background:transparent;color:#cfc6ad;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .25s}
+.ak-lang button.on{background:linear-gradient(120deg,#d4af37,#f5d67b);color:#141005}
+.ak-search-ov{position:fixed;inset:0;z-index:10000;display:none;align-items:flex-start;justify-content:center;padding:9vh 16px 16px;background:rgba(5,4,2,.72);backdrop-filter:blur(10px)}
+.ak-search-ov.show{display:flex}
+.ak-search-box{width:min(640px,100%);max-height:80vh;overflow:auto;border-radius:22px;border:1px solid rgba(212,175,55,.5);background:linear-gradient(160deg,rgba(28,22,8,.97),rgba(12,10,4,.97));box-shadow:0 30px 80px rgba(0,0,0,.7);padding:20px;animation:akPop .28s ease}
+@keyframes akPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.ak-search-head{display:flex;align-items:center;gap:10px;border:1px solid rgba(212,175,55,.4);border-radius:14px;padding:6px 8px 6px 14px;background:rgba(255,255,255,.04)}
+.ak-search-head input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#f7efda;font:inherit;font-size:16px;padding:8px 0}
+.ak-search-head input::placeholder{color:#9d9276}
+.ak-search-close{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,175,55,.4);background:transparent;color:#f3ead2;cursor:pointer;font-size:15px}
+.ak-search-results{margin-top:14px;display:grid;gap:8px}
+.ak-hit{display:block;text-decoration:none;padding:13px 16px;border-radius:14px;border:1px solid rgba(212,175,55,.22);background:rgba(255,255,255,.03);transition:all .2s}
+.ak-hit:hover{border-color:rgba(245,214,123,.85);background:rgba(212,175,55,.10);transform:translateX(4px)}
+.ak-hit b{display:block;color:#f7efda;font-size:16px;margin-bottom:3px}
+.ak-hit span{color:#cfc6ad;font-size:13.5px;line-height:1.45}
+.ak-nohit{color:#cfc6ad;text-align:center;padding:18px 6px}
+.ak-search-foot{margin:16px 0 2px;text-align:center;color:#9d9276;font-size:12.5px;letter-spacing:.08em}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}
+body{top:0!important}
+@media(max-width:760px){.ak-tools{margin-left:auto}.ak-search-btn span{display:none}.ak-search-btn{padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){.ak-search-box{animation:none}}
