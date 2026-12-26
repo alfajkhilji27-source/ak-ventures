@@ -449,3 +449,157 @@ resize();requestAnimationFrame(frame);
   o.addEventListener('click',function(){apply(o.dataset.theme);toggle(false)});
  });
 })();
+
+/* ===== AK Assistant chatbot — website knowledge, Hindi + English ===== */
+(function(){
+var KB=[
+{k:['lucky draw','luckydraw','draw','entry','register','registration','code','jeet','winner','inaam','prize','surprise','लकी','ड्रॉ','इनाम','कोड','एंट्री'],
+ en:"The AK Lucky Draw entry is completely free. Open the Lucky Draw page, write your name and Instagram username, and you will get your own lucky code. Take a screenshot and keep it safe. The winning code will be announced on the same page on 1 January 2027, and the prize is a surprise — the secret opens that day. The winner can claim it by DM on Instagram @alfaj__ak.",
+ hi:"AK Lucky Draw ki entry bilkul free hai. Lucky Draw page kholo, apna naam aur Instagram username likho, tumhe apna lucky code milega. Screenshot leke safe rakho. Jeetne wala code 1 January 2027 ko usi page par aayega, aur inaam surprise hai — raaz usi din khulega. Winner Instagram @alfaj__ak par DM karke inaam le sakta hai.",
+ l:'Open Lucky Draw',u:'lucky-draw.html'},
+{k:['daily','aaj','today','roz','update','tip','आज','रोज'],
+ en:"The Daily Update page is your one page for today: today's date, live market and gold-silver rates, a money tip that changes every day, today's best deal, the Lucky Draw card, calculators and the ebook. Come back daily — something useful is always there.",
+ hi:"Daily Update page tumhara aaj ka ek page hai: aaj ki tareekh, live market aur sona-chandi ke rate, roz badalne wali money tip, aaj ki best deal, Lucky Draw card, calculators aur ebook. Roz aao — kuch na kuch kaam ka hamesha milega.",
+ l:'Open Daily Update',u:'daily.html'},
+{k:['deal','deals','offer','discount','sasta','shopping','shop','buy','kharid','product','meesho shop','डील','ऑफर','खरीद'],
+ en:"Today's best deals are on the Daily Deals page, and our own Meesho shop products are on the Shopping page with their original links. Please check the price on the product page before buying — prices can change. Deals marked #Ad may earn us a commission, at no extra cost to you.",
+ hi:"Aaj ki best deals Daily Deals page par hain, aur hamari apni Meesho shop ke products Shopping page par original link ke saath hain. Kharidne se pehle product page par price check kar lena — price badal sakta hai. #Ad wali deal se hume commission mil sakta hai, tumhe kuch extra nahi dena padta.",
+ l:'See Today\'s Deals',u:'products.html'},
+{k:['ebook','book','pdf','guide book','seller guide','किताब','ईबुक'],
+ en:"Our Meesho Seller Guide ebook is ₹99 — 12 pages in simple Hinglish, based on real selling experience: listing, pricing, shipping and return maths, and common mistakes. The preview on the ebook page is locked. To buy, DM us on Instagram @ak.ventures__; after payment is confirmed, the PDF is sent to you. No earning is guaranteed — it is a guide, not a promise.",
+ hi:"Hamari Meesho Seller Guide ebook ₹99 ki hai — 12 page, simple Hinglish me, asal selling experience par: listing, pricing, shipping-return ka hisaab aur aam galtiyaan. Ebook page par preview locked hai. Kharidne ke liye Instagram @ak.ventures__ par DM karo; payment confirm hone ke baad PDF bhej di jayegi. Earning ki koi guarantee nahi hai — ye guide hai, waada nahi.",
+ l:'Open Ebook Page',u:'ebook.html'},
+{k:['sip','calculator','calculate','hisaab','hisab','कैलकुलेटर'],
+ en:"We have free calculators: SIP, EMI, FD, Lumpsum, Home Cost, BMI and Age, plus Gold Rate and Currency Converter. Open the SIP Calculator to see how monthly investing can grow over time. These are education tools — returns are not guaranteed.",
+ hi:"Hamare paas free calculators hain: SIP, EMI, FD, Lumpsum, Home Cost, BMI aur Age, saath me Gold Rate aur Currency Converter. SIP Calculator kholo aur dekho har mahine invest karne se paisa samay ke saath kaise badh sakta hai. Ye seekhne ke tool hain — return ki guarantee nahi hoti.",
+ l:'Open SIP Calculator',u:'sip-calculator.html'},
+{k:['emi','loan','fd','fixed deposit','lumpsum','ब्याज','लोन'],
+ en:"Use the EMI Calculator to check a loan's monthly payment, the FD Calculator for fixed deposit maturity, and the Lumpsum Calculator for one-time investing. All are free and instant.",
+ hi:"Loan ki monthly kist dekhne ke liye EMI Calculator, fixed deposit ke liye FD Calculator, aur ek baar invest karne ke liye Lumpsum Calculator use karo. Sab free hain aur turant jawab dete hain.",
+ l:'Open EMI Calculator',u:'emi-calculator.html'},
+{k:['gold','sona','silver','chandi','rate','सोना','चांदी','भाव'],
+ en:"Today's gold and silver rates are on the Gold Rate page and also on the Daily Update page, with live market cards. Rates change through the day, so check before buying or selling.",
+ hi:"Aaj ke sona-chandi ke rate Gold Rate page par hain, aur Daily Update page par bhi live market card ke saath. Rate din bhar badalte rehte hain, isliye kharidne-bechne se pehle check kar lena.",
+ l:'Check Gold Rate',u:'gold-rate.html'},
+{k:['market','nifty','sensex','share','stock','trading','chart','शेयर','बाजार'],
+ en:"Live NIFTY, SENSEX, gold and silver cards are on the Daily Update and Market Update pages. We share market education only — no buy or sell tips, and no one can surely predict the market. Please do not trade with money you cannot afford to lose.",
+ hi:"Live NIFTY, SENSEX, sona aur chandi ke card Daily Update aur Market Update page par hain. Hum sirf market ki jaankaari aur seekh dete hain — kharidne-bechne ki tip nahi, aur market ka koi pakka andaza nahi laga sakta. Jo paisa khone ki taakat na ho, usse trading mat karo.",
+ l:'Open Market Update',u:'market-update.html'},
+{k:['meesho','seller','bechna','sell','online earning','earn','kamai','paisa kama','पैसा','कमाई','मिशो'],
+ en:"To earn with Meesho, read our free Meesho Earning Guide and the Meesho Seller Guide on the website. They explain affiliate earning and seller listing step by step, with real costs. Earning takes time and effort — anyone promising quick guaranteed money is usually a fraud.",
+ hi:"Meesho se kamane ke liye website par hamari free Meesho Earning Guide aur Meesho Seller Guide padho. Unme affiliate earning aur seller listing step by step samjhaya hai, asal kharche ke saath. Kamai me samay aur mehnat lagti hai — jo jaldi pakke paise ka waada kare, wo aksar fraud hota hai.",
+ l:'Read Meesho Guide',u:'meesho-earning-guide.html'},
+{k:['finance','paisa','money','invest','bachat','saving','budget','वित्त','बचत'],
+ en:"The Finance section explains money basics in simple words: saving, SIP, budgeting and market education. Start with the Finance Deep Guide and the SIP Calculator. This is education, not investment advice.",
+ hi:"Finance section me paise ki basic baatein simple shabdon me samjhayi hain: bachat, SIP, budget aur market ki seekh. Finance Deep Guide aur SIP Calculator se shuru karo. Ye jaankaari hai, investment advice nahi.",
+ l:'Open Finance',u:'finance.html'},
+{k:['health','healthcare','doctor','bimari','dawai','medicine','bmi','सेहत','डॉक्टर'],
+ en:"The Healthcare section shares general health awareness, and the BMI Calculator helps you check your body mass index. We do not sell medicine and make no cure claims — for any illness, please see a doctor first.",
+ hi:"Healthcare section me aam sehat ki jaankaari hai, aur BMI Calculator se tum apna body mass index check kar sakte ho. Hum dawai nahi bechte aur ilaaj ka koi daava nahi karte — bimari ho to pehle doctor ko dikhao.",
+ l:'Open Healthcare',u:'healthcare.html'},
+{k:['real estate','property','ghar','plot','home cost','makaan','प्रॉपर्टी','घर'],
+ en:"The Real Estate section explains property basics, and the Home Cost Calculator estimates the cost of building a home. Please verify documents and take local expert advice before any property decision.",
+ hi:"Real Estate section me property ki basic jaankaari hai, aur Home Cost Calculator ghar banane ka andaza kharcha batata hai. Koi bhi property faisla lene se pehle kagaz check karo aur local expert ki raay lo.",
+ l:'Open Real Estate',u:'realestate.html'},
+{k:['foundation','donation','charity','help','madad','फाउंडेशन'],
+ en:"AK Foundation is in the planning stage — a future step to help people through AK Ventures. We are not taking any donations right now. Anyone asking money in its name is not us.",
+ hi:"AK Foundation abhi plan stage me hai — aage chal kar AK Ventures ke through logon ki madad ka kadam. Abhi hum koi donation nahi le rahe. Iske naam par koi paisa maange to wo hum nahi hain.",
+ l:'About AK Foundation',u:'foundation.html'},
+{k:['partnership','partner','collaborate','collaboration','brand','business','साझेदारी'],
+ en:"For partnerships and collaboration, open the Collaborate page and send the enquiry form, or DM us on Instagram @alfaj__ak. Tell us clearly what you offer and what you expect.",
+ hi:"Partnership aur collaboration ke liye Collaborate page kholo aur enquiry form bhejo, ya Instagram @alfaj__ak par DM karo. Saaf batao tum kya dete ho aur kya chahte ho.",
+ l:'Open Collaborate',u:'collaboration.html'},
+{k:['founder','owner','alfaj','who','kaun','malik','संस्थापक','कौन'],
+ en:"AK Ventures was founded by Alfaj AK. You can read the founder story on the Founder page. The brand works across Finance, Healthcare, Real Estate, Partnerships, Daily Deals and Shopping.",
+ hi:"AK Ventures ke founder Alfaj AK hain. Unki kahani Founder page par padh sakte ho. Brand Finance, Healthcare, Real Estate, Partnerships, Daily Deals aur Shopping me kaam karta hai.",
+ l:'Meet the Founder',u:'founder.html'},
+{k:['contact','instagram','email','dm','baat','sampark','number','phone','whatsapp','संपर्क'],
+ en:"You can contact us on Instagram @alfaj__ak or @ak.ventures__, and by the email given in the website footer. We do not share a phone or WhatsApp number publicly — please use Instagram DM.",
+ hi:"Tum humse Instagram @alfaj__ak ya @ak.ventures__ par baat kar sakte ho, aur website ke footer me diye email par bhi. Hum phone ya WhatsApp number public nahi karte — Instagram DM use karo.",
+ l:'Instagram @alfaj__ak',u:'https://www.instagram.com/alfaj__ak'},
+{k:['quiz','rashifal','cricket','age','currency','dollar','tool','tools','क्विज','क्रिकेट'],
+ en:"Our free daily tools include Money Quiz, Rashifal (for entertainment), Cricket page, Age Calculator and Currency Converter. Open the Daily Update page to reach them all quickly.",
+ hi:"Hamare free daily tools me Money Quiz, Rashifal (manoranjan ke liye), Cricket page, Age Calculator aur Currency Converter hain. Daily Update page kholo, wahan se sab par turant ja sakte ho.",
+ l:'Open Daily Tools',u:'daily.html'},
+{k:['guide','article','padhna','seekhna','blog','insights','गाइड'],
+ en:"Our guides explain share market basics, Meesho earning and online earning in detail, and a new large article is added every week. Start from the Insights page.",
+ hi:"Hamari guides share market basics, Meesho earning aur online earning ko detail me samjhati hain, aur har hafte ek naya bada article judta hai. Insights page se shuru karo.",
+ l:'Read Guides',u:'insights.html'},
+{k:['hello','hi','hey','namaste','namaskar','salaam','नमस्ते','हैलो'],
+ en:"Hello! I am AK Assistant. Ask me anything about this website — Lucky Draw, deals, ebook, calculators, gold rate, market or guides. I can answer in English and Hindi.",
+ hi:"Namaste! Main AK Assistant hu. Website ke baare me kuch bhi poochho — Lucky Draw, deals, ebook, calculators, gold rate, market ya guides. Main Hindi aur English dono me jawab de sakta hu.",
+ l:'Open Daily Update',u:'daily.html'},
+{k:['thank','shukriya','dhanyavaad','धन्यवाद','शुक्रिया'],
+ en:"You are welcome! Come back daily to the Daily Update page — and do not forget your free Lucky Draw entry.",
+ hi:"Koi baat nahi! Roz Daily Update page par aate raho — aur apni free Lucky Draw entry mat bhoolna.",
+ l:'Open Daily Update',u:'daily.html'}
+];
+function isHindi(q){return /[\u0900-\u097F]/.test(q)||/\b(kya|kaise|kahan|kab|kyun|hai|hain|mujhe|mera|meri|tum|aap|chahiye|batao|karu|karna|hoga|milega|aaj|roz|paisa|kamai|bechna|kharid|sasta|sona|chandi|ghar|madad|baat|kaun|shukriya|namaste)\b/i.test(q);}
+function answer(q){
+ var s=(' '+q.toLowerCase()+' '),best=null,score=0;
+ KB.forEach(function(e){var sc=0;e.k.forEach(function(k){if(s.indexOf(k)>-1)sc+=k.length>4?3:2;});if(sc>score){score=sc;best=e;}});
+ var hi=isHindi(q);
+ if(!best||score===0){
+  return {text:hi?"Maaf karo, ye sawal main samajh nahi paya. Tum Lucky Draw, deals, ebook, calculators, gold rate, market ya guides ke baare me poochh sakte ho. Zyada madad ke liye Instagram @alfaj__ak par DM karo."
+   :"Sorry, I could not understand that. You can ask me about the Lucky Draw, deals, ebook, calculators, gold rate, market or guides. For more help, DM us on Instagram @alfaj__ak.",
+   label:'Instagram @alfaj__ak',url:'https://www.instagram.com/alfaj__ak'};
+ }
+ return {text:hi?best.hi:best.en,label:best.l,url:best.u};
+}
+window.__akAssistantAnswer=answer;
+function init(){
+ if(document.getElementById('ak-chat-btn'))return;
+ var css=document.createElement('style');
+ css.textContent=
+ "#ak-chat-btn{position:fixed;right:16px;bottom:16px;z-index:9999;border:1px solid var(--gold,#d4af37);background:var(--card,#17130c);color:var(--text,#f5ead2);border-radius:999px;padding:12px 18px;font:600 15px system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.35);cursor:pointer}"+
+ "#ak-chat{position:fixed;right:16px;bottom:76px;z-index:9999;width:min(380px,calc(100vw - 24px));height:min(560px,78vh);display:none;flex-direction:column;background:var(--card,#17130c);color:var(--text,#f5ead2);border:1px solid var(--gold,#d4af37);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:system-ui,sans-serif}"+
+ "#ak-chat.open{display:flex}"+
+ ".ak-head{padding:14px 16px;border-bottom:1px solid var(--line,#3a2f1c);display:flex;justify-content:space-between;align-items:center}"+
+ ".ak-head b{font-size:17px}.ak-head small{display:block;color:var(--muted,#b8a888);font-weight:400}"+
+ ".ak-x{background:none;border:0;color:inherit;font-size:22px;cursor:pointer}"+
+ "#ak-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}"+
+ ".ak-m{max-width:86%;padding:10px 13px;border-radius:14px;line-height:1.45;font-size:14.5px;white-space:pre-wrap}"+
+ ".ak-bot{align-self:flex-start;background:rgba(212,175,55,.13);border:1px solid var(--line,#3a2f1c)}"+
+ ".ak-me{align-self:flex-end;background:var(--gold,#d4af37);color:#1a1408}"+
+ ".ak-link{display:inline-block;margin-top:9px;padding:8px 13px;border-radius:999px;background:var(--gold,#d4af37);color:#1a1408!important;text-decoration:none;font-weight:700;font-size:13.5px}"+
+ "#ak-quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}"+
+ "#ak-quick button{border:1px solid var(--gold,#d4af37);background:transparent;color:inherit;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:13px}"+
+ ".ak-row{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line,#3a2f1c)}"+
+ "#ak-in{flex:1;min-width:0;padding:11px 13px;border-radius:999px;border:1px solid var(--line,#3a2f1c);background:var(--bg,#100d08);color:inherit;font-size:15px}"+
+ "#ak-send{border:0;border-radius:999px;padding:0 18px;background:var(--gold,#d4af37);color:#1a1408;font-weight:700;cursor:pointer}";
+ document.head.appendChild(css);
+ var btn=document.createElement('button');btn.id='ak-chat-btn';btn.type='button';btn.textContent='💬 AK Assistant';
+ var box=document.createElement('div');box.id='ak-chat';box.setAttribute('role','dialog');box.setAttribute('aria-label','AK Assistant chat');
+ box.innerHTML='<div class="ak-head"><div><b>AK Assistant</b><small>Hindi • English — website ki har jaankaari</small></div><button class="ak-x" type="button" aria-label="Close">×</button></div>'+
+ '<div id="ak-msgs"></div><div id="ak-quick"></div>'+
+ '<div class="ak-row"><input id="ak-in" type="text" placeholder="Sawal likho / Ask a question..." autocomplete="off"><button id="ak-send" type="button">Send</button></div>';
+ document.body.appendChild(btn);document.body.appendChild(box);
+ var msgs=box.querySelector('#ak-msgs'),input=box.querySelector('#ak-in'),quick=box.querySelector('#ak-quick'),greeted=false;
+ function add(text,me,link){
+  var d=document.createElement('div');d.className='ak-m '+(me?'ak-me':'ak-bot');d.textContent=text;
+  if(link&&link.url){var a=document.createElement('a');a.className='ak-link';a.href=link.url;a.textContent=link.label+' →';
+   if(/^https?:/.test(link.url)){a.target='_blank';a.rel='noopener';}
+   d.appendChild(document.createElement('br'));d.appendChild(a);}
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+ }
+ function ask(q){
+  q=(q||'').trim();if(!q)return;
+  add(q,true);input.value='';
+  setTimeout(function(){var r=answer(q);add(r.text,false,r);},250);
+ }
+ ['Lucky Draw entry kaise karu?','Aaj ki best deal','Ebook kaise milegi?','Calculators','Gold rate aaj ka'].forEach(function(q){
+  var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){ask(q);};quick.appendChild(b);
+ });
+ btn.onclick=function(){
+  box.classList.toggle('open');
+  if(box.classList.contains('open')){
+   if(!greeted){greeted=true;add('Namaste! Main AK Assistant hu. Website ke baare me kuch bhi poochho — Lucky Draw, deals, ebook, calculators, gold rate ya market. Hindi aur English dono chalegi.',false);}
+   input.focus();
+  }
+ };
+ box.querySelector('.ak-x').onclick=function(){box.classList.remove('open');};
+ box.querySelector('#ak-send').onclick=function(){ask(input.value);};
+ input.addEventListener('keydown',function(e){if(e.key==='Enter')ask(input.value);});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
