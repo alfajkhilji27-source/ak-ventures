@@ -332,7 +332,7 @@ resize();requestAnimationFrame(frame);
   ['products.html',"Today's Best Deals",'One checked deal every day, direct Meesho links. #Ad','deal offer sasta meesho shopping kharid'],
   ['daily-deals-deep-guide.html','Daily Deals Guide','Shop smart online — prices, returns, scams, complete guide.','shopping online deal return scam guide'],
   ['meesho-earning-guide.html','Meesho Earning Guide','Seller + affiliate routes with real numbers.','meesho kamai earning seller affiliate paisa'],
-  ['lucky-draw.html','AK Lucky Draw — Surprise Inaam','Free entry lucky draw with a surprise prize. Register, get your lucky code — the secret opens on 1 January 2027.','lucky draw inaam jeeto free code surprise raaz suspense kismat'],
+  ['lucky-draw.html','AK Lucky Draw — Surprise Inaam','Free entry lucky draw with a surprise prize. Register, get your lucky code — entry closes 31 December night, the secret opens on 1 January 2027.','lucky draw inaam jeeto free code surprise raaz suspense kismat'],
   ['ebook.html','Meesho Seller Guide Ebook — ₹99','Our own ebook: seller account, MRP mistake, shipping maths, first order. PDF after payment.','ebook book kitab meesho seller guide pdf kharido buy'],
   ['meesho-seller-guide.html','How to Become a Meesho Seller — Complete Guide','Seller account, listing, MRP cap, shipping and return maths, pack strategy, QC, first order.','meesho seller dukaan bechna listing mrp shipping return pack qc'],
   ['online-earning-guide.html','Online Earning Guide','Starting from a small town, with just a phone.','online kamai phone se paisa ghar baithe'],
@@ -450,12 +450,29 @@ resize();requestAnimationFrame(frame);
  });
 })();
 
+/* ===== Lucky Draw urgency: days left till entry closes (31 Dec night IST) ===== */
+window.AK_LD_LEFT=function(hi){
+ var diff=new Date('2027-01-01T00:00:00+05:30').getTime()-Date.now();
+ if(diff<=0) return hi?'Entry band ho chuki hai — jeetne wala code 1 January 2027 ko khulega.':'Entry is now closed — the winning code opens on 1 January 2027.';
+ var d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000);
+ if(hi){
+   var t=d>0?('Sirf '+d+' din aur '+h+' ghante baaki hain'):('Sirf '+h+' ghante aur '+m+' minute baaki hain');
+   return '⏳ '+t+' — entry 31 December ki raat band ho jayegi. Apna lucky code abhi banao, baad me mauka nahi milega!';
+ }
+ var t2=d>0?('Only '+d+(d===1?' day':' days')+' and '+h+(h===1?' hour':' hours')+' left'):('Only '+h+(h===1?' hour':' hours')+' and '+m+' minutes left');
+ return '⏳ '+t2+' — entry closes on 31 December night. Make your lucky code now; after that, the chance is gone.';
+};
+(function(){
+ function fill(){document.querySelectorAll('[data-ld-left]').forEach(function(el){el.textContent=window.AK_LD_LEFT(false);});}
+ fill(); setInterval(fill,60000);
+})();
+
 /* ===== AK Assistant chatbot — website knowledge, Hindi + English ===== */
 (function(){
 var KB=[
 {k:['lucky draw','luckydraw','draw','entry','register','registration','code','jeet','winner','inaam','prize','surprise','लकी','ड्रॉ','इनाम','कोड','एंट्री'],
- en:"The AK Lucky Draw entry is completely free. Open the Lucky Draw page, write your name and Instagram username, and you will get your own lucky code. Take a screenshot and keep it safe. The winning code will be announced on the same page on 1 January 2027, and the prize is a surprise — the secret opens that day. The winner can claim it by DM on Instagram @alfaj__ak.",
- hi:"AK Lucky Draw ki entry bilkul free hai. Lucky Draw page kholo, apna naam aur Instagram username likho, tumhe apna lucky code milega. Screenshot leke safe rakho. Jeetne wala code 1 January 2027 ko usi page par aayega, aur inaam surprise hai — raaz usi din khulega. Winner Instagram @alfaj__ak par DM karke inaam le sakta hai.",
+ en:"The AK Lucky Draw entry is completely free. Open the Lucky Draw page, write your name and Instagram username, and you will get your own lucky code. Take a screenshot and keep it safe. The winning code will be announced on the same page on 1 January 2027, and the prize is a surprise — the secret opens that day. The winner can claim it by DM on Instagram @alfaj__ak. Hurry — entry closes on 31 December night, so make your code now; after that, the chance is gone.",
+ hi:"AK Lucky Draw ki entry bilkul free hai. Lucky Draw page kholo, apna naam aur Instagram username likho, tumhe apna lucky code milega. Screenshot leke safe rakho. Jeetne wala code 1 January 2027 ko usi page par aayega, aur inaam surprise hai — raaz usi din khulega. Winner Instagram @alfaj__ak par DM karke inaam le sakta hai. Jaldi karo — entry 31 December ki raat band ho jayegi, apna code abhi banao, baad me mauka nahi milega.",
  l:'Open Lucky Draw',u:'lucky-draw.html'},
 {k:['daily','aaj','today','roz','update','tip','आज','रोज'],
  en:"The Daily Update page is your one page for today: today's date, live market and gold-silver rates, a money tip that changes every day, today's best deal, the Lucky Draw card, calculators and the ebook. Come back daily — something useful is always there.",
@@ -544,7 +561,9 @@ function answer(q){
    :"Sorry, I could not understand that. You can ask me about the Lucky Draw, deals, ebook, calculators, gold rate, market or guides. For more help, DM us on Instagram @alfaj__ak.",
    label:'Instagram @alfaj__ak',url:'https://www.instagram.com/alfaj__ak'};
  }
- return {text:hi?best.hi:best.en,label:best.l,url:best.u};
+ var txt=hi?best.hi:best.en;
+ if(best.u==='lucky-draw.html'&&window.AK_LD_LEFT)txt+=' '+window.AK_LD_LEFT(hi);
+ return {text:txt,label:best.l,url:best.u};
 }
 window.__akAssistantAnswer=answer;
 function init(){
