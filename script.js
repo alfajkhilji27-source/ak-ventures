@@ -313,6 +313,7 @@ resize();requestAnimationFrame(frame);
   ['fd-calculator.html','FD Calculator','Free tool: fixed deposit maturity value and interest.','fd calculator fixed deposit bank byaj'],
   ['lumpsum-calculator.html','Lumpsum Calculator','Free tool: one-time investment growth with compounding.','lumpsum calculator ek baar nivesh compound'],
   ['market-update.html','Daily Market Update','Live NIFTY, SENSEX, BANK NIFTY charts and what to watch today. Education only.','market update aaj bazaar nifty sensex live chart share'],
+  ['daily.html','Daily Update','Live market and gold, today\'s best deal, free tools and one money tip that changes every day.','daily update aaj roz today tip deal gold market'],
   ['gold-rate.html','Gold Rate & Calculator','Live gold and silver, 22K/24K rates, tola and jewellery price calculator.','gold rate sona chandi 22k 24k tola gram daam'],
   ['currency-converter.html','Currency Converter','Dollar to rupee and world currencies, live forex rates.','dollar rupee currency converter usd inr euro pound dirham'],
   ['bmi-calculator.html','BMI Calculator','Height and weight se BMI — sehat ka simple hisaab.','bmi calculator wazan height sehat motapa weight'],
