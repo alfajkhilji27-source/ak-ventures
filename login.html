@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VJD5993996"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VJD5993996');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AK ID — Login & Sign Up | AK Ventures</title>
+<meta name="description" content="Create your free AK ID on AK Ventures. One member ID for the AK Ventures world — sign up, log in and open your member dashboard.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://alfajkhilji27-source.github.io/ak-ventures/login.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia' font-weight='bold'>AK</text></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="luxury.css">
+<script>try{var t=localStorage.getItem('ak-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+.akid-box{max-width:440px;margin:0 auto;background:linear-gradient(160deg,var(--card),#0a0906);border:1px solid var(--gold);border-radius:20px;padding:30px 26px}
+.akid-tabs{display:flex;gap:10px;margin-bottom:22px}
+.akid-tabs button{flex:1;padding:12px;border-radius:40px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-family:Arial,sans-serif;font-weight:bold;cursor:pointer;font-size:15px}
+.akid-tabs button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#141005}
+.akid-box label{display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:1px;color:var(--muted);margin:14px 0 6px;text-transform:uppercase}
+.akid-box input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#0a0906;color:var(--text);font-size:16px;font-family:Arial,sans-serif}
+.akid-box input:focus{outline:2px solid var(--gold)}
+.akid-submit{width:100%;margin-top:22px;padding:15px;border:none;border-radius:40px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#141005;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;cursor:pointer}
+.akid-submit:disabled{opacity:.55}
+.akid-msg{font-family:Arial,sans-serif;font-size:14px;margin-top:16px;text-align:center;min-height:20px}
+.akid-msg.err{color:#ff9d9d}.akid-msg.ok{color:#b7e7a8}
+.akid-link{display:block;text-align:center;margin-top:14px;font-family:Arial,sans-serif;font-size:14px;color:var(--gold2);cursor:pointer;background:none;border:none;width:100%}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">AK <span>VENTURES</span></a>
+<button class="menu-btn" aria-label="Menu">☰</button>
+<div class="navlinks"><a href="index.html">Home</a><a href="daily.html">Daily</a><a href="finance.html">Finance</a><a href="healthcare.html">Healthcare</a><a href="realestate.html">Real Estate</a><a href="shopping.html">Shopping</a><a href="ebook.html">Ebook</a><a href="lucky-draw.html">Lucky Draw</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="founder.html">Founder</a><a href="collaboration.html">Collaborate</a><a href="login.html" class="active">AK ID</a></div>
+</nav></div></header>
+<main>
+<section><div class="wrap">
+<div class="sec-kicker">AK World Membership</div>
+<h2>Your AK ID</h2>
+<p class="sub">One free member ID for the AK Ventures world. Sign up once, and your personal AK ID is created for you.</p>
+<div class="akid-box">
+  <div class="akid-tabs">
+    <button id="tab-login" class="on" type="button">Log In</button>
+    <button id="tab-signup" type="button">Sign Up</button>
+  </div>
+  <form id="akid-form">
+    <div id="name-row" style="display:none">
+      <label for="ak-name">Your Name</label>
+      <input id="ak-name" type="text" autocomplete="name" placeholder="Your name">
+    </div>
+    <label for="ak-email">Email</label>
+    <input id="ak-email" type="email" autocomplete="email" required placeholder="you@example.com">
+    <label for="ak-password">Password</label>
+    <input id="ak-password" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimum 6 characters">
+    <button class="akid-submit" id="akid-submit" type="submit">Log In</button>
+  </form>
+  <form id="reset-form" style="display:none">
+    <label for="ak-new-password">New Password</label>
+    <input id="ak-new-password" type="password" autocomplete="new-password" required minlength="6" placeholder="Minimum 6 characters">
+    <button class="akid-submit" type="submit">Set New Password</button>
+  </form>
+  <button class="akid-link" id="forgot-link" type="button">Forgot password?</button>
+  <div class="akid-msg" id="akid-msg"></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>Contact: <a href="https://www.instagram.com/alfaj__ak" target="_blank" rel="noopener">Instagram @alfaj__ak</a> • <a href="mailto:alfajkhilji27@gmail.com">alfajkhilji27@gmail.com</a></p>
+<p style="margin-top:10px">© 2026 AK Ventures. All rights reserved.<br>Founder of AK Ventures — Alfaj AK</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="ak-auth.js"></script>
+<script>
+(function(){
+  var mode='login';
+  var msg=document.getElementById('akid-msg');
+  var submit=document.getElementById('akid-submit');
+  function show(text,ok){msg.textContent=text;msg.className='akid-msg '+(ok?'ok':'err');}
+  function setMode(m){
+    mode=m;
+    document.getElementById('tab-login').className=m==='login'?'on':'';
+    document.getElementById('tab-signup').className=m==='signup'?'on':'';
+    document.getElementById('name-row').style.display=m==='signup'?'block':'none';
+    document.getElementById('forgot-link').style.display=m==='login'?'block':'none';
+    document.getElementById('ak-password').autocomplete=m==='signup'?'new-password':'current-password';
+    submit.textContent=m==='signup'?'Create My AK ID':'Log In';
+    show('',true);
+  }
+  document.getElementById('tab-login').onclick=function(){setMode('login');};
+  document.getElementById('tab-signup').onclick=function(){setMode('signup');};
+
+  // Already logged in? Go straight to dashboard.
+  akSupabase.auth.getSession().then(function(r){
+    if(r.data.session && location.hash.indexOf('type=recovery')===-1) location.href='dashboard.html';
+  });
+
+  // Password recovery link landing
+  akSupabase.auth.onAuthStateChange(function(event){
+    if(event==='PASSWORD_RECOVERY'){
+      document.getElementById('akid-form').style.display='none';
+      document.getElementById('forgot-link').style.display='none';
+      document.getElementById('reset-form').style.display='block';
+      show('Set your new password below.',true);
+    }
+  });
+
+  document.getElementById('akid-form').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var email=document.getElementById('ak-email').value.trim();
+    var password=document.getElementById('ak-password').value;
+    submit.disabled=true; show('Please wait...',true);
+    try{
+      if(mode==='signup'){
+        var name=document.getElementById('ak-name').value.trim();
+        var r=await akSupabase.auth.signUp({email:email,password:password,
+          options:{data:{name:name},emailRedirectTo:location.origin+location.pathname.replace('login.html','dashboard.html')}});
+        if(r.error) throw r.error;
+        if(r.data.session){ await akEnsureProfile(r.data.session.user); location.href='dashboard.html'; }
+        else show('Account created. Please check your email and tap the confirmation link, then log in.',true);
+      }else{
+        var r2=await akSupabase.auth.signInWithPassword({email:email,password:password});
+        if(r2.error) throw r2.error;
+        await akEnsureProfile(r2.data.user);
+        location.href='dashboard.html';
+      }
+    }catch(err){ show(err.message||'Something went wrong. Please try again.',false); }
+    submit.disabled=false;
+  });
+
+  document.getElementById('forgot-link').onclick=async function(){
+    var email=document.getElementById('ak-email').value.trim();
+    if(!email){ show('First type your email above, then tap Forgot password.',false); return; }
+    var r=await akSupabase.auth.resetPasswordForEmail(email,
+      {redirectTo:location.origin+location.pathname});
+    if(r.error) show(r.error.message,false);
+    else show('Password reset link sent to your email. Open it to set a new password.',true);
+  };
+
+  document.getElementById('reset-form').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var pw=document.getElementById('ak-new-password').value;
+    var r=await akSupabase.auth.updateUser({password:pw});
+    if(r.error) show(r.error.message,false);
+    else { show('Password changed. Opening your dashboard...',true); setTimeout(function(){location.href='dashboard.html';},800); }
+  });
+})();
+</script>
+<script src="script.js"></script>
+</body>
+</html>
