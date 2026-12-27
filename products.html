@@ -296,6 +296,21 @@
       @media (prefers-reduced-motion: reduce) {
         .buy { transition: none; }
       }
+    
+      /* ---------- Share buttons ---------- */
+      .page-share-wrap { text-align: center; margin-top: 20px; }
+      .share-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 46px; padding: 11px 22px; border-radius: 14px;
+        border: 1px solid var(--line); background: rgba(212, 175, 55, 0.08);
+        color: var(--gold-bright); font-family: inherit; font-size: 15px; font-weight: 600;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .share-btn:hover { background: rgba(212, 175, 55, 0.16); }
+      .share-btn:active { transform: translateY(1px); }
+      .share-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+      .share-btn svg { width: 16px; height: 16px; flex: none; }
+      .card .share-btn { display: flex; width: 100%; margin-top: 12px; }
     </style>
   <link rel="stylesheet" href="luxury.css">
   <script>try{var t=localStorage.getItem('ak-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -324,6 +339,7 @@
       <main>
         <h1 style="text-transform:uppercase">Today&rsquo;s Best Deals</h1>
         <p class="sub">Hand-picked products every day, at budget prices. Order directly on Meesho.</p>
+        <div class="page-share-wrap"><button type="button" class="share-btn" data-share-page><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share This Page</button></div>
 
         <section class="products" aria-label="Products">
           <!-- ============================================================
@@ -344,6 +360,7 @@
               <ul class="chips"><li>30ml</li><li>For Men</li><li>COD Available</li><li>Daily Care</li></ul>
               <div class="price-row"><span class="price">&#8377;503</span><span class="price-note">only &middot; on Meesho</span></div>
               <a class="buy" href="https://www.meesho.com/mcc_invite/218072087:instagram_stories:19336321?p_id=318470812&amp;ext_id=59lxng&amp;utm_source=instagram_stories" target="_blank" rel="sponsored noopener">Buy on Meesho</a>
+              <button type="button" class="share-btn" data-share-title="Sheopal&#x27;s Beard Serum 30ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
             </div>
           </article>
 
@@ -358,6 +375,7 @@
               <ul class="chips"><li>Hooded</li><li>M–XXXL</li><li>COD Available</li><li>Winter Wear</li></ul>
               <div class="price-row"><span class="price">&#8377;687</span><span class="price-note">only &middot; on Meesho</span></div>
               <a class="buy" href="https://www.meesho.com/mcc_invite/218072087:instagram_stories:19260426?p_id=1121523987&amp;ext_id=ijq5g3&amp;utm_source=instagram_stories" target="_blank" rel="sponsored noopener">Buy on Meesho</a>
+              <button type="button" class="share-btn" data-share-title="Men&#x27;s Hooded Winter Jacket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
             </div>
           </article>
 
@@ -399,6 +417,7 @@
                   <path d="M7 17L17 7M9 7h8v8" />
                 </svg>
               </a>
+              <button type="button" class="share-btn" data-share-title="Godfather Mafia Perfume 50ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
             </div>
           </article>
 
@@ -413,6 +432,7 @@
               <ul class="chips"><li>Pack of 4</li><li>10ml Each</li><li>Unisex</li><li>Travel Friendly</li></ul>
               <div class="price-row"><span class="price">&#8377;163</span><span class="price-note">only &middot; on Meesho</span></div>
               <a class="buy" href="https://www.meesho.com/mcc_invite/218072087:instagram_stories:19501035?p_id=404624889&amp;ext_id=6owik9&amp;utm_source=instagram_stories" target="_blank" rel="sponsored noopener">Buy on Meesho</a>
+              <button type="button" class="share-btn" data-share-title="ST. JOHN Unisex Eau De Parfum Combo, 10ml Each Pack of 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
             </div>
           </article>
 
@@ -427,6 +447,7 @@
               <ul class="chips"><li>Collection</li><li>Best Picks</li><li>Budget Prices</li><li>Hand-Picked</li></ul>
               <div class="price-row"><span class="price-note">Prices inside the collection &middot; on Meesho</span></div>
               <a class="buy" href="https://affiliate.meesho.com/collection/MTk1MDE3Mzk6Ojo6Ojpub3JtYWw=" target="_blank" rel="sponsored noopener">Open Collection</a>
+              <button type="button" class="share-btn" data-share-title="AK Collection — Best Picks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
             </div>
           </article>
 
@@ -441,6 +462,7 @@
               <ul class="chips"><li>Pack of 3</li><li>15ml Perfume</li><li>For Men</li><li>Daily Fresh</li></ul>
               <div class="price-row"><span class="price">&#8377;337</span><span class="price-note">only &middot; on Meesho</span></div>
               <a class="buy" href="https://www.meesho.com/mcc_invite/218072087:instagram_stories:19501778?p_id=63301700&amp;ext_id=11orwk&amp;utm_source=instagram_stories" target="_blank" rel="sponsored noopener">Buy on Meesho</a>
+              <button type="button" class="share-btn" data-share-title="VI-JOHN Deodorant Combo &amp; Cobra Perfume 15ml, Pack of 3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
             </div>
           </article>
 
@@ -455,6 +477,7 @@
               <ul class="chips"><li>100ml</li><li>For Men</li><li>Long Lasting</li><li>Daily + Party</li></ul>
               <div class="price-row"><span class="price">&#8377;210</span><span class="price-note">only &middot; on Meesho</span></div>
               <a class="buy" href="https://www.meesho.com/mcc_invite/218072087:instagram_stories:19501810?p_id=55744880&amp;ext_id=x6t0w&amp;utm_source=instagram_stories" target="_blank" rel="sponsored noopener">Buy on Meesho</a>
+              <button type="button" class="share-btn" data-share-title="ST. JOHN Cobra Perfume for Men, 100ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
             </div>
           </article>
 
@@ -469,6 +492,7 @@
               <ul class="chips"><li>Combo of 3</li><li>250ml Each</li><li>Moisturising</li><li>Daily Care</li></ul>
               <div class="price-row"><span class="price">&#8377;336</span><span class="price-note">only &middot; on Meesho</span></div>
               <a class="buy" href="https://www.meesho.com/mcc_invite/218072087:instagram_stories:19501829?p_id=55712087&amp;ext_id=x63pz&amp;utm_source=instagram_stories" target="_blank" rel="sponsored noopener">Buy on Meesho</a>
+              <button type="button" class="share-btn" data-share-title="VI-JOHN Body Lotion Combo of 3, 250ml Each"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
             </div>
           </article>
 
@@ -483,6 +507,7 @@
               <ul class="chips"><li>Pack of 3</li><li>450ml Total</li><li>For Men</li><li>Long Lasting</li></ul>
               <div class="price-row"><span class="price">&#8377;481</span><span class="price-note">only &middot; on Meesho</span></div>
               <a class="buy" href="https://www.meesho.com/mcc_invite/218072087:instagram_stories:19501888?p_id=60408955&amp;ext_id=zyruj&amp;utm_source=instagram_stories" target="_blank" rel="sponsored noopener">Buy on Meesho</a>
+              <button type="button" class="share-btn" data-share-title="ST-JOHN Cobra Deo Spray Pack of 3, 450ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
             </div>
           </article>
         </section>
@@ -501,5 +526,41 @@
       </footer>
     </div>
   <script src="script.js"></script>
+
+  <script>
+    (function () {
+      function pageUrl() { return window.location.href.split('#')[0]; }
+      function copied(btn) {
+        var old = btn.innerHTML;
+        btn.textContent = 'Link copied';
+        setTimeout(function () { btn.innerHTML = old; }, 2000);
+      }
+      function copyLink(btn, url) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { copied(btn); }).catch(function () { fallbackCopy(btn, url); });
+        } else { fallbackCopy(btn, url); }
+      }
+      function fallbackCopy(btn, url) {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); copied(btn); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.querySelectorAll('.share-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('data-share-title');
+          var title = name ? name + ' | AK Ventures' : "Today's Best Deals | AK Ventures";
+          var text = name ? 'Check this deal on AK Ventures: ' + name : "Today's Best Deals on AK Ventures — checked prices, updated daily.";
+          var url = pageUrl();
+          if (navigator.share) {
+            navigator.share({ title: title, text: text, url: url }).catch(function () {});
+          } else {
+            copyLink(btn, url);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
