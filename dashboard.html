@@ -62,18 +62,32 @@
 <script>
 (async function(){
   var msg=document.getElementById('akid-msg');
-  var r=await akSupabase.auth.getSession();
-  if(!r.data.session){ location.href='login.html'; return; }
+  // Wait briefly for the session (email-confirmation links land here with
+  // tokens in the URL that supabase-js processes asynchronously).
+  var session=null;
+  for(var i=0;i<10 && !session;i++){
+    var r=await akSupabase.auth.getSession();
+    session=r.data.session;
+    if(!session) await new Promise(function(res){setTimeout(res,400);});
+  }
+  if(!session){ location.href='login.html'; return; }
+  var user=session.user;
+  var fallbackName=(user.user_metadata&&user.user_metadata.name)||(user.email||'').split('@')[0]||'AK Member';
+  // Show what we already know from the session so the card is never blank.
+  document.getElementById('welcome').textContent='Welcome, '+fallbackName;
+  document.getElementById('ak-name').textContent=fallbackName;
+  document.getElementById('ak-email').textContent=user.email||'—';
+  if(user.created_at) document.getElementById('ak-since').textContent=new Date(user.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
   try{
-    var p=await akEnsureProfile(r.data.session.user);
-    document.getElementById('welcome').textContent='Welcome, '+(p.name||'AK Member');
+    var p=await akEnsureProfile(user);
+    document.getElementById('welcome').textContent='Welcome, '+(p.name||fallbackName);
     document.getElementById('ak-id').textContent=p.ak_id;
-    document.getElementById('ak-name').textContent=p.name||'—';
-    document.getElementById('ak-email').textContent=p.email||r.data.session.user.email||'—';
+    document.getElementById('ak-name').textContent=p.name||fallbackName;
+    document.getElementById('ak-email').textContent=p.email||user.email||'—';
     document.getElementById('ak-since').textContent=new Date(p.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
   }catch(err){
     document.getElementById('ak-id').textContent='—';
-    msg.textContent=(err.message||'Could not load your profile.')+' Please refresh the page.';
+    msg.textContent='Your AK ID could not be loaded yet. Please refresh the page in a moment.';
   }
   document.getElementById('logout-btn').onclick=async function(){
     await akSupabase.auth.signOut();
