@@ -233,6 +233,7 @@ html[data-theme]:not([data-theme="royal"]) .ak-theme-opt{border:1px solid var(--
 html[data-theme]:not([data-theme="royal"]) .ak-theme-opt:hover{border-color:var(--accent)}
 html[data-theme]:not([data-theme="royal"]) .ak-theme-opt.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow),0 10px 26px var(--glow)}
 .ak-swatch{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
+@media(max-width:1360px) and (min-width:1121px){.ak-theme-btn span,.ak-search-btn span{display:none}.ak-theme-btn,.ak-search-btn{padding:6px 9px}}
 @media(max-width:760px){.ak-theme-btn span{display:none}.ak-theme-btn{padding:6px 8px;font-size:13px}.ak-theme-panel{top:66px;right:12px}}
 @media(prefers-reduced-motion:reduce){.ak-theme-panel{animation:none}.ak-theme-opt:hover{transform:none}}
 

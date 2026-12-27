@@ -12,6 +12,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0
 .navlinks{display:flex;gap:14px;font-family:Arial,sans-serif;font-size:13px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap}
 .navlinks a:hover,.navlinks a.active{color:var(--gold2)}
 .menu-btn{display:none;background:none;border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:5px 10px;font-size:16px;cursor:pointer;flex-shrink:0}
+@media(max-width:1360px) and (min-width:1121px){.logo{font-size:18px;letter-spacing:1.8px}.navlinks{gap:10px;font-size:12px}}
 @media(max-width:1120px){.menu-btn{display:block}.navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:#0a0906;flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line);gap:12px;font-size:15px}.navlinks.open{display:flex}}
 @media(max-width:760px){header .wrap{padding:0 12px}nav{gap:6px;padding:10px 0}.logo{font-size:15px;letter-spacing:1.2px}.menu-btn{padding:4px 8px;font-size:15px}}
 .hero{text-align:center;padding:90px 20px 70px;background:radial-gradient(ellipse at 50% -10%,#3a2c0a 0%,#171204 45%,#070707 75%);position:relative;overflow:hidden}
