@@ -334,6 +334,7 @@ resize();requestAnimationFrame(frame);
   ['meesho-earning-guide.html','Meesho Earning Guide','Seller + affiliate routes with real numbers.','meesho kamai earning seller affiliate paisa'],
   ['lucky-draw.html','AK Lucky Draw — Surprise Inaam','Free entry lucky draw with a surprise prize. Register, get your lucky code — entry closes 31 December night, the secret opens on 1 January 2027.','lucky draw inaam jeeto free code surprise raaz suspense kismat'],
   ['ebook.html','Meesho Seller Guide Ebook — ₹99','Our own ebook: seller account, MRP mistake, shipping maths, first order. PDF after payment.','ebook book kitab meesho seller guide pdf kharido buy'],
+  ['meesho-profit-calculator.html','Meesho Seller Profit Calculator','Free tool: seller profit, margin, break-even price, return loss and safer selling price.','meesho profit calculator seller pricing margin break even return loss shipping munafa'],
   ['meesho-seller-guide.html','How to Become a Meesho Seller — Complete Guide','Seller account, listing, MRP cap, shipping and return maths, pack strategy, QC, first order.','meesho seller dukaan bechna listing mrp shipping return pack qc'],
   ['online-earning-guide.html','Online Earning Guide','Starting from a small town, with just a phone.','online kamai phone se paisa ghar baithe'],
   ['insights.html','Insights & Guides','Practical notes on finance, earning and life.','seekho guide tips gyaan'],

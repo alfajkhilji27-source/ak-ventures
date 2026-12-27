@@ -69,7 +69,8 @@
 <div class="tool-big" id="qScore">0 / 5</div>
 <div class="q-grade" id="qGrade"></div>
 <p class="tool-note" style="margin-top:16px">Come back tomorrow for 5 new questions. Want more right now? Try practice mode with random questions.</p>
-<div class="q-actions" style="justify-content:center"><button class="tool-btn" id="qPractice">Play Practice Mode</button></div>
+<div class="ak-xp-result" id="qXpResult" role="status" aria-live="polite">Finish today's quiz to earn +20 XP. A perfect 5/5 earns +10 bonus XP.</div>
+<div class="q-actions" style="justify-content:center"><button class="tool-btn" id="qPractice">Play Practice Mode</button><a class="tool-btn ghost" href="dashboard.html">Open AK Dashboard</a></div>
 </div>
 </div>
 </div>
@@ -101,6 +102,7 @@
 <p style="margin-top:10px">© 2026 AK Ventures. All rights reserved.<br>Founder of AK Ventures — Alfaj AK</p>
 </footer>
 <script src="script.js"></script>
+<script src="ak-xp.js"></script>
 <script>
 (function(){
 var BANK=[
@@ -137,8 +139,9 @@ function hashSeed(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.cha
 function rng(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
 function shuffled(arr,rand){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var now=new Date();
-var dateKey=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
-document.getElementById('qDate').textContent='Questions for '+now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' — the same 5 for everyone today. New questions tomorrow.';
+var istNow;try{istNow=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));}catch(e){istNow=now;}
+var dateKey=istNow.getFullYear()+'-'+String(istNow.getMonth()+1).padStart(2,'0')+'-'+String(istNow.getDate()).padStart(2,'0');
+document.getElementById('qDate').textContent='Questions for '+now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'})+' — the same 5 for everyone today. New questions tomorrow.';
 var idx=BANK.map(function(_,i){return i;});
 var todaySet=shuffled(idx,rng(hashSeed('ak-quiz-'+dateKey))).slice(0,5);
 var questions=[],pos=0,score=0,answered=false,practice=false;
@@ -183,6 +186,12 @@ qNext.addEventListener('click',function(){
   document.getElementById('qScore').textContent=score+' / '+questions.length;
   var grades=['Every expert started somewhere. Read the explanations and come back tomorrow.','A good start — the basics are forming. Keep playing daily.','Solid learning. A few more daily quizzes and this will feel easy.','Strong score. You understand money better than most beginners.','Excellent — near perfect. Share this quiz with a friend who is learning.','Perfect score. Money basics mastered for today — see you tomorrow.'];
   document.getElementById('qGrade').textContent=grades[Math.min(score,5)];
+  var xpBox=document.getElementById('qXpResult');
+  if(practice){xpBox.innerHTML='Practice mode is for learning — daily XP is awarded once for today\'s quiz.';}
+  else if(window.akXP){
+   var award=akXP.awardQuiz(score,questions.length);
+   xpBox.innerHTML=award.awarded>0?('<b>+'+award.awarded+' XP earned!</b> Your total is now <b>'+award.state.xp+' XP</b>. '+(score===questions.length?'Quiz Master badge unlocked. 🏆':'A perfect 5/5 earns +10 bonus XP.')):('Today\'s quiz XP is already claimed. Your total is <b>'+award.state.xp+' XP</b> — come back tomorrow.');
+  }
  }
 });
 document.getElementById('qPractice').addEventListener('click',function(){

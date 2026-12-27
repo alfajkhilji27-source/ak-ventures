@@ -306,3 +306,26 @@ body.page-cricket{--accent:#8ee06a;--accent2:#e2ffd2;--glow:rgba(142,224,106,.34
 .tool-table td:first-child{text-align:left;color:var(--text)}
 .tool-scroll{overflow-x:auto}
 @media(prefers-reduced-motion:reduce){.tool-btn:hover{transform:none}}
+
+/* AK ID streak / XP */
+.ak-xp-panel{max-width:860px;margin:28px auto 0;border:1px solid var(--gold);border-radius:22px;padding:26px;background:radial-gradient(circle at 50% 0%,rgba(212,175,55,.18),transparent 65%),linear-gradient(160deg,var(--card),var(--bg2));box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.ak-xp-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.ak-xp-kicker{font-family:Arial,sans-serif;letter-spacing:3px;font-size:12px;color:var(--gold);text-transform:uppercase}
+.ak-xp-head h3{color:var(--gold2);font-size:clamp(23px,4vw,32px);margin-top:4px}
+.ak-xp-total{text-align:center;border:1px solid var(--gold);border-radius:18px;padding:10px 20px;background:var(--bg);min-width:104px}
+.ak-xp-total strong{display:block;font-family:Arial,sans-serif;font-size:34px;line-height:1;color:var(--gold2)}
+.ak-xp-total span{font-family:Arial,sans-serif;letter-spacing:2px;font-size:12px;color:var(--muted)}
+.ak-xp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.ak-xp-stats div{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);text-align:center}
+.ak-xp-stats span{display:block;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ak-xp-stats strong{font-family:Arial,sans-serif;color:var(--text);font-size:17px;overflow-wrap:anywhere}
+.ak-xp-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ak-xp-actions .tool-btn{text-align:center}
+.ak-xp-actions button:disabled{opacity:.62;cursor:default;transform:none}
+.ak-xp-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.ak-xp-badge{font-family:Arial,sans-serif;font-size:13px;font-weight:bold;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);background:var(--bg);opacity:.62}
+.ak-xp-badge.unlocked{border-color:var(--gold);color:var(--gold2);opacity:1;box-shadow:0 0 18px rgba(212,175,55,.16)}
+.ak-xp-note{text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.65;color:var(--muted);margin-top:16px}
+.ak-xp-result{max-width:560px;margin:18px auto 0;border:1px solid var(--gold);border-radius:16px;padding:16px;background:var(--bg);font-family:Arial,sans-serif;color:var(--muted);line-height:1.65}
+.ak-xp-result b{color:var(--gold2)}
+@media(max-width:640px){.ak-xp-panel{padding:22px 16px}.ak-xp-stats{grid-template-columns:1fr}.ak-xp-head{justify-content:center;text-align:center}.ak-xp-actions .tool-btn{width:100%}}

@@ -67,6 +67,13 @@
 .ld-rules li{padding:11px 0 11px 34px;position:relative;color:var(--muted);border-bottom:1px solid var(--line);font-size:16px;text-align:left}
 .ld-rules li:before{content:"✦";position:absolute;left:6px;color:var(--gold)}
 .ld-rules b{color:var(--text)}
+.ld-ticket-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.ld-ticket-actions button{width:auto;margin-top:0;padding:14px 22px;border-radius:999px;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;cursor:pointer}
+.ld-ticket-actions .ld-download{border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#141005;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.ld-ticket-actions .ld-whatsapp{border:1px solid var(--gold);background:transparent;color:var(--gold2)}
+.ld-ticket-note{font-family:Arial,sans-serif;font-size:13px;color:var(--muted);margin-top:12px}
+@media(max-width:640px){.ld-ticket-actions button{width:100%}}
+
 </style>
 </head>
 <body class="page-shopping">
@@ -125,6 +132,11 @@
 <div class="t">🎉 Tumhara Lucky Code</div>
 <div class="ld-code" id="ld-code">AK-XXXXXX</div>
 <p class="ld-shot">📸 <b>Screenshot le lo aur sambhal kar rakho.</b><br>1 January 2027 ko isi page par winning code aayega — apna code milakar dekho.</p>
+<div class="ld-ticket-actions">
+<button type="button" class="ld-download" id="ld-download-ticket">⬇ Download Ticket Card</button>
+<button type="button" class="ld-whatsapp" id="ld-share-ticket">Share on WhatsApp</button>
+</div>
+<p class="ld-ticket-note" id="ld-ticket-note">Your premium ticket card includes your name, Instagram handle and lucky code.</p>
 </div>
 </div></section>
 
@@ -249,6 +261,110 @@ var WINNING_CODE = "";
     }).catch(function(){});
     btn.textContent = "✅ Tumhari Entry Ho Chuki Hai";
     showCode(code);
+  });
+
+
+  function ticketEntry(){
+    if(saved && saved.code) return saved;
+    var name=document.getElementById('ld-name').value.trim();
+    var insta=document.getElementById('ld-insta').value.trim();
+    var code=codeEl.textContent.trim();
+    if(!code || code==='AK-XXXXXX') return null;
+    if(insta && insta.charAt(0)!=='@') insta='@'+insta;
+    return {name:name||'AK Member',insta:insta||'@instagram',code:code};
+  }
+  function fitText(ctx,text,maxWidth,startSize,weight,family){
+    var size=startSize;ctx.font=weight+' '+size+'px '+family;
+    while(ctx.measureText(text).width>maxWidth && size>24){size-=4;ctx.font=weight+' '+size+'px '+family;}
+    return size;
+  }
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);
+    ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+  }
+  function makeTicketCanvas(entry){
+    var c=document.createElement('canvas');c.width=1080;c.height=1350;
+    var ctx=c.getContext('2d');
+    var bg=ctx.createLinearGradient(0,0,1080,1350);
+    bg.addColorStop(0,'#1c1404');bg.addColorStop(.48,'#070707');bg.addColorStop(1,'#241a05');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+    var glow=ctx.createRadialGradient(540,250,40,540,250,620);
+    glow.addColorStop(0,'rgba(212,175,55,.34)');glow.addColorStop(1,'rgba(212,175,55,0)');
+    ctx.fillStyle=glow;ctx.fillRect(0,0,1080,1350);
+    ctx.strokeStyle='#d4af37';ctx.lineWidth=5;roundRect(ctx,48,48,984,1254,42);ctx.stroke();
+    ctx.strokeStyle='rgba(245,213,118,.55)';ctx.lineWidth=2;roundRect(ctx,76,76,928,1198,32);ctx.stroke();
+    [[48,48],[1032,48],[48,1302],[1032,1302]].forEach(function(pt){
+      ctx.save();ctx.translate(pt[0],pt[1]);ctx.rotate(Math.PI/4);
+      ctx.fillStyle='#d4af37';ctx.fillRect(-17,-17,34,34);
+      ctx.fillStyle='#070707';ctx.fillRect(-7,-7,14,14);ctx.restore();
+    });
+    ctx.textAlign='center';
+    ctx.fillStyle='#d4af37';ctx.font='bold 34px Arial';ctx.fillText('A K   V E N T U R E S',540,168);
+    ctx.fillStyle='#f5d576';ctx.font='bold 92px Georgia';ctx.fillText('AK LUCKY DRAW',540,282);
+    ctx.fillStyle='#f5f1e6';ctx.font='italic 38px Georgia';ctx.fillText('One Code. One Secret.',540,348);
+    var cx=540,cy=548,r=132;
+    for(var i=0;i<12;i++){
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,(i*Math.PI/6),(i+1)*Math.PI/6);ctx.closePath();
+      ctx.fillStyle=i%2?'#141005':'#d4af37';ctx.fill();ctx.strokeStyle='rgba(245,213,118,.75)';ctx.lineWidth=2;ctx.stroke();
+    }
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='#f5d576';ctx.lineWidth=7;ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,cy,58,0,Math.PI*2);ctx.fillStyle='#0a0a0a';ctx.fill();ctx.strokeStyle='#d4af37';ctx.lineWidth=4;ctx.stroke();
+    ctx.fillStyle='#f5d576';ctx.font='bold 62px Arial';ctx.fillText('?',cx,cy+22);
+    ctx.fillStyle='#bdb4a1';ctx.font='bold 28px Arial';ctx.fillText('FREE ENTRY  •  SURPRISE PRIZE',540,748);
+    ctx.font='bold 27px Arial';ctx.fillText('NAME',540,824);
+    ctx.fillStyle='#f5f1e6';fitText(ctx,entry.name,840,54,'bold','Georgia');ctx.fillText(entry.name,540,884);
+    ctx.fillStyle='#bdb4a1';ctx.font='bold 27px Arial';ctx.fillText('INSTAGRAM',540,946);
+    ctx.fillStyle='#f5d576';fitText(ctx,entry.insta,840,46,'bold','Arial');ctx.fillText(entry.insta,540,1002);
+    ctx.fillStyle='rgba(212,175,55,.12)';roundRect(ctx,150,1042,780,132,28);ctx.fill();
+    ctx.strokeStyle='#d4af37';ctx.lineWidth=3;ctx.setLineDash([14,10]);roundRect(ctx,150,1042,780,132,28);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#bdb4a1';ctx.font='bold 25px Arial';ctx.fillText('YOUR LUCKY CODE',540,1084);
+    ctx.fillStyle='#f5d576';ctx.font='bold 68px Courier New';ctx.fillText(entry.code,540,1152);
+    ctx.fillStyle='#f5f1e6';ctx.font='bold 38px Arial';ctx.fillText('Result: 1 Jan 2027',540,1232);
+    ctx.fillStyle='#bdb4a1';ctx.font='27px Arial';ctx.fillText('alfajkhilji27-source.github.io/ak-ventures/lucky-draw.html',540,1280);
+    return c;
+  }
+  function ticketBlob(entry){
+    return new Promise(function(resolve,reject){
+      try{makeTicketCanvas(entry).toBlob(function(blob){if(blob)resolve(blob);else reject(new Error('Ticket card could not be created.'));},'image/png');}
+      catch(err){reject(err);}
+    });
+  }
+  var downloadBtn=document.getElementById('ld-download-ticket');
+  var shareBtn=document.getElementById('ld-share-ticket');
+  var ticketNote=document.getElementById('ld-ticket-note');
+  if(downloadBtn)downloadBtn.addEventListener('click',async function(){
+    var entry=ticketEntry();if(!entry)return;
+    downloadBtn.disabled=true;downloadBtn.textContent='Making Ticket Card...';
+    try{
+      var blob=await ticketBlob(entry);var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download='AK-Lucky-Draw-Ticket-'+entry.code+'.png';
+      document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1500);
+      ticketNote.textContent='Ticket card downloaded. Keep it safe until 1 January 2027.';
+    }catch(err){ticketNote.textContent='Ticket card could not be downloaded here. Please take a screenshot of your code.';}
+    downloadBtn.disabled=false;downloadBtn.textContent='⬇ Download Ticket Card';
+  });
+  if(shareBtn)shareBtn.addEventListener('click',async function(){
+    var entry=ticketEntry();if(!entry)return;
+    var text='I joined the AK Ventures Lucky Draw. My lucky code is '+entry.code+'. Entry is free and the result opens on 1 Jan 2027: https://alfajkhilji27-source.github.io/ak-ventures/lucky-draw.html';
+    shareBtn.disabled=true;shareBtn.textContent='Preparing Share...';
+    try{
+      var blob=await ticketBlob(entry);
+      var file=new File([blob],'AK-Lucky-Draw-Ticket-'+entry.code+'.png',{type:'image/png'});
+      if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+        await navigator.share({title:'AK Lucky Draw Ticket',text:text,files:[file]});
+        ticketNote.textContent='Choose WhatsApp in the share sheet to send your ticket card.';
+      }else{
+        window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+        ticketNote.textContent='WhatsApp opened with your entry message. Download the ticket card to attach the image.';
+      }
+    }catch(err){
+      if(err && err.name!=='AbortError'){
+        window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+        ticketNote.textContent='WhatsApp opened with your entry message. Download the ticket card to attach the image.';
+      }
+    }
+    shareBtn.disabled=false;shareBtn.textContent='Share on WhatsApp';
   });
 
   if(WINNING_CODE){
