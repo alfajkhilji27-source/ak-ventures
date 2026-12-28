@@ -297,7 +297,7 @@ resize();requestAnimationFrame(frame);
   var max=h.scrollHeight-h.clientHeight;
   var p=max>0?(h.scrollTop/max):0;
   bar.style.width=(p*100)+'%';
-  if(sticky){ if(p>0.18 && p<0.93) sticky.classList.add('show'); else sticky.classList.remove('show'); }
+  if(sticky){ var showSticky=(p>0.18 && p<0.93); sticky.classList.toggle('show',showSticky); document.body.classList.toggle('ak-has-sticky',showSticky); }
  }
  window.addEventListener('scroll',onScroll,{passive:true});
  window.addEventListener('resize',onScroll);
