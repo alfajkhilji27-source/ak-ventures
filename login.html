@@ -40,6 +40,7 @@
 <h2>Your AK ID</h2>
 <p class="sub">One free member ID for the AK Ventures world. Sign up once, and your personal AK ID is created for you.</p>
 <div class="akid-box">
+  <div id="ref-badge" class="ak-ref-badge" style="display:none"></div>
   <div class="akid-tabs">
     <button id="tab-login" class="on" type="button">Log In</button>
     <button id="tab-signup" type="button">Sign Up</button>
@@ -90,6 +91,20 @@
   document.getElementById('tab-login').onclick=function(){setMode('login');};
   document.getElementById('tab-signup').onclick=function(){setMode('signup');};
 
+  // Referral code from URL (?ref=AK-XXXXXX) or saved in localStorage
+  var refBadge=document.getElementById('ref-badge');
+  var activeRef='';
+  try{
+    var urlRef=new URLSearchParams(location.search).get('ref');
+    var cleanUrlRef=window.akCleanRef?window.akCleanRef(urlRef):'';
+    if(cleanUrlRef){ localStorage.setItem('ak-ref',cleanUrlRef); activeRef=cleanUrlRef; setMode('signup'); }
+    else if(window.akCleanRef){ activeRef=window.akCleanRef(localStorage.getItem('ak-ref')); }
+  }catch(e){}
+  if(activeRef && refBadge){
+    refBadge.textContent='Invited by '+activeRef+' — create your free AK ID below';
+    refBadge.style.display='block';
+  }
+
   // Already logged in? Go straight to dashboard.
   akSupabase.auth.getSession().then(function(r){
     if(r.data.session && location.hash.indexOf('type=recovery')===-1) location.href='dashboard.html';
@@ -113,8 +128,10 @@
     try{
       if(mode==='signup'){
         var name=document.getElementById('ak-name').value.trim();
+        var meta={name:name};
+        if(activeRef) meta.referred_by=activeRef;
         var r=await akSupabase.auth.signUp({email:email,password:password,
-          options:{data:{name:name},emailRedirectTo:location.origin+location.pathname.replace('login.html','dashboard.html')}});
+          options:{data:meta,emailRedirectTo:location.origin+location.pathname.replace('login.html','dashboard.html')}});
         if(r.error) throw r.error;
         if(r.data.session){ await akEnsureProfile(r.data.session.user); location.href='dashboard.html'; }
         else show('Account created. Please check your email and tap the confirmation link, then log in.',true);

@@ -70,6 +70,8 @@
 <div class="q-grade" id="qGrade"></div>
 <p class="tool-note" style="margin-top:16px">Come back tomorrow for 5 new questions. Want more right now? Try practice mode with random questions.</p>
 <div class="ak-xp-result" id="qXpResult" role="status" aria-live="polite">Finish today's quiz to earn +20 XP. A perfect 5/5 earns +10 bonus XP.</div>
+<div class="q-actions" style="justify-content:center"><button class="tool-btn" id="qDownloadCard" type="button">⬇ Download Score Card</button><button class="tool-btn ghost" id="qShareCard" type="button">Share on WhatsApp</button></div>
+<p class="tool-note" id="qCardNote" style="margin-top:10px"></p>
 <div class="q-actions" style="justify-content:center"><button class="tool-btn" id="qPractice">Play Practice Mode</button><a class="tool-btn ghost" href="dashboard.html">Open AK Dashboard</a></div>
 </div>
 </div>
@@ -193,6 +195,108 @@ qNext.addEventListener('click',function(){
    xpBox.innerHTML=award.awarded>0?('<b>+'+award.awarded+' XP earned!</b> Your total is now <b>'+award.state.xp+' XP</b>. '+(score===questions.length?'Quiz Master badge unlocked. 🏆':'A perfect 5/5 earns +10 bonus XP.')):('Today\'s quiz XP is already claimed. Your total is <b>'+award.state.xp+' XP</b> — come back tomorrow.');
   }
  }
+});
+function qRoundRect(ctx,x,y,w,h,r){
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+ ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);
+ ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+function qWrapLines(ctx,text,maxW){
+ var words=String(text||'').split(/\s+/),lines=[],cur='';
+ words.forEach(function(w){
+  var test=cur?(cur+' '+w):w;
+  if(ctx.measureText(test).width>maxW&&cur){lines.push(cur);cur=w;}
+  else cur=test;
+ });
+ if(cur)lines.push(cur);
+ return lines;
+}
+function makeScoreCanvas(){
+ var c=document.createElement('canvas');c.width=1080;c.height=1350;
+ var ctx=c.getContext('2d');
+ var bg=ctx.createLinearGradient(0,0,1080,1350);
+ bg.addColorStop(0,'#1c1404');bg.addColorStop(.5,'#070707');bg.addColorStop(1,'#241a05');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+ var glow=ctx.createRadialGradient(540,340,40,540,340,620);
+ glow.addColorStop(0,'rgba(212,175,55,.32)');glow.addColorStop(1,'rgba(212,175,55,0)');
+ ctx.fillStyle=glow;ctx.fillRect(0,0,1080,1350);
+ ctx.strokeStyle='#d4af37';ctx.lineWidth=5;qRoundRect(ctx,48,48,984,1254,42);ctx.stroke();
+ ctx.strokeStyle='rgba(245,213,118,.52)';ctx.lineWidth=2;qRoundRect(ctx,76,76,928,1198,32);ctx.stroke();
+ [[48,48],[1032,48],[48,1302],[1032,1302]].forEach(function(pt){
+  ctx.save();ctx.translate(pt[0],pt[1]);ctx.rotate(Math.PI/4);
+  ctx.fillStyle='#d4af37';ctx.fillRect(-17,-17,34,34);
+  ctx.fillStyle='#070707';ctx.fillRect(-7,-7,14,14);ctx.restore();
+ });
+ ctx.textAlign='center';
+ ctx.fillStyle='#d4af37';ctx.font='bold 34px Arial';ctx.fillText('A K   V E N T U R E S',540,168);
+ ctx.fillStyle='#f5d576';ctx.font='bold 78px Georgia';ctx.fillText("TODAY'S MONEY QUIZ",540,278);
+ ctx.fillStyle='#bdb4a1';ctx.font='bold 28px Arial';ctx.fillText(practice?'PRACTICE MODE SCORE':'DAILY SCORE CARD',540,340);
+
+ var cx=540,cy=585,r=178;
+ ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle='rgba(212,175,55,.10)';ctx.fill();
+ ctx.strokeStyle='#d4af37';ctx.lineWidth=6;ctx.stroke();
+ ctx.beginPath();ctx.arc(cx,cy,r-20,0,Math.PI*2);ctx.strokeStyle='rgba(245,213,118,.4)';ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle='#f5d576';ctx.font='bold 118px Georgia';ctx.fillText(score+' / '+questions.length,cx,cy+34);
+ ctx.fillStyle='#bdb4a1';ctx.font='bold 26px Arial';ctx.fillText(score===questions.length?'PERFECT SCORE!':'QUIZ COMPLETE',cx,cy+92);
+
+ var tier=score===5?'Money Master':score>=4?'Sharp Investor':score>=3?'Rising Learner':score>=2?'Good Start':'Keep Growing';
+ ctx.fillStyle='#f5f1e6';ctx.font='bold 52px Georgia';ctx.fillText(tier,540,842);
+ var gradeTxt=document.getElementById('qGrade').textContent||'';
+ ctx.fillStyle='#cfc6ad';ctx.font='30px Arial';
+ var gLines=qWrapLines(ctx,gradeTxt,820).slice(0,2);
+ gLines.forEach(function(line,idx){ctx.fillText(line,540,900+idx*42);});
+
+ var xpState=window.akXP?window.akXP.getState():{xp:0,streak:0};
+ ctx.fillStyle='rgba(212,175,55,.11)';qRoundRect(ctx,140,995,800,152,26);ctx.fill();
+ ctx.strokeStyle='#d4af37';ctx.lineWidth=2.5;qRoundRect(ctx,140,995,800,152,26);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(540,1018);ctx.lineTo(540,1124);ctx.strokeStyle='rgba(212,175,55,.35)';ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle='#bdb4a1';ctx.font='bold 23px Arial';ctx.fillText('DAILY STREAK',340,1048);
+ ctx.fillStyle='#f5d576';ctx.font='bold 48px Arial';ctx.fillText('Day '+(xpState.streak||0),340,1108);
+ ctx.fillStyle='#bdb4a1';ctx.font='bold 23px Arial';ctx.fillText('TOTAL XP',740,1048);
+ ctx.fillStyle='#f5d576';ctx.font='bold 48px Arial';ctx.fillText((xpState.xp||0)+' XP',740,1108);
+
+ var displayDate=now.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
+ ctx.fillStyle='#f5f1e6';ctx.font='bold 30px Arial';ctx.fillText(displayDate+'  •  Can you beat my score?',540,1218);
+ ctx.fillStyle='#bdb4a1';ctx.font='25px Arial';ctx.fillText('alfajkhilji27-source.github.io/ak-ventures/quiz.html',540,1268);
+ return c;
+}
+function scoreBlob(){
+ return new Promise(function(resolve,reject){
+  try{makeScoreCanvas().toBlob(function(blob){if(blob)resolve(blob);else reject(new Error('Score card could not be created.'));},'image/png');}
+  catch(err){reject(err);}
+ });
+}
+var qDl=document.getElementById('qDownloadCard'),qSh=document.getElementById('qShareCard'),qCn=document.getElementById('qCardNote');
+if(qDl)qDl.addEventListener('click',async function(){
+ qDl.disabled=true;qDl.textContent='Making Score Card...';
+ try{
+  var blob=await scoreBlob(),url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download='AK-Money-Quiz-Score-'+score+'of'+questions.length+'-'+dateKey+'.png';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1500);
+  if(qCn)qCn.textContent='Score card downloaded. Post it on your WhatsApp Status or Instagram Story!';
+ }catch(err){if(qCn)qCn.textContent='Score card could not be downloaded here. Please take a screenshot.';}
+ qDl.disabled=false;qDl.textContent='⬇ Download Score Card';
+});
+if(qSh)qSh.addEventListener('click',async function(){
+ var text='I scored '+score+'/'+questions.length+" on AK Ventures Today's Money Quiz! Can you beat my score? Play free: https://alfajkhilji27-source.github.io/ak-ventures/quiz.html";
+ qSh.disabled=true;qSh.textContent='Preparing Share...';
+ try{
+  var blob=await scoreBlob();
+  var file=new File([blob],'AK-Money-Quiz-Score-'+dateKey+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+   await navigator.share({title:"AK Ventures Money Quiz Score",text:text,files:[file]});
+   if(qCn)qCn.textContent='Choose WhatsApp in the share sheet to send your score card.';
+  }else{
+   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+   if(qCn)qCn.textContent='WhatsApp opened with your score message. Download the score card to attach the image.';
+  }
+ }catch(err){
+  if(err&&err.name!=='AbortError'){
+   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+   if(qCn)qCn.textContent='WhatsApp opened with your score message. Download the score card to attach the image.';
+  }
+ }
+ qSh.disabled=false;qSh.textContent='Share on WhatsApp';
 });
 document.getElementById('qPractice').addEventListener('click',function(){
  start(shuffled(idx,Math.random).slice(0,5),true);

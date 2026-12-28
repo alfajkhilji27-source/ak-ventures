@@ -282,7 +282,9 @@ resize();requestAnimationFrame(frame);
   'quiz.html':['share-market-basics.html','Share Market Basics','Next: zero se seekho'],
   'rashifal.html':['cricket.html','Cricket Corner','Next: match ka maza'],
   'cricket.html':['products.html','Daily Deals','Next: aaj ki best deal'],
-  'disclaimer.html':['insights.html','Insights & Guides','Honest learning, no false claims']
+  'disclaimer.html':['insights.html','Insights & Guides','Honest learning, no false claims'],
+  'about.html':['contact.html','Contact AK Ventures','Reach us directly — email or Instagram'],
+  'contact.html':['collaboration.html','Collaborate','Partnerships, sponsorships and business']
  };
  var page=(location.pathname.split('/').pop()||'index.html');
  var nxt=NEXT[page]||NEXT['index.html'];
@@ -345,6 +347,8 @@ resize();requestAnimationFrame(frame);
   ['partnerships-deep-guide.html','Partnerships Guide','Working together, written agreements, trust, fraud protection.','partnership samjhota business guide'],
   ['foundation.html','AK Foundation','Future initiative: education, healthcare, community.','foundation seva madad samaj'],
   ['foundation-deep-guide.html','AK Foundation Guide','How social service begins — education, health, charity safety.','foundation seva daan guide'],
+  ['about.html','About AK Ventures','Our mission, founder Alfaj AK, divisions and honest operating principles.','about alfaj ak founder mission story ak ventures who'],
+  ['contact.html','Contact AK Ventures','Send us a message directly, official Instagram handles, email and anti-fraud notice.','contact email instagram dm message support help sampark'],
   ['privacy.html','Privacy Policy','How AK Ventures handles your information.','privacy'],
   ['terms.html','Terms & Conditions','Terms of using AK Ventures.','terms'],
   ['disclaimer.html','Disclaimer','Education, not advice — please read.','disclaimer']
@@ -623,3 +627,81 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* ===== Global Referral Capture (?ref=AK-XXXXXX) + PWA Setup ===== */
+(function(){
+ // 1. Capture referral code on any landing page so it survives navigation to login.html
+ try{
+  var rawRef=new URLSearchParams(location.search).get('ref');
+  if(rawRef){
+   var cleanRef=rawRef.trim().toUpperCase();
+   if(/^AK-[A-Z0-9]{6}$/.test(cleanRef)) localStorage.setItem('ak-ref',cleanRef);
+  }
+ }catch(e){}
+
+ // 2. Ensure PWA manifest, theme-color, and apple-touch-icon are present on every page
+ function ensureHeadTag(selector,tagName,attrs){
+  if(document.head&&!document.head.querySelector(selector)){
+   var el=document.createElement(tagName);
+   Object.keys(attrs).forEach(function(k){el.setAttribute(k,attrs[k]);});
+   document.head.appendChild(el);
+  }
+ }
+ ensureHeadTag('link[rel="manifest"]','link',{rel:'manifest',href:'manifest.json'});
+ ensureHeadTag('meta[name="theme-color"]','meta',{name:'theme-color',content:'#d4af37'});
+ ensureHeadTag('link[rel="apple-touch-icon"]','link',{rel:'apple-touch-icon',href:'icons/icon-192.png'});
+
+ // 3. Register lightweight service worker (HTTPS or localhost only)
+ var isSecure=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+ if(isSecure&&'serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+   navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+ }
+
+ // 4. Compact, dismissible "Install AK Ventures App" banner on beforeinstallprompt
+ var deferredPrompt=null;
+ var banner=null;
+ function isStandalone(){
+  return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+ }
+ function dismissed(){
+  try{return localStorage.getItem('ak-pwa-dismissed')==='1';}catch(e){return false;}
+ }
+ function removeBanner(){
+  if(banner){banner.remove();banner=null;}
+ }
+ function showBanner(){
+  if(banner||!deferredPrompt||isStandalone()||dismissed()||!document.body)return;
+  banner=document.createElement('div');
+  banner.className='ak-pwa-banner notranslate';
+  banner.setAttribute('role','region');
+  banner.setAttribute('aria-label','Install AK Ventures app');
+  banner.innerHTML='<img src="icons/icon-192.png" alt="AK Ventures icon">'+
+   '<div class="ak-pwa-text"><b>Install AK Ventures</b><span>Quick access to deals, quiz &amp; tools</span></div>'+
+   '<button type="button" class="ak-pwa-install">Install</button>'+
+   '<button type="button" class="ak-pwa-close" aria-label="Dismiss install banner">×</button>';
+  document.body.appendChild(banner);
+  banner.querySelector('.ak-pwa-install').addEventListener('click',async function(){
+   if(!deferredPrompt)return;
+   var p=deferredPrompt;deferredPrompt=null;
+   try{p.prompt();await p.userChoice;}catch(e){}
+   removeBanner();
+  });
+  banner.querySelector('.ak-pwa-close').addEventListener('click',function(){
+   try{localStorage.setItem('ak-pwa-dismissed','1');}catch(e){}
+   removeBanner();
+  });
+ }
+ window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  deferredPrompt=e;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showBanner);
+  else showBanner();
+ });
+ window.addEventListener('appinstalled',function(){
+  deferredPrompt=null;
+  removeBanner();
+ });
+})();
+

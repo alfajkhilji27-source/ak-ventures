@@ -52,6 +52,36 @@
   <div class="akid-msg" id="akid-msg"></div>
 </div>
 <div class="ak-xp-panel reveal" data-ak-xp-widget="full"></div>
+
+<div class="ak-xp-panel ak-ref-card reveal" id="ak-ref-card" style="display:none">
+  <div class="ak-xp-head">
+    <div>
+      <div class="ak-xp-kicker">Grow Together</div>
+      <h3>Invite Friends</h3>
+    </div>
+    <div class="ak-xp-total"><strong id="ak-ref-count">0</strong><span>INVITES</span></div>
+  </div>
+  <p class="tool-note" style="margin-top:14px">Share your personal AK ID link with friends. When they sign up using your link, your AK ID is recorded as their inviter.</p>
+  <div class="ak-ref-link-row">
+    <input id="ak-ref-link" type="text" readonly aria-label="Your personal referral link" value="">
+    <button class="tool-btn" id="ak-copy-ref" type="button">Copy Link</button>
+    <a class="tool-btn ghost" id="ak-wa-ref" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+  </div>
+  <p class="ak-xp-note" id="ak-ref-msg" role="status" aria-live="polite"></p>
+</div>
+
+<div class="ak-xp-panel ak-lb-card reveal" id="ak-lb-card">
+  <div class="ak-xp-head">
+    <div>
+      <div class="ak-xp-kicker">Community Board</div>
+      <h3>Top Members Leaderboard</h3>
+    </div>
+    <div class="ak-xp-total"><strong>TOP 10</strong><span>XP</span></div>
+  </div>
+  <div id="ak-lb-body" class="ak-lb-body">
+    <p class="ak-lb-status">Loading leaderboard…</p>
+  </div>
+</div>
 </div></section>
 </main>
 <footer><div class="wrap">
@@ -64,6 +94,82 @@
 <script>
 (async function(){
   var msg=document.getElementById('akid-msg');
+  function escHtml(s){
+    return String(s||'').replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function shortName(name,akId){
+    var clean=String(name||'').trim();
+    if(!clean) return akId||'Member';
+    var parts=clean.split(/\s+/);
+    if(parts.length===1) return clean.slice(0,18);
+    return parts[0].slice(0,14)+' '+parts[1].charAt(0).toUpperCase()+'.';
+  }
+  function setupReferral(profile){
+    if(!profile||!profile.ak_id) return;
+    var card=document.getElementById('ak-ref-card');
+    var linkEl=document.getElementById('ak-ref-link');
+    var copyBtn=document.getElementById('ak-copy-ref');
+    var waBtn=document.getElementById('ak-wa-ref');
+    var refMsg=document.getElementById('ak-ref-msg');
+    var countEl=document.getElementById('ak-ref-count');
+    var refUrl='https://alfajkhilji27-source.github.io/ak-ventures/login.html?ref='+encodeURIComponent(profile.ak_id);
+    if(linkEl) linkEl.value=refUrl;
+    if(countEl) countEl.textContent=String(profile.referral_count||0);
+    if(waBtn){
+      var waText='Join AK Ventures for free daily money quiz, live market updates, calculators and Lucky Draw! Create your free AK ID using my link: '+refUrl;
+      waBtn.href='https://wa.me/?text='+encodeURIComponent(waText);
+    }
+    if(copyBtn){
+      copyBtn.onclick=async function(){
+        try{
+          if(navigator.clipboard&&navigator.clipboard.writeText) await navigator.clipboard.writeText(refUrl);
+          else{ linkEl.select(); document.execCommand('copy'); }
+          refMsg.textContent='Referral link copied! Share it on WhatsApp or Instagram.';
+        }catch(e){
+          linkEl.select();
+          refMsg.textContent='Select and copy the link above to share it with friends.';
+        }
+      };
+    }
+    if(card) card.style.display='block';
+  }
+  async function loadLeaderboard(myAkId){
+    var body=document.getElementById('ak-lb-body');
+    if(!body) return;
+    try{
+      var lbRes=await akSupabase
+        .from('leaderboard')
+        .select('ak_id,name,xp,streak,referral_count')
+        .limit(10);
+      if(lbRes.error){
+        body.innerHTML='<p class="ak-lb-status">Cloud leaderboard is not active yet. Site owner: run <code>SUPABASE_SETUP.sql</code> once in Supabase SQL Editor (free tier) to turn on live rankings.</p>';
+        return;
+      }
+      var rows=lbRes.data||[];
+      if(!rows.length){
+        body.innerHTML='<p class="ak-lb-status">No member rankings yet. Check in daily and play Today\'s Money Quiz to take the #1 spot!</p>';
+        return;
+      }
+      var html='<div class="tool-scroll"><table class="ak-lb-table"><thead><tr><th>#</th><th>Member</th><th>AK ID</th><th>Streak</th><th>XP</th></tr></thead><tbody>';
+      rows.forEach(function(row,i){
+        var isMe=myAkId&&row.ak_id===myAkId;
+        var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1);
+        html+='<tr'+(isMe?' class="is-me"':'')+'>'+
+          '<td class="rank">'+medal+'</td>'+
+          '<td>'+escHtml(shortName(row.name,row.ak_id))+(isMe?' <span class="ak-me-pill">You</span>':'')+'</td>'+
+          '<td class="mono">'+escHtml(row.ak_id)+'</td>'+
+          '<td>🔥 Day '+(parseInt(row.streak,10)||0)+'</td>'+
+          '<td class="xp"><b>'+(parseInt(row.xp,10)||0)+'</b> XP</td>'+
+          '</tr>';
+      });
+      html+='</tbody></table></div><p class="ak-xp-note">Rankings show only display name, AK ID, streak and XP — your email is never shown.</p>';
+      body.innerHTML=html;
+    }catch(e){
+      body.innerHTML='<p class="ak-lb-status">Leaderboard could not be loaded right now. Please refresh in a moment.</p>';
+    }
+  }
   // Wait briefly for the session (email-confirmation links land here with
   // tokens in the URL that supabase-js processes asynchronously).
   var session=null;
@@ -80,18 +186,22 @@
   document.getElementById('ak-name').textContent=fallbackName;
   document.getElementById('ak-email').textContent=user.email||'—';
   if(user.created_at) document.getElementById('ak-since').textContent=new Date(user.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  var myAkId='';
   try{
     var p=await akEnsureProfile(user);
+    myAkId=p.ak_id||'';
     document.getElementById('welcome').textContent='Welcome, '+(p.name||fallbackName);
     document.getElementById('ak-id').textContent=p.ak_id;
     document.getElementById('ak-name').textContent=p.name||fallbackName;
     document.getElementById('ak-email').textContent=p.email||user.email||'—';
     document.getElementById('ak-since').textContent=new Date(p.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
     if(window.akXP){akXP.mergeRemote(p);akXP.sync();}
+    setupReferral(p);
   }catch(err){
     document.getElementById('ak-id').textContent='—';
     msg.textContent='Your AK ID could not be loaded yet. Please refresh the page in a moment.';
   }
+  loadLeaderboard(myAkId);
   document.getElementById('logout-btn').onclick=async function(){
     await akSupabase.auth.signOut();
     location.href='login.html';
