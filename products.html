@@ -351,7 +351,8 @@
 <style>
 /* Compact 2x2 product grid (29 Dec 2026): 4 products on one phone screen */
 .wrap{max-width:640px;padding:16px 12px 32px}
-.products{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px;width:100%}
+.card{min-width:0}
 .card{border-radius:14px;display:flex;flex-direction:column}
 .card-media{height:118px}
 .badge{top:7px;left:7px;font-size:8.5px;letter-spacing:.06em;padding:4px 7px}
@@ -434,15 +435,6 @@
                (space-separated, e.g. data-category="mens wears").
                Give every product a unique data-product-id (used for Liked).
                ============================================================ -->
-
-          <article class="card"> block below and
-               paste it here, then change the photo, name, price and link.
-               Set data-category to one or more of:
-               ladies mens kids accessories lights foods wears kitchen
-               (space-separated, e.g. data-category="mens wears").
-               Give every product a unique data-product-id (used for Liked).
-               ============================================================ -->
-
 
           <article class="card" data-product-id="sheopals-beard-serum-30ml" data-category="mens accessories">
             <div class="card-media">

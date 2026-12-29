@@ -134,7 +134,10 @@ html[data-theme]:not([data-theme="royal"]) .price{color:var(--t-on,#fff)}
 
 <style>
 /* Compact 2x2 shop grid (29 Dec 2026): 4 products on one phone screen */
-.shop-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;width:100%}
+.shop-card{min-width:0}
+.shop-card.reveal{opacity:1;transform:none}
+@media (max-width:760px){.wrap{padding-left:12px;padding-right:12px}}
 .shop-card{border-radius:14px}
 .shop-card::before{height:16px;background:radial-gradient(circle at 9px 8px,var(--gold2) 2.4px,transparent 3.2px) 0 0/26px 16px repeat-x,linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.12))}
 .shop-img{height:104px;margin:16px 7px 0;border-radius:10px}
