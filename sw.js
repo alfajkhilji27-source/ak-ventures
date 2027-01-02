@@ -1,7 +1,7 @@
 /* AK Ventures — lightweight PWA service worker (free, zero dependencies) */
 'use strict';
 
-var CACHE = 'ak-ventures-v1';
+var CACHE = 'ak-ventures-v2';
 var SHELL = [
   './',
   './index.html',

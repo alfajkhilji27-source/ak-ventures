@@ -28,7 +28,7 @@
 <header><div class="wrap"><nav>
 <a class="logo" href="index.html">AK <span>VENTURES</span></a>
 <button class="menu-btn" aria-label="Menu">☰</button>
-<div class="navlinks"><a href="index.html">Home</a><a href="daily.html">Daily</a><a href="finance.html">Finance</a><a href="healthcare.html">Healthcare</a><a href="realestate.html">Real Estate</a><a href="shopping.html">Shopping</a><a href="ebook.html">Ebook</a><a href="lucky-draw.html">Lucky Draw</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="collaboration.html">Collaborate</a><a href="dashboard.html" class="active">AK ID</a></div>
+<div class="navlinks"><a href="index.html">Home</a><a href="daily.html">Daily</a><a href="finance.html">Finance</a><a href="healthcare.html">Healthcare</a><a href="realestate.html">Real Estate</a><a href="shopping.html">Shopping</a><a href="ebook.html">Ebook</a><a href="products.html">Daily Deals</a><a href="insights.html">Insights</a><a href="collaboration.html">Collaborate</a><a href="dashboard.html" class="active">AK ID</a></div>
 </nav></div></header>
 <main>
 <section><div class="wrap">
@@ -46,7 +46,6 @@
   </div>
   <div class="akid-actions">
     <a class="btn btn-gold" href="daily.html">Open Daily Update</a>
-    <a class="btn btn-line" href="lucky-draw.html">Lucky Draw</a>
     <button class="btn btn-line" id="logout-btn" type="button" style="background:none;cursor:pointer">Log Out</button>
   </div>
   <div class="akid-msg" id="akid-msg"></div>
@@ -118,7 +117,7 @@
     if(linkEl) linkEl.value=refUrl;
     if(countEl) countEl.textContent=String(profile.referral_count||0);
     if(waBtn){
-      var waText='Join AK Ventures for free daily money quiz, live market updates, calculators and Lucky Draw! Create your free AK ID using my link: '+refUrl;
+      var waText='Join AK Ventures for free daily money quiz, live market updates, calculators! Create your free AK ID using my link: '+refUrl;
       waBtn.href='https://wa.me/?text='+encodeURIComponent(waText);
     }
     if(copyBtn){
